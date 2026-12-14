@@ -1,0 +1,16 @@
+{
+  "name": "@hr/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "exports": {
+    "./core": "./src/core/index.ts",
+    "./merchant": "./src/merchant/index.ts",
+    "./platform": "./src/platform/index.ts"
+  }
+}

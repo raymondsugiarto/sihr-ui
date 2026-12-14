@@ -1,0 +1,405 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="siHR HR Merchant Portal UI Showcase">
+  <title>siHR HR Merchant Portal (Portal Perusahaan HR)</title>
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .num { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+    <clipPath id="mapClip">
+      <rect x="272" y="128" width="420" height="254" rx="10"/>
+    </clipPath>
+    <clipPath id="shellClip">
+      <rect x="0.5" y="0.5" width="1199" height="759" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#shellClip)">
+    <!-- Main Cool Slate Canvas -->
+    <rect x="0" y="0" width="1200" height="760" fill="#F8FAFC"/>
+
+    <!-- Left AppShell Sidebar -->
+    <rect x="0" y="0" width="236" height="760" fill="#FFFFFF"/>
+    <line x1="236" y1="0" x2="236" y2="760" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Official siHR Primary Wordmark (#182B49) -->
+    <g transform="translate(18, 16) scale(0.24)" fill="#182B49">
+      <path d="M 71.0 58.8 L 50.8 58.8 C 49.8 51.5, 45.0 47.8, 36.8 47.8 C 28.0 47.8, 22.8 51.2, 22.8 56.5 C 22.8 62.0, 28.5 64.2, 41.8 67.2 C 61.2 71.5, 73.0 78.5, 73.0 94.2 C 73.0 110.8, 58.8 121.2, 37.2 121.2 C 15.0 121.2, 1.0 109.8, 1.0 93.2 L 21.0 93.2 C 21.6 101.6, 27.8 106.2, 38.0 106.2 C 47.5 106.2, 52.8 102.2, 52.8 96.0 C 52.8 89.6, 47.0 86.8, 33.8 83.8 C 14.2 79.2, 2.8 73.2, 2.8 57.0 C 2.8 42.0, 16.5 32.8, 36.8 32.8 C 56.8 32.8, 70.2 42.8, 71.0 58.8 Z"/>
+      <path d="M 96.4 0.0 A 12.2 12.2 0 1 1 96.39 0.0 Z"/>
+      <path d="M 85.0 35.0 L 107.2 35.0 L 107.2 119.0 L 85.0 119.0 Z"/>
+      <path d="M 125.5 3.0 L 148.5 3.0 L 148.5 51.0 L 198.5 51.0 L 198.5 3.0 L 221.5 3.0 L 221.5 35.5 L 243.5 13.5 C 251.5 5.5, 259.5 3.0, 272.0 3.0 L 285.5 3.0 C 312.5 3.0, 329.2 18.0, 329.2 41.0 C 329.2 58.2, 319.8 69.8, 304.2 74.6 L 332.0 119.0 L 306.0 119.0 L 281.2 78.2 L 263.5 78.2 L 263.5 119.0 L 241.0 119.0 L 241.0 59.0 L 263.5 36.5 L 263.5 58.8 L 285.5 58.8 C 299.0 58.8, 306.5 52.0, 306.5 41.2 C 306.5 30.2, 299.0 23.5, 285.5 23.5 L 271.5 23.5 C 265.0 23.5, 260.5 25.5, 255.0 31.0 L 234.5 51.5 C 221.5 64.5, 209.2 71.0, 190.5 71.0 L 148.5 71.0 L 148.5 119.0 L 125.5 119.0 Z"/>
+      <path d="M 198.5 80.6 C 206.8 80.4, 214.5 78.4, 221.5 74.8 L 221.5 119.0 L 198.5 119.0 Z"/>
+    </g>
+    <text x="24" y="68" class="sans" font-size="12" font-weight="600" fill="#64748B">HR Merchant Portal</text>
+
+    <!-- Company Code Card -->
+    <rect x="16" y="84" width="204" height="58" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+    <text x="28" y="106" class="sans" font-size="12" font-weight="700" fill="#1D4ED8">Company code: ACME</text>
+    <text x="28" y="126" class="sans" font-size="11.5" font-weight="500" fill="#475569">PT Acme Nusantara · 48 staff</text>
+
+    <!-- Nav Section Label -->
+    <text x="24" y="168" class="sans" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#94A3B8">WORKSPACE</text>
+
+    <!-- Nav Item 1: Overview (Active) -->
+    <rect x="14" y="180" width="208" height="38" rx="8" fill="#EFF6FF"/>
+    <g transform="translate(26, 191)" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="1" width="6" height="6" rx="1"/>
+      <rect x="9" y="1" width="6" height="6" rx="1"/>
+      <rect x="1" y="9" width="6" height="6" rx="1"/>
+      <rect x="9" y="9" width="6" height="6" rx="1"/>
+    </g>
+    <text x="52" y="204" class="sans" font-size="13" font-weight="600" fill="#2563EB">Overview</text>
+
+    <!-- Nav Item 2: People & Work Locations -->
+    <g transform="translate(26, 235)" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 7c0 4.5-6 8.5-6 8.5S2 11.5 2 7a6 6 0 1 1 12 0Z"/>
+      <circle cx="8" cy="7" r="2"/>
+    </g>
+    <text x="52" y="248" class="sans" font-size="13" font-weight="500" fill="#334155">People &amp; Work Locations</text>
+
+    <!-- Nav Item 3: Attendance Approvals -->
+    <g transform="translate(26, 279)" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 8l4 4 8-8"/>
+    </g>
+    <text x="52" y="292" class="sans" font-size="13" font-weight="500" fill="#334155">Attendance Approvals</text>
+    <rect x="192" y="278" width="22" height="19" rx="9.5" fill="#FEF3C7"/>
+    <text x="203" y="291.5" text-anchor="middle" class="num" font-size="11" font-weight="700" fill="#92400E">2</text>
+
+    <!-- Nav Item 4: Roster -->
+    <g transform="translate(26, 323)" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1.5" y="2.5" width="13" height="12" rx="2"/>
+      <line x1="1.5" y1="6.5" x2="14.5" y2="6.5"/>
+      <line x1="5" y1="1" x2="5" y2="3.5"/>
+      <line x1="11" y1="1" x2="11" y2="3.5"/>
+    </g>
+    <text x="52" y="336" class="sans" font-size="13" font-weight="500" fill="#334155">Roster</text>
+
+    <!-- Nav Item 5: Leave -->
+    <g transform="translate(26, 367)" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z"/>
+      <line x1="6" y1="6" x2="12" y2="6"/>
+      <line x1="6" y1="10" x2="10" y2="10"/>
+    </g>
+    <text x="52" y="380" class="sans" font-size="13" font-weight="500" fill="#334155">Leave</text>
+
+    <!-- Nav Item 6: Overtime -->
+    <g transform="translate(26, 411)" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="8" cy="8" r="6.5"/>
+      <path d="M8 4.5v3.5l2.5 1.5"/>
+    </g>
+    <text x="52" y="424" class="sans" font-size="13" font-weight="500" fill="#334155">Overtime</text>
+
+    <!-- Bottom Sidebar Footer Card -->
+    <rect x="16" y="676" width="204" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="28" y="700" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Portal Perusahaan HR</text>
+    <text x="28" y="720" class="sans" font-size="11" font-weight="500" fill="#64748B">Isolated tenant_id · WIB (UTC+7)</text>
+
+    <!-- Top Utility Bar -->
+    <rect x="236" y="0" width="964" height="58" fill="#FFFFFF"/>
+    <line x1="236" y1="58" x2="1200" y2="58" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Collapse Sidebar Icon & Page Title -->
+    <rect x="256" y="19" width="20" height="20" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="262" y1="19" x2="262" y2="39" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="288" y="34" class="sans" font-size="15" font-weight="700" fill="#0F172A">Operations Overview · Jakarta HQ</text>
+
+    <!-- Top Right Controls -->
+    <!-- EN | ID switcher -->
+    <rect x="858" y="15" width="72" height="28" rx="14" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="861" y="18" width="32" height="22" rx="11" fill="#FFFFFF"/>
+    <text x="877" y="33" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#0F172A">EN</text>
+    <text x="910" y="33" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#64748B">ID</text>
+
+    <!-- Primary Export CSV/Excel Button -->
+    <rect x="942" y="13" width="144" height="32" rx="8" fill="#2563EB"/>
+    <g transform="translate(954, 21)" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 2v8M5 7l3 3 3-3M2 12.5h12"/>
+    </g>
+    <text x="976" y="33" class="sans" font-size="12" font-weight="600" fill="#FFFFFF">Export CSV/Excel</text>
+
+    <!-- Manager Avatar -->
+    <circle cx="1112" cy="29" r="15" fill="#DBEAFE"/>
+    <text x="1112" y="33" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#1D4ED8">BS</text>
+    <text x="1135" y="33" class="sans" font-size="12" font-weight="600" fill="#334155">Budi S.</text>
+
+    <!-- TOP-LEFT CARD: Leaflet Geofence Map -->
+    <rect x="256" y="76" width="452" height="324" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="274" y="106" class="sans" font-size="14" font-weight="700" fill="#0F172A">Work Location Geofence</text>
+    <rect x="524" y="88" width="168" height="26" rx="13" fill="#DBEAFE"/>
+    <text x="608" y="105" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#1D4ED8">Jakarta HQ · 150m radius</text>
+
+    <!-- Illustrated Leaflet Map Viewport -->
+    <g clip-path="url(#mapClip)">
+      <rect x="272" y="128" width="420" height="254" fill="#EFF3F8"/>
+      <!-- City Blocks -->
+      <rect x="284" y="140" width="84" height="58" rx="4" fill="#F8FAFC"/>
+      <rect x="382" y="140" width="96" height="58" rx="4" fill="#F8FAFC"/>
+      <rect x="494" y="140" width="90" height="58" rx="4" fill="#ECFDF5"/>
+      <rect x="598" y="140" width="84" height="58" rx="4" fill="#F8FAFC"/>
+
+      <rect x="284" y="212" width="84" height="72" rx="4" fill="#F8FAFC"/>
+      <rect x="382" y="212" width="96" height="72" rx="4" fill="#F8FAFC"/>
+      <rect x="494" y="212" width="90" height="72" rx="4" fill="#F8FAFC"/>
+      <rect x="598" y="212" width="84" height="72" rx="4" fill="#F8FAFC"/>
+
+      <rect x="284" y="298" width="84" height="72" rx="4" fill="#F8FAFC"/>
+      <rect x="382" y="298" width="96" height="72" rx="4" fill="#F8FAFC"/>
+      <rect x="494" y="298" width="90" height="72" rx="4" fill="#F8FAFC"/>
+      <rect x="598" y="298" width="84" height="72" rx="4" fill="#DBEAFE" fill-opacity="0.5"/>
+
+      <!-- Roads -->
+      <path d="M 272 205 L 692 205" stroke="#FFFFFF" stroke-width="8"/>
+      <path d="M 272 291 L 692 291" stroke="#FFFFFF" stroke-width="6"/>
+      <path d="M 375 128 L 375 382" stroke="#FFFFFF" stroke-width="6"/>
+      <path d="M 486 128 L 486 382" stroke="#FFFFFF" stroke-width="9"/>
+      <path d="M 591 128 L 591 382" stroke="#FFFFFF" stroke-width="5"/>
+
+      <!-- Street Name Labels -->
+      <text x="394" y="208" class="sans" font-size="9.5" font-weight="600" fill="#64748B">Jl. Jend. Sudirman</text>
+      <text x="494" y="162" class="sans" font-size="9" font-weight="500" fill="#64748B">Taman Kota</text>
+
+      <!-- Leaflet 150m Geofence Radius Circle (#2563EB) -->
+      <circle cx="476" cy="246" r="76" fill="#2563EB" fill-opacity="0.12" stroke="#2563EB" stroke-width="2" stroke-dasharray="6 4"/>
+
+      <!-- Out-of-range vector tether -->
+      <line x1="544" y1="274" x2="606" y2="298" stroke="#D97706" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+      <!-- Jakarta HQ Center Pin -->
+      <circle cx="476" cy="246" r="10" fill="#2563EB" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="441" y="220" width="70" height="19" rx="9.5" fill="#182B49"/>
+      <text x="476" y="233" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#FFFFFF">Jakarta HQ</text>
+
+      <!-- In-range Clock-In Pins (Green #16A34A) -->
+      <circle cx="446" cy="264" r="6" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="404" y="255" width="36" height="17" rx="8.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/>
+      <text x="422" y="267" text-anchor="middle" class="num" font-size="9.5" font-weight="700" fill="#15803D">07:52</text>
+
+      <circle cx="514" cy="222" r="6" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="523" y="213" width="36" height="17" rx="8.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/>
+      <text x="541" y="225" text-anchor="middle" class="num" font-size="9.5" font-weight="700" fill="#15803D">07:58</text>
+
+      <circle cx="482" cy="296" r="6" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="491" y="287" width="36" height="17" rx="8.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/>
+      <text x="509" y="299" text-anchor="middle" class="num" font-size="9.5" font-weight="700" fill="#15803D">08:01</text>
+
+      <!-- Out-of-range Clock-In Pin (Amber #D97706) -->
+      <circle cx="606" cy="298" r="7" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="556" y="311" width="114" height="20" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+      <text x="613" y="324.5" text-anchor="middle" class="num" font-size="10" font-weight="700" fill="#92400E">210m · Out of range</text>
+
+      <!-- Leaflet Zoom Controls -->
+      <rect x="284" y="140" width="24" height="48" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <line x1="284" y1="164" x2="308" y2="164" stroke="#E2E8F0" stroke-width="1"/>
+      <text x="296" y="157" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#334155">+</text>
+      <text x="296" y="181" text-anchor="middle" class="sans" font-size="15" font-weight="600" fill="#334155">-</text>
+
+      <!-- Leaflet Scale & Attribution -->
+      <rect x="284" y="354" width="58" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+      <line x1="291" y1="366" x2="334" y2="366" stroke="#334155" stroke-width="1.5"/>
+      <text x="313" y="363" text-anchor="middle" class="num" font-size="9" font-weight="600" fill="#334155">150 m</text>
+
+      <rect x="574" y="358" width="110" height="18" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+      <text x="629" y="370" text-anchor="middle" class="sans" font-size="9" font-weight="500" fill="#64748B">Leaflet · OpenStreetMap</text>
+    </g>
+    <rect x="272" y="128" width="420" height="254" rx="10" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- TOP-RIGHT CARD: 7-Day Shift Roster Grid -->
+    <rect x="724" y="76" width="456" height="324" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="742" y="106" class="sans" font-size="14" font-weight="700" fill="#0F172A">7-Day Shift Roster</text>
+    <rect x="1032" y="88" width="132" height="26" rx="13" fill="#F1F5F9"/>
+    <text x="1098" y="105" text-anchor="middle" class="num" font-size="11" font-weight="600" fill="#475569">Dec 14 – Dec 20</text>
+
+    <!-- Shift Legend -->
+    <circle cx="748" cy="134" r="5" fill="#2563EB"/>
+    <text x="758" y="138" class="sans" font-size="11" font-weight="500" fill="#475569">Morning (08–17)</text>
+    <circle cx="860" cy="134" r="5" fill="#F59E0B"/>
+    <text x="870" y="138" class="sans" font-size="11" font-weight="500" fill="#475569">Evening (14–22)</text>
+    <circle cx="972" cy="134" r="5" fill="#7C3AED"/>
+    <text x="982" y="138" class="sans" font-size="11" font-weight="500" fill="#475569">Night (22–06)</text>
+    <rect x="1056" y="125" width="24" height="17" rx="8.5" fill="#EDE9FE"/>
+    <text x="1068" y="137" text-anchor="middle" class="num" font-size="10" font-weight="700" fill="#6D28D9">+1</text>
+
+    <!-- Roster Table Header -->
+    <rect x="740" y="152" width="424" height="28" rx="6" fill="#F8FAFC"/>
+    <text x="750" y="170" class="sans" font-size="11" font-weight="600" fill="#64748B">Employee</text>
+    <text x="854" y="170" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#64748B">Mon</text>
+    <text x="900" y="170" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#64748B">Tue</text>
+    <text x="946" y="170" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#64748B">Wed</text>
+    <text x="992" y="170" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#64748B">Thu</text>
+    <text x="1038" y="170" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#64748B">Fri</text>
+    <text x="1084" y="170" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#64748B">Sat</text>
+    <text x="1130" y="170" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#64748B">Sun</text>
+
+    <!-- Row 1: Citra L. -->
+    <text x="750" y="207" class="sans" font-size="12" font-weight="600" fill="#0F172A">Citra L.</text>
+    <!-- Mon-Fri Morning -->
+    <g>
+      <rect x="835" y="191" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="845" cy="203" r="4" fill="#2563EB"/><text x="859" y="207" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="881" y="191" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="891" cy="203" r="4" fill="#2563EB"/><text x="905" y="207" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="927" y="191" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="937" cy="203" r="4" fill="#2563EB"/><text x="951" y="207" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="973" y="191" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="983" cy="203" r="4" fill="#2563EB"/><text x="997" y="207" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="1019" y="191" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="1029" cy="203" r="4" fill="#2563EB"/><text x="1043" y="207" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="1065" y="191" width="38" height="24" rx="6" fill="#F1F5F9"/>
+      <text x="1084" y="207" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#64748B">Off</text>
+      <rect x="1111" y="191" width="38" height="24" rx="6" fill="#F1F5F9"/>
+      <text x="1130" y="207" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#64748B">Off</text>
+    </g>
+    <line x1="740" y1="224" x2="1164" y2="224" stroke="#F1F5F9" stroke-width="1"/>
+
+    <!-- Row 2: Rizky P. -->
+    <text x="750" y="251" class="sans" font-size="12" font-weight="600" fill="#0F172A">Rizky P.</text>
+    <g>
+      <rect x="835" y="235" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="845" cy="247" r="4" fill="#2563EB"/><text x="859" y="251" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="881" y="235" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="891" cy="247" r="4" fill="#2563EB"/><text x="905" y="251" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="927" y="235" width="38" height="24" rx="6" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1"/>
+      <circle cx="937" cy="247" r="4" fill="#F59E0B"/><text x="951" y="251" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#92400E">E</text>
+      <rect x="973" y="235" width="38" height="24" rx="6" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1"/>
+      <circle cx="983" cy="247" r="4" fill="#F59E0B"/><text x="997" y="251" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#92400E">E</text>
+      <rect x="1019" y="235" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="1029" cy="247" r="4" fill="#2563EB"/><text x="1043" y="251" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="1065" y="235" width="38" height="24" rx="6" fill="#F1F5F9"/>
+      <text x="1084" y="251" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#64748B">Off</text>
+      <rect x="1111" y="235" width="38" height="24" rx="6" fill="#F1F5F9"/>
+      <text x="1130" y="251" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#64748B">Off</text>
+    </g>
+    <line x1="740" y1="268" x2="1164" y2="268" stroke="#F1F5F9" stroke-width="1"/>
+
+    <!-- Row 3: Dewi R. (Night +1 shifts) -->
+    <text x="750" y="295" class="sans" font-size="12" font-weight="600" fill="#0F172A">Dewi R.</text>
+    <g>
+      <rect x="835" y="279" width="38" height="24" rx="6" fill="#F1F5F9"/>
+      <text x="854" y="295" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#64748B">Off</text>
+      <rect x="881" y="279" width="38" height="24" rx="6" fill="#EDE9FE" stroke="#DDD6FE" stroke-width="1"/>
+      <circle cx="889" cy="291" r="3.5" fill="#7C3AED"/><text x="905" y="295" text-anchor="middle" class="num" font-size="9.5" font-weight="700" fill="#5B21B6">N+1</text>
+      <rect x="927" y="279" width="38" height="24" rx="6" fill="#EDE9FE" stroke="#DDD6FE" stroke-width="1"/>
+      <circle cx="935" cy="291" r="3.5" fill="#7C3AED"/><text x="951" y="295" text-anchor="middle" class="num" font-size="9.5" font-weight="700" fill="#5B21B6">N+1</text>
+      <rect x="973" y="279" width="38" height="24" rx="6" fill="#EDE9FE" stroke="#DDD6FE" stroke-width="1"/>
+      <circle cx="981" cy="291" r="3.5" fill="#7C3AED"/><text x="997" y="295" text-anchor="middle" class="num" font-size="9.5" font-weight="700" fill="#5B21B6">N+1</text>
+      <rect x="1019" y="279" width="38" height="24" rx="6" fill="#EDE9FE" stroke="#DDD6FE" stroke-width="1"/>
+      <circle cx="1027" cy="291" r="3.5" fill="#7C3AED"/><text x="1043" y="295" text-anchor="middle" class="num" font-size="9.5" font-weight="700" fill="#5B21B6">N+1</text>
+      <rect x="1065" y="279" width="38" height="24" rx="6" fill="#F1F5F9"/>
+      <text x="1084" y="295" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#64748B">Off</text>
+      <rect x="1111" y="279" width="38" height="24" rx="6" fill="#F1F5F9"/>
+      <text x="1130" y="295" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#64748B">Off</text>
+    </g>
+    <line x1="740" y1="312" x2="1164" y2="312" stroke="#F1F5F9" stroke-width="1"/>
+
+    <!-- Row 4: Andi P. -->
+    <text x="750" y="339" class="sans" font-size="12" font-weight="600" fill="#0F172A">Andi P.</text>
+    <g>
+      <rect x="835" y="323" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="845" cy="335" r="4" fill="#2563EB"/><text x="859" y="339" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="881" y="323" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="891" cy="335" r="4" fill="#2563EB"/><text x="905" y="339" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="927" y="323" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="937" cy="335" r="4" fill="#2563EB"/><text x="951" y="339" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="973" y="323" width="38" height="24" rx="6" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+      <text x="992" y="339" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#1D4ED8">Leave</text>
+      <rect x="1019" y="323" width="38" height="24" rx="6" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+      <circle cx="1029" cy="335" r="4" fill="#2563EB"/><text x="1043" y="339" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#1D4ED8">M</text>
+      <rect x="1065" y="323" width="38" height="24" rx="6" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1"/>
+      <circle cx="1075" cy="335" r="4" fill="#F59E0B"/><text x="1089" y="339" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#92400E">E</text>
+      <rect x="1111" y="323" width="38" height="24" rx="6" fill="#F1F5F9"/>
+      <text x="1130" y="339" text-anchor="middle" class="sans" font-size="10" font-weight="600" fill="#64748B">Off</text>
+    </g>
+
+    <!-- Roster Footer -->
+    <rect x="740" y="358" width="424" height="26" rx="6" fill="#F0FDF4"/>
+    <text x="752" y="375" class="sans" font-size="11" font-weight="600" fill="#15803D">0 shift overlaps · Cross-midnight (+1) &amp; leave conflicts checked</text>
+
+    <!-- BOTTOM CARD: Unified Approval Inbox -->
+    <rect x="256" y="416" width="924" height="324" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="276" y="446" class="sans" font-size="15" font-weight="700" fill="#0F172A">Unified Approval Inbox</text>
+
+    <!-- Inbox Filter Chips -->
+    <rect x="466" y="427" width="60" height="26" rx="13" fill="#0F172A"/>
+    <text x="496" y="444" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#FFFFFF">All (4)</text>
+
+    <rect x="534" y="427" width="112" height="26" rx="13" fill="#F1F5F9"/>
+    <text x="590" y="444" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#475569">Out-of-Range (1)</text>
+
+    <rect x="654" y="427" width="76" height="26" rx="13" fill="#F1F5F9"/>
+    <text x="692" y="444" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#475569">Leave (1)</text>
+
+    <rect x="738" y="427" width="94" height="26" rx="13" fill="#F1F5F9"/>
+    <text x="785" y="444" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#475569">Overtime (1)</text>
+
+    <!-- Secondary Payroll-Input Export Pill -->
+    <rect x="1026" y="426" width="134" height="28" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="1093" y="444" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Export CSV/Excel</text>
+
+    <!-- Table Header -->
+    <rect x="276" y="468" width="884" height="32" rx="6" fill="#F8FAFC"/>
+    <text x="290" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">EMPLOYEE</text>
+    <text x="444" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">EVENT / SHIFT</text>
+    <text x="668" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">SERVER TIME &amp; CONTEXT</text>
+    <text x="902" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">STATUS</text>
+    <text x="1044" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">ACTION</text>
+
+    <!-- Row 1: Citra Lestari (Approved) -->
+    <text x="290" y="524" class="sans" font-size="12.5" font-weight="600" fill="#0F172A">Citra Lestari</text>
+    <text x="290" y="541" class="mono" font-size="11" fill="#64748B">EMP-003</text>
+    <text x="444" y="524" class="sans" font-size="12.5" font-weight="500" fill="#0F172A">Clock in · Morning</text>
+    <text x="444" y="541" class="num" font-size="11" fill="#64748B">08:00–17:00 WIB</text>
+    <text x="668" y="524" class="num" font-size="12.5" font-weight="500" fill="#0F172A">07:52 WIB · Jakarta HQ (24m)</text>
+    <text x="668" y="541" class="sans" font-size="11" fill="#64748B">In geofence radius (150m)</text>
+    <rect x="902" y="516" width="84" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="944" y="532" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#15803D">Approved</text>
+    <text x="1044" y="532" class="sans" font-size="11.5" font-weight="500" fill="#64748B">Auto-approved &lt; 3s</text>
+    <line x1="276" y1="556" x2="1160" y2="556" stroke="#F1F5F9" stroke-width="1"/>
+
+    <!-- Row 2: Rizky Pratama (Out-of-range Pending approval) -->
+    <rect x="276" y="557" width="884" height="56" rx="6" fill="#FFFBEB"/>
+    <text x="290" y="580" class="sans" font-size="12.5" font-weight="600" fill="#0F172A">Rizky Pratama</text>
+    <text x="290" y="597" class="mono" font-size="11" fill="#64748B">EMP-014</text>
+    <text x="444" y="580" class="sans" font-size="12.5" font-weight="600" fill="#92400E">Out-of-range Clock in</text>
+    <text x="444" y="597" class="num" font-size="11" fill="#64748B">Morning · 08:00–17:00</text>
+    <text x="668" y="580" class="num" font-size="12.5" font-weight="500" fill="#0F172A">08:04 WIB · 210m from HQ</text>
+    <text x="668" y="597" class="sans" font-size="11" fill="#92400E">Reason: "On-site client delivery"</text>
+    <rect x="902" y="572" width="122" height="24" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+    <text x="963" y="588" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#92400E">Pending approval</text>
+    <rect x="1044" y="571" width="56" height="26" rx="7" fill="#2563EB"/>
+    <text x="1072" y="588" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#FFFFFF">Approve</text>
+    <rect x="1106" y="571" width="46" height="26" rx="7" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="1129" y="588" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#B91C1C">Reject</text>
+    <line x1="276" y1="614" x2="1160" y2="614" stroke="#F1F5F9" stroke-width="1"/>
+
+    <!-- Row 3: Dewi Rahayu (Night Shift +1 Approved) -->
+    <text x="290" y="636" class="sans" font-size="12.5" font-weight="600" fill="#0F172A">Dewi Rahayu</text>
+    <text x="290" y="653" class="mono" font-size="11" fill="#64748B">EMP-009</text>
+    <text x="444" y="636" class="sans" font-size="12.5" font-weight="500" fill="#0F172A">Clock in · Night Shift</text>
+    <text x="444" y="653" class="num" font-size="11" fill="#64748B">22:00–06:00 WIB</text>
+    <rect x="540" y="641" width="24" height="16" rx="8" fill="#EDE9FE"/>
+    <text x="552" y="652.5" text-anchor="middle" class="num" font-size="10" font-weight="700" fill="#6D28D9">+1</text>
+    <text x="668" y="636" class="num" font-size="12.5" font-weight="500" fill="#0F172A">21:55 WIB · Jakarta HQ (18m)</text>
+    <text x="668" y="653" class="sans" font-size="11" fill="#64748B">Cross-midnight shift verified</text>
+    <rect x="902" y="628" width="84" height="24" rx="12" fill="#DCFCE7"/>
+    <text x="944" y="644" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#15803D">Approved</text>
+    <text x="1044" y="644" class="sans" font-size="11.5" font-weight="500" fill="#64748B">Auto-approved &lt; 3s</text>
+    <line x1="276" y1="668" x2="1160" y2="668" stroke="#F1F5F9" stroke-width="1"/>
+
+    <!-- Row 4: Andi Putra (Leave Pending approval) -->
+    <text x="290" y="692" class="sans" font-size="12.5" font-weight="600" fill="#0F172A">Andi Putra</text>
+    <text x="290" y="709" class="mono" font-size="11" fill="#64748B">EMP-021</text>
+    <text x="444" y="692" class="sans" font-size="12.5" font-weight="500" fill="#0F172A">Leave Request · Annual</text>
+    <text x="444" y="709" class="num" font-size="11" fill="#64748B">1 day · Remaining: 8 days</text>
+    <text x="668" y="692" class="num" font-size="12.5" font-weight="500" fill="#0F172A">Thu, Dec 17 · Full day</text>
+    <text x="668" y="709" class="sans" font-size="11" fill="#64748B">Note: "Family appointment"</text>
+    <rect x="902" y="684" width="122" height="24" rx="12" fill="#FEF3C7"/>
+    <text x="963" y="700" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#92400E">Pending approval</text>
+    <rect x="1044" y="683" width="56" height="26" rx="7" fill="#2563EB"/>
+    <text x="1072" y="700" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#FFFFFF">Approve</text>
+    <rect x="1106" y="683" width="46" height="26" rx="7" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1"/>
+    <text x="1129" y="700" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#B91C1C">Reject</text>
+  </g>
+
+  <!-- Crisp 1px Outer Border -->
+  <rect x="0.5" y="0.5" width="1199" height="759" rx="14" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+</svg>

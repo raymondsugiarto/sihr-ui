@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>siHR — Product One-Pager & B2B Sales Sheet</title>
+  <style>
+    :root {
+      --midnight: #050B18;
+      --navy: #182B49;
+      --cobalt: #2563EB;
+      --cobalt-dark: #1D4ED8;
+      --cobalt-soft: #EFF6FF;
+      --cobalt-border: #BFDBFE;
+      --indigo: #4F46E5;
+      --cyan: #22D3EE;
+      --bg-page: #E2E8F0;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --surface-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --success-bg: #DCFCE7;
+      --success-text: #15803D;
+      --warning-bg: #FEF3C7;
+      --warning-text: #92400E;
+      --danger-bg: #FEE2E2;
+      --danger-text: #B91C1C;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Screen-only Action Toolbar */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 11, 24, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F8FAFC;
+      padding: 10px 20px;
+    }
+    .toolbar-inner {
+      max-width: 210mm;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #CBD5E1;
+    }
+    .toolbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #BFDBFE;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: #0F172A;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #94A3B8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: #FFFFFF;
+      color: var(--midnight);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #EFF6FF; }
+
+    /* A4 Sheet Canvas */
+    .sheet-wrap {
+      padding: 22px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(5, 11, 24, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hero Header Band */
+    .hero-band {
+      position: relative;
+      background: linear-gradient(135deg, #050B18 0%, #0F1E3D 52%, #1D4ED8 100%);
+      color: #FFFFFF;
+      padding: 20px 24px 18px;
+      overflow: hidden;
+    }
+    .hero-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 72% 85%, rgba(79, 70, 229, 0.35) 0%, transparent 48%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .hero-logo {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+    .tagline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(191, 219, 254, 0.3);
+      color: #DBEAFE;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .hero-subtitle {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #CBD5E1;
+      max-width: 96%;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+      background: rgba(5, 11, 24, 0.52);
+      border: 1px solid rgba(191, 219, 254, 0.22);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .metric-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .metric-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .metric-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: #67E8F9;
+      white-space: nowrap;
+    }
+    .metric-lbl {
+      font-size: 10.5px;
+      color: #E2E8F0;
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    /* Main Content Body */
+    .sheet-body {
+      padding: 16px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      gap: 8px;
+    }
+    .section-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+    .section-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    /* Problem vs Solution */
+    .pvs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pvs-card {
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+    }
+    .pvs-card.problem {
+      background: #FFFBF5;
+      border-color: #FDE68A;
+    }
+    .pvs-card.solution {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt-border);
+    }
+    .pvs-label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .pvs-card.problem .pvs-label {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+    .pvs-card.solution .pvs-label {
+      background: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .pvs-list {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 11.2px;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+    .pvs-list li + li { margin-top: 3px; }
+
+    /* 5 MVP Feature Highlights */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .feature-card {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+    .feature-card.wide {
+      grid-column: span 1;
+    }
+    .features-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .feat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .feat-title {
+      margin: 0;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .feat-chip {
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .chip-success { background: var(--success-bg); color: var(--success-text); }
+    .chip-warning { background: var(--warning-bg); color: var(--warning-text); }
+    .chip-info { background: #DBEAFE; color: var(--cobalt-dark); }
+    .feat-desc {
+      margin: 0;
+      font-size: 10.8px;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    /* 3-Portal Architecture */
+    .portals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .portal-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cobalt);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: #FFFFFF;
+    }
+    .portal-card.dark-accent {
+      border-top-color: var(--navy);
+    }
+    .portal-card.indigo-accent {
+      border-top-color: var(--indigo);
+    }
+    .portal-name {
+      margin: 0 0 2px;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .portal-audience {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--cobalt);
+      margin-bottom: 5px;
+    }
+    .portal-bullets {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 10.6px;
+      color: var(--text-secondary);
+      line-height: 1.36;
+    }
+    .portal-bullets li + li { margin-top: 2px; }
+
+    /* Privacy & Scope Strip */
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 10.6px;
+      color: var(--text-secondary);
+    }
+    .trust-strip strong { color: var(--navy); }
+
+    /* Bottom Demo CTA Bar */
+    .cta-footer {
+      margin-top: auto;
+      background: var(--midnight);
+      color: #FFFFFF;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cta-left h3 {
+      margin: 0 0 2px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .cta-left p {
+      margin: 0;
+      font-size: 11px;
+      color: #CBD5E1;
+    }
+    .cta-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .cta-contact {
+      text-align: right;
+      font-size: 10.8px;
+      color: #E2E8F0;
+      line-height: 1.35;
+    }
+    .cta-contact strong { color: #67E8F9; }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 820px) {
+      .a4-sheet { width: 100%; min-height: auto; }
+      .hero-grid, .pvs-grid, .features-grid, .features-bottom, .portals-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-footer, .trust-strip { flex-direction: column; align-items: flex-start; }
+      .cta-contact { text-align: left; }
+    }
+
+    /* Print / A4 Optimization */
+    @page {
+      size: A4 portrait;
+      margin: 8mm;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        background: #FFFFFF !important;
+      }
+      .screen-toolbar {
+        display: none !important;
+      }
+      .sheet-wrap {
+        padding: 0 !important;
+      }
+      .a4-sheet {
+        width: 100% !important;
+        min-height: 280mm !important;
+        max-height: 281mm !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Screen-Only Controls -->
+  <header class="screen-toolbar" aria-label="One-pager controls">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+        <span class="toolbar-badge">A4 Sales Sheet</span>
+        <span id="toolbarHint">Bilingual EN / ID · Strict PRD MVP Scope</span>
+      </div>
+      <div class="toolbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btnId" onclick="setLang('id')">ID</button>
+        </div>
+        <button type="button" class="print-btn" id="printBtn" onclick="window.print()">
+          Print / Save A4 PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="sheet-wrap">
+    <article class="a4-sheet">
+      <!-- Hero Header -->
+      <section class="hero-band">
+        <div class="hero-grid">
+          <div>
+            <div class="brand-row">
+              <!-- Exact connected-lettering siHR SVG wordmark from asset/logo/sihr-logo-white.svg -->
+              <svg class="hero-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" role="img" aria-label="siHR Connected Corporate Wordmark">
+                <title>siHR</title>
+                <g fill="#FFFFFF" transform="translate(23.5, 19.4)">
+                  <path d="M 71.0 58.8 L 50.8 58.8 C 49.8 51.5, 45.0 47.8, 36.8 47.8 C 28.0 47.8, 22.8 51.2, 22.8 56.5 C 22.8 62.0, 28.5 64.2, 41.8 67.2 C 61.2 71.5, 73.0 78.5, 73.0 94.2 C 73.0 110.8, 58.8 121.2, 37.2 121.2 C 15.0 121.2, 1.0 109.8, 1.0 93.2 L 21.0 93.2 C 21.6 101.6, 27.8 106.2, 38.0 106.2 C 47.5 106.2, 52.8 102.2, 52.8 96.0 C 52.8 89.6, 47.0 86.8, 33.8 83.8 C 14.2 79.2, 2.8 73.2, 2.8 57.0 C 2.8 42.0, 16.5 32.8, 36.8 32.8 C 56.8 32.8, 70.2 42.8, 71.0 58.8 Z"/>
+                  <path d="M 96.4 0.0 A 12.2 12.2 0 1 1 96.39 0.0 Z"/>
+                  <path d="M 85.0 35.0 L 107.2 35.0 L 107.2 119.0 L 85.0 119.0 Z"/>
+                  <path d="M 125.5 3.0 L 148.5 3.0 L 148.5 51.0 L 198.5 51.0 L 198.5 3.0 L 221.5 3.0 L 221.5 35.5 L 243.5 13.5 C 251.5 5.5, 259.5 3.0, 272.0 3.0 L 285.5 3.0 C 312.5 3.0, 329.2 18.0, 329.2 41.0 C 329.2 58.2, 319.8 69.8, 304.2 74.6 L 332.0 119.0 L 306.0 119.0 L 281.2 78.2 L 263.5 78.2 L 263.5 119.0 L 241.0 119.0 L 241.0 59.0 L 263.5 36.5 L 263.5 58.8 L 285.5 58.8 C 299.0 58.8, 306.5 52.0, 306.5 41.2 C 306.5 30.2, 299.0 23.5, 285.5 23.5 L 271.5 23.5 C 265.0 23.5, 260.5 25.5, 255.0 31.0 L 234.5 51.5 C 221.5 64.5, 209.2 71.0, 190.5 71.0 L 148.5 71.0 L 148.5 119.0 L 125.5 119.0 Z"/>
+                  <path d="M 198.5 80.6 C 206.8 80.4, 214.5 78.4, 221.5 74.8 L 221.5 119.0 L 198.5 119.0 Z"/>
+                </g>
+              </svg>
+              <span class="tagline-pill" id="heroPill">Workforce Operations, Verified</span>
+            </div>
+            <h1 class="hero-title" id="heroTitle">Calm, Location-Verified Attendance & Shift Operations for Multi-Branch Teams.</h1>
+            <p class="hero-subtitle" id="heroSubtitle">Replace fragmented spreadsheets, paper timesheets, and WhatsApp approvals with one multi-tenant HR platform: sub-3-second mobile GPS clock-in, server-side geofencing, shift rosters, and unified leave/overtime approvals.</p>
+          </div>
+          <aside class="hero-metrics" aria-label="Target Operational Benchmarks">
+            <div class="metric-row">
+              <span class="metric-val tabular" id="m1Val">&lt; 1 Day</span>
+              <span class="metric-lbl" id="m1Lbl">Company setup to first clock-in</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-val tabular" id="m2Val">&ge; 80%</span>
+              <span class="metric-lbl" id="m2Lbl">Employee mobile adoption in 30 days</span>
+            </div>
+            <div class="metric-row">
+              <span class="metric-val tabular" id="m3Val">&lt; 24h</span>
+              <span class="metric-lbl" id="m3Lbl">Median leave &amp; OT approval turnaround</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="sheet-body">
+        <!-- 1. Problem vs Solution -->
+        <section>
+          <div class="section-head">
+            <div>
+              <div class="section-kicker" id="pvsKicker">Why Teams Switch to siHR</div>
+              <h2 class="section-title" id="pvsTitle">From Fragmented Manual Recaps to Verified Daily Clarity</h2>
+            </div>
+          </div>
+          <div class="pvs-grid">
+            <div class="pvs-card problem">
+              <span class="pvs-label" id="probLabel">Before · Spreadsheets &amp; Chat</span>
+              <ul class="pvs-list" id="probList">
+                <li>Unverified WhatsApp check-ins, paper logs, and costly branch biometric hardware.</li>
+                <li>Weekly shift copy-pasting causes hidden overlaps and leave conflicts.</li>
+                <li>Leave balances, missed punches, and overtime hours reconciled manually every cut-off.</li>
+              </ul>
+            </div>
+            <div class="pvs-card solution">
+              <span class="pvs-label" id="solLabel">With siHR · Verified &amp; Calm</span>
+              <ul class="pvs-list" id="solList">
+                <li>Server-verified GPS geofencing on existing iOS &amp; Android phones—zero hardware lock-in.</li>
+                <li>Bulk shift assignment, copy-previous-week, cross-midnight (+1), and conflict warnings.</li>
+                <li>Unified approval inbox with clean CSV/Excel exports ready as accurate payroll inputs.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MVP Feature Highlights -->
+        <section>
+          <div class="section-head">
+            <div>
+              <div class="section-kicker" id="featKicker">Core MVP Capabilities</div>
+              <h2 class="section-title" id="featTitle">Five Operational Pillars Built for Day-One Speed</h2>
+            </div>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feat-top">
+                <h3 class="feat-title" id="f1Title">GPS Geofence Clock-In</h3>
+                <span class="feat-chip chip-success" id="f1Chip">Approved</span>
+              </div>
+              <p class="feat-desc" id="f1Desc">Server-side Haversine check against branch center coordinates &amp; radius. In-range taps auto-approve in &lt;3s with mock-location detection and optional 1-device binding.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-top">
+                <h3 class="feat-title" id="f2Title">Out-of-Range Approval</h3>
+                <span class="feat-chip chip-warning" id="f2Chip">Pending</span>
+              </div>
+              <p class="feat-desc" id="f2Desc">Off-site staff are never blocked: clock-ins outside radius record as Pending Approval with a required reason and optional photo for fast manager review with map pins.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-top">
+                <h3 class="feat-title" id="f3Title">Shift Roster Planner</h3>
+                <span class="feat-chip chip-info" id="f3Chip">Scheduled</span>
+              </div>
+              <p class="feat-desc" id="f3Desc">Color-coded shift master, cross-midnight (+1) shifts, copy previous week, recurring templates, tenant holiday calendar, and overlap or leave-conflict warnings.</p>
+            </div>
+          </div>
+          <div class="features-bottom">
+            <div class="feature-card">
+              <div class="feat-top">
+                <h3 class="feat-title" id="f4Title">Leave, Overtime &amp; Corrections</h3>
+                <span class="feat-chip chip-info" id="f4Chip">Unified Inbox</span>
+              </div>
+              <p class="feat-desc" id="f4Desc">Auto-deduct/restore leave balances, half-day requests, manual attendance corrections, and OT rules (min/max/rounding) exported cleanly to CSV/Excel for payroll input.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feat-top">
+                <h3 class="feat-title" id="f5Title">Multi-Tenant Isolation &amp; Privacy</h3>
+                <span class="feat-chip chip-success" id="f5Chip">Tenant Safe</span>
+              </div>
+              <p class="feat-desc" id="f5Desc">Strict data-layer <code>tenant_id</code> isolation, 4–12 char Company Code onboarding, full approval audit trails, and explicit consent where GPS is read <em>only</em> at clock-in/out.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Three-Portal Overview -->
+        <section>
+          <div class="section-head">
+            <div>
+              <div class="section-kicker" id="portalKicker">Dedicated Surfaces</div>
+              <h2 class="section-title" id="portalTitle">Three Role-Separated Portals Powered by One Platform</h2>
+            </div>
+          </div>
+          <div class="portals-grid">
+            <div class="portal-card">
+              <h3 class="portal-name" id="p1Name">Employee Portal</h3>
+              <div class="portal-audience" id="p1Aud">iOS 14+ &amp; Android 8+ (Flutter App)</div>
+              <ul class="portal-bullets" id="p1List">
+                <li>168 px one-tap clock-in/out &amp; attendance history</li>
+                <li>View published shifts &amp; +1 cross-midnight schedule</li>
+                <li>Submit leave, overtime, &amp; correction requests</li>
+              </ul>
+            </div>
+            <div class="portal-card dark-accent">
+              <h3 class="portal-name" id="p2Name">HR Merchant Portal</h3>
+              <div class="portal-audience" id="p2Aud">Tenant Admin, HR &amp; Managers (Web)</div>
+              <ul class="portal-bullets" id="p2List">
+                <li>CSV/Excel employee import &amp; invite activation</li>
+                <li>Leaflet geofence map &amp; weekly/monthly roster grid</li>
+                <li>Unified approval inbox &amp; attendance/OT exports</li>
+              </ul>
+            </div>
+            <div class="portal-card indigo-accent">
+              <h3 class="portal-name" id="p3Name">HR SaaS Admin</h3>
+              <div class="portal-audience" id="p3Aud">Platform Super Admin, Support &amp; Finance</div>
+              <ul class="portal-bullets" id="p3List">
+                <li>Tenant lifecycle, plan caps &amp; global announcements</li>
+                <li>Mandatory 2FA &amp; aggregate platform health stats</li>
+                <li>Zero default employee PII; consent-audited support</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Privacy & MVP Boundary Note -->
+        <div class="trust-strip" id="trustStrip">
+          <span><strong>Privacy-Explicit &amp; MVP-Honest:</strong> Location is captured solely on clock-in/out tap (no 24/7 tracking). siHR exports clean attendance &amp; approved overtime CSV/Excel sheets as payroll inputs—without payroll calculation, biometric hardware, or complex ERP bloat.</span>
+        </div>
+      </div>
+
+      <!-- Demo CTA Footer -->
+      <footer class="cta-footer">
+        <div class="cta-left">
+          <h3 id="ctaTitle">Ready to Go Live Across All Branches in Under 1 Day?</h3>
+          <p id="ctaSub">Book a 20-minute walkthrough or launch a 14-day guided pilot tenant with CSV employee import.</p>
+        </div>
+        <div class="cta-right">
+          <div class="cta-contact" id="ctaContact">
+            <strong>hello@sihr.app</strong><br>
+            <span>WIB Mon–Fri · 09:00–18:00</span>
+          </div>
+          <a href="#demo" class="cta-pill" id="ctaBtn" onclick="return false;">Request Guided Pilot &rarr;</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    const COPY = {
+      en: {
+        title: "siHR — Product One-Pager & B2B Sales Sheet",
+        toolbarHint: "Bilingual EN / ID · Strict PRD MVP Scope",
+        printBtn: "Print / Save A4 PDF",
+        heroPill: "Workforce Operations, Verified",
+        heroTitle: "Calm, Location-Verified Attendance & Shift Operations for Multi-Branch Teams.",
+        heroSubtitle: "Replace fragmented spreadsheets, paper timesheets, and WhatsApp approvals with one multi-tenant HR platform: sub-3-second mobile GPS clock-in, server-side geofencing, shift rosters, and unified leave/overtime approvals.",
+        m1Val: "< 1 Day",
+        m1Lbl: "Company setup to first clock-in",
+        m2Val: "≥ 80%",
+        m2Lbl: "Employee mobile adoption in 30 days",
+        m3Val: "< 24h",
+        m3Lbl: "Median leave & OT approval turnaround",
+        pvsKicker: "Why Teams Switch to siHR",
+        pvsTitle: "From Fragmented Manual Recaps to Verified Daily Clarity",
+        probLabel: "Before · Spreadsheets & Chat",
+        probList: [
+          "Unverified WhatsApp check-ins, paper logs, and costly branch biometric hardware.",
+          "Weekly shift copy-pasting causes hidden overlaps and leave conflicts.",
+          "Leave balances, missed punches, and overtime hours reconciled manually every cut-off."
+        ],
+        solLabel: "With siHR · Verified & Calm",
+        solList: [
+          "Server-verified GPS geofencing on existing iOS & Android phones—zero hardware lock-in.",
+          "Bulk shift assignment, copy-previous-week, cross-midnight (+1), and conflict warnings.",
+          "Unified approval inbox with clean CSV/Excel exports ready as accurate payroll inputs."
+        ],
+        featKicker: "Core MVP Capabilities",
+        featTitle: "Five Operational Pillars Built for Day-One Speed",
+        f1Title: "GPS Geofence Clock-In",
+        f1Chip: "Approved",
+        f1Desc: "Server-side Haversine check against branch center coordinates & radius. In-range taps auto-approve in <3s with mock-location detection and optional 1-device binding.",
+        f2Title: "Out-of-Range Approval",
+        f2Chip: "Pending",
+        f2Desc: "Off-site staff are never blocked: clock-ins outside radius record as Pending Approval with a required reason and optional photo for fast manager review with map pins.",
+        f3Title: "Shift Roster Planner",
+        f3Chip: "Scheduled",
+        f3Desc: "Color-coded shift master, cross-midnight (+1) shifts, copy previous week, recurring templates, tenant holiday calendar, and overlap or leave-conflict warnings.",
+        f4Title: "Leave, Overtime & Corrections",
+        f4Chip: "Unified Inbox",
+        f4Desc: "Auto-deduct/restore leave balances, half-day requests, manual attendance corrections, and OT rules (min/max/rounding) exported cleanly to CSV/Excel for payroll input.",
+        f5Title: "Multi-Tenant Isolation & Privacy",
+        f5Chip: "Tenant Safe",
+        f5Desc: "Strict data-layer tenant_id isolation, 4–12 char Company Code onboarding, full approval audit trails, and explicit consent where GPS is read only at clock-in/out.",
+        portalKicker: "Dedicated Surfaces",
+        portalTitle: "Three Role-Separated Portals Powered by One Platform",
+        p1Name: "Employee Portal",
+        p1Aud: "iOS 14+ & Android 8+ (Flutter App)",
+        p1List: [
+          "168 px one-tap clock-in/out & attendance history",
+          "View published shifts & +1 cross-midnight schedule",
+          "Submit leave, overtime, & correction requests"
+        ],
+        p2Name: "HR Merchant Portal",
+        p2Aud: "Tenant Admin, HR & Managers (Web)",
+        p2List: [
+          "CSV/Excel employee import & invite activation",
+          "Leaflet geofence map & weekly/monthly roster grid",
+          "Unified approval inbox & attendance/OT exports"
+        ],
+        p3Name: "HR SaaS Admin",
+        p3Aud: "Platform Super Admin, Support & Finance",
+        p3List: [
+          "Tenant lifecycle, plan caps & global announcements",
+          "Mandatory 2FA & aggregate platform health stats",
+          "Zero default employee PII; consent-audited support"
+        ],
+        trustHtml: "<strong>Privacy-Explicit &amp; MVP-Honest:</strong> Location is captured solely on clock-in/out tap (no 24/7 tracking). siHR exports clean attendance &amp; approved overtime CSV/Excel sheets as payroll inputs—without payroll calculation, biometric hardware, or complex ERP bloat.",
+        ctaTitle: "Ready to Go Live Across All Branches in Under 1 Day?",
+        ctaSub: "Book a 20-minute walkthrough or launch a 14-day guided pilot tenant with CSV employee import.",
+        ctaContactHtml: "<strong>hello@sihr.app</strong><br><span>WIB Mon–Fri · 09:00–18:00</span>",
+        ctaBtn: "Request Guided Pilot →"
+      },
+      id: {
+        title: "siHR — Ringkasan Produk & Lembar Penjualan B2B",
+        toolbarHint: "Dwibahasa EN / ID · Sesuai Cakupan MVP PRD",
+        printBtn: "Cetak / Simpan PDF A4",
+        heroPill: "Operasional Tenaga Kerja, Terverifikasi",
+        heroTitle: "Absensi Terverifikasi Lokasi & Jadwal Shift yang Tenang untuk Tim Multi-Cabang.",
+        heroSubtitle: "Gantikan spreadsheet terpisah, absensi kertas, dan persetujuan chat WhatsApp dengan satu platform HR multi-tenant: absen GPS < 3 detik, geofencing server, jadwal shift, serta persetujuan cuti/lembur terpadu.",
+        m1Val: "< 1 Hari",
+        m1Lbl: "Setup perusahaan hingga absen pertama",
+        m2Val: "≥ 80%",
+        m2Lbl: "Adopsi absen mobile dalam 30 hari",
+        m3Val: "< 24 Jam",
+        m3Lbl: "Median waktu persetujuan cuti & lembur",
+        pvsKicker: "Mengapa Tim Beralih ke siHR",
+        pvsTitle: "Dari Rekap Manual yang Rumit ke Kejelasan Harian Terverifikasi",
+        probLabel: "Sebelum · Spreadsheet & Chat",
+        probList: [
+          "Absen chat WhatsApp sulit diverifikasi, log kertas, dan mesin sidik jari cabang mahal.",
+          "Menyalin tabel shift mingguan memicu bentrok jadwal dan lupa potong cuti.",
+          "Saldo cuti, lupa absen pulang, dan jam lembur direkap manual tiap cut-off."
+        ],
+        solLabel: "Dengan siHR · Terverifikasi & Tenang",
+        solList: [
+          "Geofence GPS terverifikasi server di ponsel iOS & Android—tanpa beli mesin baru.",
+          "Penjadwalan massal, salin minggu lalu, shift lintas tengah malam (+1), & cek bentrok.",
+          "Kotak masuk persetujuan terpadu + ekspor CSV/Excel rapi sebagai input payroll akurat."
+        ],
+        featKicker: "Kemampuan Inti MVP",
+        featTitle: "Lima Pilar Operasional Siap Pakai Sejak Hari Pertama",
+        f1Title: "Absen Masuk GPS Geofence",
+        f1Chip: "Disetujui",
+        f1Desc: "Validasi Haversine di sisi server terhadap koordinat & radius lokasi kerja. Dalam radius otomatis disetujui <3 detik, lengkap dengan deteksi mock-location & kunci 1 perangkat.",
+        f2Title: "Persetujuan Luar Lokasi",
+        f2Chip: "Menunggu",
+        f2Desc: "Tim lapangan tidak diblokir: absen di luar radius tercatat Menunggu persetujuan dengan alasan wajib & foto opsional untuk ditinjau manajer beserta pin peta.",
+        f3Title: "Perencana Jadwal Shift",
+        f3Chip: "Terjadwal",
+        f3Desc: "Master shift berwarna, shift lintas tengah malam (+1), salin minggu lalu, templat berulang, kalender hari libur tenant, serta peringatan bentrok jadwal/cuti.",
+        f4Title: "Cuti, Lembur & Koreksi",
+        f4Chip: "Antrean Terpadu",
+        f4Desc: "Potong/pulihkan saldo cuti otomatis, cuti setengah hari, pengajuan koreksi absen, serta aturan lembur yang diekspor ke CSV/Excel sebagai input payroll.",
+        f5Title: "Isolasi Multi-Tenant & Privasi",
+        f5Chip: "Data Terisolasi",
+        f5Desc: "Isolasi tenant_id ketat di lapisan data, onboarding Kode perusahaan 4–12 karakter, jejak audit lengkap, dan izin privasi jelas: lokasi hanya dibaca saat tombol absen ditekan.",
+        portalKicker: "Tiga Portal Khusus",
+        portalTitle: "Tiga Permukaan Berbasis Peran dalam Satu Platform",
+        p1Name: "Portal Karyawan",
+        p1Aud: "iOS 14+ & Android 8+ (Aplikasi Flutter)",
+        p1List: [
+          "Tombol absen 168 px sekali ketuk & riwayat hadir",
+          "Lihat jadwal shift & penanda +1 lintas tengah malam",
+          "Ajukan cuti, lembur, & pengajuan koreksi absen"
+        ],
+        p2Name: "Portal Perusahaan HR",
+        p2Aud: "Tenant Admin, HR & Manajer (Web)",
+        p2List: [
+          "Impor karyawan CSV/Excel & kirim tautan undangan",
+          "Peta geofence Leaflet & matriks jadwal mingguan/bulanan",
+          "Kotak masuk persetujuan & ekspor rekap absensi/lembur"
+        ],
+        p3Name: "Admin SaaS HR",
+        p3Aud: "Super Admin Platform, Dukungan & Keuangan",
+        p3List: [
+          "Siklus hidup tenant, batas paket & siaran pengumuman",
+          "Wajib 2FA & statistik kesehatan platform agregat",
+          "Tanpa akses PII karyawan bawaan; audit dukungan berizin"
+        ],
+        trustHtml: "<strong>Transparan Privasi &amp; Jujur MVP:</strong> Lokasi hanya dibaca saat tombol absen ditekan (tanpa pelacakan 24/7). siHR mengekspor lembar CSV/Excel absensi &amp; lembur disetujui sebagai input payroll—tanpa hitung gaji, mesin biometrik, atau kerumitan ERP.",
+        ctaTitle: "Siap Aktif di Semua Cabang dalam Kurang dari 1 Hari?",
+        ctaSub: "Jadwalkan demo 20 menit atau jalankan pilot terpandu 14 hari dengan impor data karyawan CSV.",
+        ctaContactHtml: "<strong>hello@sihr.app</strong><br><span>WIB Sen–Jum · 09:00–18:00</span>",
+        ctaBtn: "Ajukan Pilot Terpandu →"
+      }
+    };
+
+    function setList(id, items) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.innerHTML = items.map(item => `<li>${item}</li>`).join("");
+    }
+
+    function setLang(lang) {
+      const c = COPY[lang] || COPY.en;
+      document.documentElement.lang = lang;
+      document.documentElement.setAttribute("data-lang", lang);
+      document.title = c.title;
+
+      document.getElementById("btnEn").classList.toggle("active", lang === "en");
+      document.getElementById("btnId").classList.toggle("active", lang === "id");
+
+      const textIds = [
+        "toolbarHint", "printBtn", "heroPill", "heroTitle", "heroSubtitle",
+        "m1Val", "m1Lbl", "m2Val", "m2Lbl", "m3Val", "m3Lbl",
+        "pvsKicker", "pvsTitle", "probLabel", "solLabel",
+        "featKicker", "featTitle",
+        "f1Title", "f1Chip", "f1Desc",
+        "f2Title", "f2Chip", "f2Desc",
+        "f3Title", "f3Chip", "f3Desc",
+        "f4Title", "f4Chip", "f4Desc",
+        "f5Title", "f5Chip", "f5Desc",
+        "portalKicker", "portalTitle",
+        "p1Name", "p1Aud", "p2Name", "p2Aud", "p3Name", "p3Aud",
+        "ctaTitle", "ctaSub", "ctaBtn"
+      ];
+      for (const id of textIds) {
+        const el = document.getElementById(id);
+        if (el && c[id] !== undefined) el.textContent = c[id];
+      }
+
+      setList("probList", c.probList);
+      setList("solList", c.solList);
+      setList("p1List", c.p1List);
+      setList("p2List", c.p2List);
+      setList("p3List", c.p3List);
+
+      document.getElementById("trustStrip").innerHTML = `<span>${c.trustHtml}</span>`;
+      document.getElementById("ctaContact").innerHTML = c.ctaContactHtml;
+    }
+  </script>
+</body>
+</html>

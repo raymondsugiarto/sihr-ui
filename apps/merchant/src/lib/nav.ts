@@ -1,0 +1,237 @@
+import {
+  BuildingIcon,
+  CalendarCheckIcon,
+  CalendarDaysIcon,
+  CalendarRangeIcon,
+  ClipboardCheckIcon,
+  ClockIcon,
+  FileClockIcon,
+  FolderTreeIcon,
+  BriefcaseIcon,
+  LayoutDashboardIcon,
+  MapPinIcon,
+  PartyPopperIcon,
+  RepeatIcon,
+  SettingsIcon,
+  ShieldCheckIcon,
+  UserCogIcon,
+  UsersIcon,
+  CalendarClockIcon,
+  CalendarHeartIcon,
+  InboxIcon,
+  ListChecksIcon,
+  ScaleIcon,
+  TreePalmIcon,
+  AlarmClockPlusIcon,
+  SlidersHorizontalIcon,
+  SigmaIcon,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import type { TenantRole } from "@hr/api/merchant";
+import type { MessageKey } from "@hr/core/i18n";
+import { hasPermission, type Permission } from "./permissions";
+
+export interface NavItem {
+  href: string;
+  labelKey: MessageKey;
+  icon: LucideIcon;
+  permission: Permission;
+}
+
+export interface NavGroup {
+  labelKey: MessageKey;
+  items: NavItem[];
+}
+
+export const NAV: NavGroup[] = [
+  {
+    labelKey: "nav.group.overview",
+    items: [
+      {
+        href: "/",
+        labelKey: "nav.dashboard",
+        icon: LayoutDashboardIcon,
+        permission: "dashboard.view",
+      },
+    ],
+  },
+  {
+    labelKey: "nav.group.people",
+    items: [
+      {
+        href: "/employees",
+        labelKey: "nav.employees",
+        icon: UsersIcon,
+        permission: "employee.read",
+      },
+      {
+        href: "/departments",
+        labelKey: "nav.departments",
+        icon: FolderTreeIcon,
+        permission: "masterdata.read",
+      },
+      {
+        href: "/positions",
+        labelKey: "nav.positions",
+        icon: BriefcaseIcon,
+        permission: "masterdata.read",
+      },
+      {
+        href: "/work-locations",
+        labelKey: "nav.workLocations",
+        icon: MapPinIcon,
+        permission: "masterdata.read",
+      },
+    ],
+  },
+  {
+    labelKey: "nav.group.attendance",
+    items: [
+      {
+        href: "/attendance/approvals",
+        labelKey: "nav.approvals",
+        icon: ClipboardCheckIcon,
+        permission: "attendance.review",
+      },
+      {
+        href: "/attendance/corrections",
+        labelKey: "nav.corrections",
+        icon: FileClockIcon,
+        permission: "attendance.review",
+      },
+      {
+        href: "/attendance/daily",
+        labelKey: "nav.attendanceDaily",
+        icon: CalendarCheckIcon,
+        permission: "attendance.read",
+      },
+      {
+        href: "/attendance/monthly",
+        labelKey: "nav.attendanceMonthly",
+        icon: CalendarRangeIcon,
+        permission: "attendance.read",
+      },
+    ],
+  },
+  {
+    labelKey: "nav.group.roster",
+    items: [
+      {
+        href: "/roster",
+        labelKey: "nav.roster",
+        icon: CalendarDaysIcon,
+        permission: "roster.manage",
+      },
+      {
+        href: "/roster/team",
+        labelKey: "nav.teamRoster",
+        icon: CalendarClockIcon,
+        permission: "roster.team",
+      },
+      { href: "/shifts", labelKey: "nav.shifts", icon: ClockIcon, permission: "shift.read" },
+      {
+        href: "/roster/templates",
+        labelKey: "nav.templates",
+        icon: RepeatIcon,
+        permission: "roster.manage",
+      },
+      {
+        href: "/holidays",
+        labelKey: "nav.holidays",
+        icon: PartyPopperIcon,
+        permission: "holiday.read",
+      },
+    ],
+  },
+  {
+    labelKey: "nav.group.leave",
+    items: [
+      {
+        href: "/leave/inbox",
+        labelKey: "nav.leaveInbox",
+        icon: InboxIcon,
+        permission: "leave.review",
+      },
+      {
+        href: "/leave/requests",
+        labelKey: "nav.leaveRequests",
+        icon: ListChecksIcon,
+        permission: "leave.read",
+      },
+      {
+        href: "/leave/calendar",
+        labelKey: "nav.leaveCalendar",
+        icon: CalendarHeartIcon,
+        permission: "leave.read",
+      },
+      {
+        href: "/leave/balances",
+        labelKey: "nav.leaveBalances",
+        icon: ScaleIcon,
+        permission: "leave.read",
+      },
+      {
+        href: "/leave/types",
+        labelKey: "nav.leaveTypes",
+        icon: TreePalmIcon,
+        permission: "leave.types",
+      },
+    ],
+  },
+  {
+    labelKey: "nav.group.overtime",
+    items: [
+      {
+        href: "/overtime/inbox",
+        labelKey: "nav.overtimeInbox",
+        icon: InboxIcon,
+        permission: "overtime.review",
+      },
+      {
+        href: "/overtime/requests",
+        labelKey: "nav.overtimeRequests",
+        icon: AlarmClockPlusIcon,
+        permission: "overtime.read",
+      },
+      {
+        href: "/overtime/summary",
+        labelKey: "nav.overtimeSummary",
+        icon: SigmaIcon,
+        permission: "overtime.read",
+      },
+      {
+        href: "/overtime/rules",
+        labelKey: "nav.overtimeRules",
+        icon: SlidersHorizontalIcon,
+        permission: "overtime.read",
+      },
+    ],
+  },
+  {
+    labelKey: "nav.group.company",
+    items: [
+      { href: "/users", labelKey: "nav.users", icon: UserCogIcon, permission: "user.manage" },
+      { href: "/company", labelKey: "nav.company", icon: BuildingIcon, permission: "company.read" },
+      {
+        href: "/settings",
+        labelKey: "nav.settings",
+        icon: SettingsIcon,
+        permission: "settings.view",
+      },
+      {
+        href: "/audit-logs",
+        labelKey: "nav.auditLog",
+        icon: ShieldCheckIcon,
+        permission: "audit.read",
+      },
+    ],
+  },
+];
+
+/** The navigation visible to `role` (empty groups dropped). */
+export function navForRole(role: TenantRole): NavGroup[] {
+  return NAV.map((g) => ({
+    ...g,
+    items: g.items.filter((i) => hasPermission(role, i.permission)),
+  })).filter((g) => g.items.length > 0);
+}

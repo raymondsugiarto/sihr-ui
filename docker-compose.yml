@@ -1,0 +1,51 @@
+version: "3.7"
+# Portainer stack for the siHR web apps. Images are built and pushed by
+# .github/workflows/publish.yml; the same workflow then redeploys this stack.
+# One domain, path-based (nginx), see DEPLOYMENT.md:
+#   https://sihr.b8space.com/          -> :6033 (website)
+#   https://sihr.b8space.com/merchant/ -> :6031 (Merchant Portal)
+#   https://sihr.b8space.com/admin/    -> :6032 (SaaS Admin Portal)
+#   https://sihr.b8space.com/api/      -> :5031 (API, see the backend stack)
+services:
+  sihr-merchant:
+    container_name: sihr-merchant
+    hostname: sihr-merchant
+    image: ghcr.io/raymondsugiarto/sihr-merchant:latest
+    ports:
+      - "6031:3000"
+    deploy:
+      update_config:
+        order: start-first
+    restart: always
+    networks:
+      - platform
+
+  sihr-admin:
+    container_name: sihr-admin
+    hostname: sihr-admin
+    image: ghcr.io/raymondsugiarto/sihr-admin:latest
+    ports:
+      - "6032:3000"
+    deploy:
+      update_config:
+        order: start-first
+    restart: always
+    networks:
+      - platform
+
+  sihr-web:
+    container_name: sihr-web
+    hostname: sihr-web
+    image: ghcr.io/raymondsugiarto/sihr-web:latest
+    ports:
+      - "6033:3000"
+    deploy:
+      update_config:
+        order: start-first
+    restart: always
+    networks:
+      - platform
+
+networks:
+  platform:
+    external: true

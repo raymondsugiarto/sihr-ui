@@ -1,0 +1,3 @@
+/* The only stylesheet of the Merchant Portal: shared tokens + Leaflet's own map CSS. */
+@import "@hr/ui/globals.css";
+@import "leaflet/dist/leaflet.css";

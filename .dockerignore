@@ -1,0 +1,11 @@
+# Host build output and deps stay out of the image; the Dockerfile installs and builds inside.
+**/node_modules
+**/.next
+**/out
+**/tmp
+.git
+.github
+.env*.local
+*.log
+.DS_Store
+.claude

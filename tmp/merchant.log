@@ -1,0 +1,42 @@
+
+> hr-frontend@0.1.0 dev:merchant /Users/raymondsugiarto/Workspace/hr/frontend
+> pnpm --filter @hr/merchant dev
+
+
+> @hr/merchant@0.1.0 dev /Users/raymondsugiarto/Workspace/hr/frontend/apps/merchant
+> next dev -p 3000
+
+▲ Next.js 16.4.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.1.12:3000
+✓ Ready in 412ms
+✓ Running next.config.ts took 118ms
+
+ GET /login 200 in 608ms (next.js: 158ms, application-code: 450ms)
+ GET / 200 in 72ms (next.js: 8ms, application-code: 65ms)
+ GET /employees 200 in 24ms (next.js: 8ms, application-code: 16ms)
+ GET /departments 200 in 14ms (next.js: 5ms, application-code: 9ms)
+ GET /work-locations 200 in 22ms (next.js: 7ms, application-code: 15ms)
+ GET /positions 200 in 14ms (next.js: 5ms, application-code: 9ms)
+ GET /attendance/approvals 200 in 21ms (next.js: 8ms, application-code: 13ms)
+ GET /attendance/corrections 200 in 16ms (next.js: 6ms, application-code: 10ms)
+ GET /attendance/daily 200 in 19ms (next.js: 6ms, application-code: 13ms)
+ GET /attendance/monthly 200 in 17ms (next.js: 6ms, application-code: 11ms)
+ GET /roster 200 in 17ms (next.js: 6ms, application-code: 11ms)
+ GET /roster/team 200 in 15ms (next.js: 5ms, application-code: 10ms)
+ GET /shifts 200 in 17ms (next.js: 6ms, application-code: 10ms)
+ GET /roster/templates 200 in 19ms (next.js: 7ms, application-code: 12ms)
+○ Compiling /_not-found/page ...
+ GET / 200 in 2.5s (next.js: 441ms, application-code: 2.1s)
+ GET /admin/songs 404 in 13.1s (next.js: 11.9s, application-code: 1226ms)
+ GET /admin/master-data?kind=occasion 404 in 13.1s (next.js: 12.6s, application-code: 523ms)
+ GET /roster/templates 200 in 505ms (next.js: 65ms, application-code: 440ms)
+ GET / 200 in 340ms (next.js: 49ms, application-code: 291ms)
+ GET /roster/templates 200 in 413ms (next.js: 41ms, application-code: 371ms)
+ GET /admin/gift-animations 404 in 1177ms (next.js: 833ms, application-code: 343ms)
+ GET / 200 in 49ms (next.js: 2ms, application-code: 47ms)
+ GET /admin/samples 404 in 56ms (next.js: 7ms, application-code: 49ms)
+ GET /admin/songs 404 in 76ms (next.js: 29ms, application-code: 46ms)
+ GET /admin/master-data?kind=occasion 404 in 47ms (next.js: 10ms, application-code: 37ms)
+ HEAD / 200 in 113ms (next.js: 23ms, application-code: 90ms)
+ GET / 200 in 34ms (next.js: 2ms, application-code: 32ms)

@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>siHR — Workforce Ops &amp; Attendance ROI Calculator</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --primary: #2563EB;
+      --primary-hover: #1D4ED8;
+      --primary-soft: #DBEAFE;
+      --primary-soft-text: #1E3A8A;
+      --navy-wordmark: #182B49;
+      --success-bg: #DCFCE7;
+      --success-text: #15803D;
+      --warning-bg: #FEF3C7;
+      --warning-text: #92400E;
+      --info-bg: #DBEAFE;
+      --info-text: #1D4ED8;
+      --indigo: #4F46E5;
+      --cyan: #0891B2;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #090F1D;
+      --surface: #0F172A;
+      --surface-subtle: #1E293B;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --primary: #60A5FA;
+      --primary-hover: #3B82F6;
+      --primary-soft: #1E3A8A;
+      --primary-soft-text: #DBEAFE;
+      --success-bg: #14532D;
+      --success-text: #4ADE80;
+      --warning-bg: #78350F;
+      --warning-text: #FBBF24;
+      --info-bg: #1E3A8A;
+      --info-text: #60A5FA;
+      --cyan: #22D3EE;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Topbar */
+    .topbar {
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-divider { width: 1px; height: 20px; background: var(--border-strong); }
+    .brand-subtitle { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: var(--surface-subtle); }
+    .btn-primary {
+      background: #2563EB;
+      border-color: #2563EB;
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: #1D4ED8; }
+    .btn:focus-visible, .seg-btn:focus-visible, input:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+      outline-offset: 1px;
+    }
+
+    /* Main */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    .header-block {
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .header-block h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .header-block p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 760px;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .card-sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Presets */
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .preset-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Form Controls */
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .field-val {
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .input-box {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #2563EB;
+      cursor: pointer;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 18px 0;
+    }
+
+    /* Assumptions Accordion */
+    details.assumptions {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    details.assumptions summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.assumptions summary::-webkit-details-marker { display: none; }
+    .assumptions-body {
+      margin-top: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    /* Results Panel */
+    .hero-result {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #050B18 0%, #0F2047 58%, #1D4ED8 100%);
+      color: #FFFFFF;
+      padding: 24px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+    .hero-result-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #BFDBFE;
+      margin-bottom: 6px;
+    }
+    .hero-result-value {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero-result-sub {
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .kpi-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Breakdown Bars */
+    .bar-item {
+      margin-bottom: 14px;
+    }
+    .bar-item:last-child { margin-bottom: 0; }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .bar-track {
+      height: 10px;
+      background: var(--surface-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .disclaimer-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 1px solid #334155;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 920px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .field-grid, .kpi-grid { grid-template-columns: 1fr; }
+      .hero-result-value { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none;" aria-hidden="true">
+    <symbol id="sihr-wordmark" viewBox="0 0 380 160">
+      <g transform="translate(23.5, 19.4)">
+        <path d="M 71.0 58.8 L 50.8 58.8 C 49.8 51.5, 45.0 47.8, 36.8 47.8 C 28.0 47.8, 22.8 51.2, 22.8 56.5 C 22.8 62.0, 28.5 64.2, 41.8 67.2 C 61.2 71.5, 73.0 78.5, 73.0 94.2 C 73.0 110.8, 58.8 121.2, 37.2 121.2 C 15.0 121.2, 1.0 109.8, 1.0 93.2 L 21.0 93.2 C 21.6 101.6, 27.8 106.2, 38.0 106.2 C 47.5 106.2, 52.8 102.2, 52.8 96.0 C 52.8 89.6, 47.0 86.8, 33.8 83.8 C 14.2 79.2, 2.8 73.2, 2.8 57.0 C 2.8 42.0, 16.5 32.8, 36.8 32.8 C 56.8 32.8, 70.2 42.8, 71.0 58.8 Z"/>
+        <path d="M 96.4 0.0 A 12.2 12.2 0 1 1 96.39 0.0 Z"/>
+        <path d="M 85.0 35.0 L 107.2 35.0 L 107.2 119.0 L 85.0 119.0 Z"/>
+        <path d="M 125.5 3.0 L 148.5 3.0 L 148.5 51.0 L 198.5 51.0 L 198.5 3.0 L 221.5 3.0 L 221.5 35.5 L 243.5 13.5 C 251.5 5.5, 259.5 3.0, 272.0 3.0 L 285.5 3.0 C 312.5 3.0, 329.2 18.0, 329.2 41.0 C 329.2 58.2, 319.8 69.8, 304.2 74.6 L 332.0 119.0 L 306.0 119.0 L 281.2 78.2 L 263.5 78.2 L 263.5 119.0 L 241.0 119.0 L 241.0 59.0 L 263.5 36.5 L 263.5 58.8 L 285.5 58.8 C 299.0 58.8, 306.5 52.0, 306.5 41.2 C 306.5 30.2, 299.0 23.5, 285.5 23.5 L 271.5 23.5 C 265.0 23.5, 260.5 25.5, 255.0 31.0 L 234.5 51.5 C 221.5 64.5, 209.2 71.0, 190.5 71.0 L 148.5 71.0 L 148.5 119.0 L 125.5 119.0 Z"/>
+        <path d="M 198.5 80.6 C 206.8 80.4, 214.5 78.4, 221.5 74.8 L 221.5 119.0 L 198.5 119.0 Z"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-lockup">
+        <svg id="navLogo" width="74" height="31" role="img" aria-label="siHR logo" style="fill: var(--navy-wordmark);">
+          <use href="#sihr-wordmark"/>
+        </svg>
+        <div class="brand-divider"></div>
+        <span class="brand-subtitle" data-i18n="toolLabel">Workforce Ops ROI Calculator</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="segmented" role="group" aria-label="Language selector">
+          <button type="button" class="seg-btn active" data-lang="en">EN</button>
+          <button type="button" class="seg-btn" data-lang="id">ID</button>
+        </div>
+        <div class="segmented" role="group" aria-label="Currency selector">
+          <button type="button" class="seg-btn active" data-curr="IDR">IDR</button>
+          <button type="button" class="seg-btn" data-curr="USD">USD</button>
+        </div>
+        <button type="button" id="themeToggle" class="btn" aria-pressed="false">Dark Mode</button>
+        <button type="button" id="copySummaryBtn" class="btn btn-primary" data-i18n="copySummary">Copy Summary</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="header-block">
+      <div class="eyebrow" data-i18n="eyebrow">Operational Impact Estimator</div>
+      <h1 data-i18n="pageTitle">siHR Workforce Ops &amp; Attendance ROI Calculator</h1>
+      <p data-i18n="pageSubtitle">
+        Estimate monthly admin hours and operational cost reclaimed when replacing manual spreadsheets and chat approvals with GPS-verified attendance, shift rostering, and unified leave/overtime workflows.
+      </p>
+    </div>
+
+    <div class="layout-grid">
+      <!-- LEFT: INPUTS -->
+      <div class="card">
+        <h2 class="card-title" data-i18n="inputsTitle">1. Company &amp; Weekly Admin Workload</h2>
+        <p class="card-sub" data-i18n="inputsSub">Adjust your current team footprint and weekly HR/Ops manual hours.</p>
+
+        <div class="preset-row" aria-label="Company size presets">
+          <button type="button" class="preset-chip" data-preset="sme" data-i18n="presetSme">Growing SME (45 staff · 2 sites)</button>
+          <button type="button" class="preset-chip" data-preset="multi" data-i18n="presetMulti">Multi-Branch (140 staff · 6 sites)</button>
+          <button type="button" class="preset-chip" data-preset="ops" data-i18n="presetOps">Shift Ops (320 staff · 12 sites)</button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="employees">
+              <span data-i18n="lblEmployees">Total Employees</span>
+              <span class="field-val" id="valEmployees">80</span>
+            </label>
+            <input id="employees" type="number" class="input-box" min="5" max="5000" step="1" value="80">
+          </div>
+
+          <div class="field">
+            <label for="branches">
+              <span data-i18n="lblBranches">Branches / Work Locations</span>
+              <span class="field-val" id="valBranches">4</span>
+            </label>
+            <input id="branches" type="number" class="input-box" min="1" max="500" step="1" value="4">
+          </div>
+
+          <div class="field full">
+            <label for="hourlyCost">
+              <span data-i18n="lblHourlyCost">HR / Ops Admin Hourly Cost</span>
+              <span class="field-val" id="valHourlyCost">Rp 65.000</span>
+            </label>
+            <input id="hourlyCost" type="number" class="input-box" min="1" step="1000" value="65000">
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label for="hrsAttendance">
+              <span data-i18n="lblHrsAtt">Weekly hours: Attendance recap &amp; log verification</span>
+              <span class="field-val" id="valHrsAtt">6.0 hrs/wk</span>
+            </label>
+            <input id="hrsAttendance" type="range" min="0" max="40" step="0.5" value="6">
+          </div>
+
+          <div class="field full">
+            <label for="hrsRoster">
+              <span data-i18n="lblHrsRoster">Weekly hours: Shift roster planning &amp; updates</span>
+              <span class="field-val" id="valHrsRoster">4.5 hrs/wk</span>
+            </label>
+            <input id="hrsRoster" type="range" min="0" max="40" step="0.5" value="4.5">
+          </div>
+
+          <div class="field full">
+            <label for="hrsApprovals">
+              <span data-i18n="lblHrsApp">Weekly hours: Leave, overtime &amp; correction approvals</span>
+              <span class="field-val" id="valHrsApp">4.0 hrs/wk</span>
+            </label>
+            <input id="hrsApprovals" type="range" min="0" max="40" step="0.5" value="4">
+          </div>
+        </div>
+
+        <details class="assumptions">
+          <summary>
+            <span data-i18n="assumptionsTitle">2. Editable Time-Savings Assumptions</span>
+            <span class="field-val" id="avgReductionLabel">~66% avg</span>
+          </summary>
+          <div class="assumptions-body">
+            <div class="field">
+              <label for="saveAtt">
+                <span data-i18n="lblSaveAtt">Attendance recap time saved (Geofence auto-approve + CSV export)</span>
+                <span class="field-val" id="valSaveAtt">70%</span>
+              </label>
+              <input id="saveAtt" type="range" min="10" max="90" step="5" value="70">
+            </div>
+            <div class="field">
+              <label for="saveRoster">
+                <span data-i18n="lblSaveRoster">Shift rostering time saved (Copy previous week + templates)</span>
+                <span class="field-val" id="valSaveRoster">65%</span>
+              </label>
+              <input id="saveRoster" type="range" min="10" max="90" step="5" value="65">
+            </div>
+            <div class="field">
+              <label for="saveApp">
+                <span data-i18n="lblSaveApp">Leave &amp; OT approval time saved (Unified inbox + OT summary)</span>
+                <span class="field-val" id="valSaveApp">60%</span>
+              </label>
+              <input id="saveApp" type="range" min="10" max="90" step="5" value="60">
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- RIGHT: OUTPUTS -->
+      <div>
+        <div class="hero-result">
+          <div class="hero-result-label" data-i18n="outAnnualTitle">Estimated Annual Admin Cost Savings</div>
+          <div class="hero-result-value tabular" id="outAnnualSavings">Rp 0</div>
+          <div class="hero-result-sub tabular" id="outHeroSub">Based on 0 hours saved/year across 4 locations</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-tile">
+            <div class="kpi-label" data-i18n="kpiHoursMo">Monthly Hours Saved</div>
+            <div class="kpi-num tabular" id="outMonthlyHours">0 hrs</div>
+            <div class="kpi-note tabular" id="outCurrentMonthly">of 0 hrs/mo spent</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label" data-i18n="kpiCostMo">Monthly Cost Savings</div>
+            <div class="kpi-num tabular" id="outMonthlySavings">Rp 0</div>
+            <div class="kpi-note" data-i18n="kpiCostNote">Admin capacity reclaimed</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-label" data-i18n="kpiWorkdays">Workdays Reclaimed / Yr</div>
+            <div class="kpi-num tabular" id="outWorkdays">0 days</div>
+            <div class="kpi-note" data-i18n="kpiDayBasis">8-hour workday basis</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" data-i18n="breakdownTitle">Monthly Hours Saved by Workflow</h3>
+          <p class="card-sub" data-i18n="breakdownSub">Mapped directly to siHR MVP capabilities (PRD §3.3–3.7).</p>
+
+          <div class="bar-item">
+            <div class="bar-top">
+              <span data-i18n="wfAtt">GPS Geofence Attendance Recap</span>
+              <span class="tabular" id="barAttText">0 hrs/mo</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" id="barAttFill" style="width:0%; background:#2563EB;"></div>
+            </div>
+          </div>
+
+          <div class="bar-item">
+            <div class="bar-top">
+              <span data-i18n="wfRoster">Shift Roster Scheduling</span>
+              <span class="tabular" id="barRosterText">0 hrs/mo</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" id="barRosterFill" style="width:0%; background:#4F46E5;"></div>
+            </div>
+          </div>
+
+          <div class="bar-item">
+            <div class="bar-top">
+              <span data-i18n="wfApp">Leave &amp; Overtime Approvals</span>
+              <span class="tabular" id="barAppText">0 hrs/mo</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" id="barAppFill" style="width:0%; background:#0891B2;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="disclaimer-box" id="disclaimerText">
+          <strong>Estimation Disclaimer:</strong> Figures above are illustrative planning estimates derived from your editable inputs and time-savings assumptions (4.33 weeks/month). Actual results depend on tenant adoption, branch workflow complexity, and approval turnaround. siHR MVP exports approved attendance and overtime hours as CSV/Excel payroll inputs; payroll tax and salary calculation remain outside MVP scope.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const WEEKS_PER_MONTH = 4.33;
+
+      const I18N = {
+        en: {
+          toolLabel: "Workforce Ops ROI Calculator",
+          copySummary: "Copy Summary",
+          eyebrow: "Operational Impact Estimator",
+          pageTitle: "siHR Workforce Ops & Attendance ROI Calculator",
+          pageSubtitle: "Estimate monthly admin hours and operational cost reclaimed when replacing manual spreadsheets and chat approvals with GPS-verified attendance, shift rostering, and unified leave/overtime workflows.",
+          inputsTitle: "1. Company & Weekly Admin Workload",
+          inputsSub: "Adjust your current team footprint and weekly HR/Ops manual hours.",
+          presetSme: "Growing SME (45 staff · 2 sites)",
+          presetMulti: "Multi-Branch (140 staff · 6 sites)",
+          presetOps: "Shift Ops (320 staff · 12 sites)",
+          lblEmployees: "Total Employees",
+          lblBranches: "Branches / Work Locations",
+          lblHourlyCost: "HR / Ops Admin Hourly Cost",
+          lblHrsAtt: "Weekly hours: Attendance recap & log verification",
+          lblHrsRoster: "Weekly hours: Shift roster planning & updates",
+          lblHrsApp: "Weekly hours: Leave, overtime & correction approvals",
+          assumptionsTitle: "2. Editable Time-Savings Assumptions",
+          lblSaveAtt: "Attendance recap time saved (Geofence auto-approve + CSV export)",
+          lblSaveRoster: "Shift rostering time saved (Copy previous week + templates)",
+          lblSaveApp: "Leave & OT approval time saved (Unified inbox + OT summary)",
+          outAnnualTitle: "Estimated Annual Admin Cost Savings",
+          kpiHoursMo: "Monthly Hours Saved",
+          kpiCostMo: "Monthly Cost Savings",
+          kpiCostNote: "Admin capacity reclaimed",
+          kpiWorkdays: "Workdays Reclaimed / Yr",
+          kpiDayBasis: "8-hour workday basis",
+          breakdownTitle: "Monthly Hours Saved by Workflow",
+          breakdownSub: "Mapped directly to siHR MVP capabilities (PRD §3.3–3.7).",
+          wfAtt: "GPS Geofence Attendance Recap",
+          wfRoster: "Shift Roster Scheduling",
+          wfApp: "Leave & Overtime Approvals",
+          hrsWkUnit: "hrs/wk",
+          hrsMoUnit: "hrs/mo",
+          hrsUnit: "hrs",
+          daysUnit: "days",
+          avgLabel: "avg",
+          disclaimerHtml: "<strong>Estimation Disclaimer:</strong> Figures above are illustrative planning estimates derived from your editable inputs and time-savings assumptions (4.33 weeks/month). Actual results depend on tenant adoption, branch workflow complexity, and approval turnaround. siHR MVP exports approved attendance and overtime hours as CSV/Excel payroll inputs; payroll tax and salary calculation remain outside MVP scope.",
+          copiedToast: "ROI summary copied to clipboard"
+        },
+        id: {
+          toolLabel: "Kalkulator ROI Operasional HR",
+          copySummary: "Salin Ringkasan",
+          eyebrow: "Estimator Dampak Operasional",
+          pageTitle: "Kalkulator ROI Operasional & Absensi siHR",
+          pageSubtitle: "Hitung estimasi penghematan jam admin bulanan dan biaya operasional saat mengganti spreadsheet manual dan approval chat dengan absensi GPS terverifikasi, penjadwalan shift, serta approval cuti & lembur terpusat.",
+          inputsTitle: "1. Profil Perusahaan & Beban Kerja Mingguan",
+          inputsSub: "Sesuaikan jumlah karyawan, lokasi kerja, dan jam kerja manual tim HR/Ops saat ini.",
+          presetSme: "UKM Berkembang (45 staf · 2 lokasi)",
+          presetMulti: "Multi-Cabang (140 staf · 6 lokasi)",
+          presetOps: "Operasional Shift (320 staf · 12 lokasi)",
+          lblEmployees: "Total Karyawan",
+          lblBranches: "Cabang / Lokasi Kerja",
+          lblHourlyCost: "Biaya per Jam Admin HR / Ops",
+          lblHrsAtt: "Jam/minggu: Rekap absensi & verifikasi log",
+          lblHrsRoster: "Jam/minggu: Susun & perbarui jadwal shift",
+          lblHrsApp: "Jam/minggu: Approval cuti, lembur & koreksi absen",
+          assumptionsTitle: "2. Asumsi Efisiensi Waktu (Dapat Diedit)",
+          lblSaveAtt: "Hemat waktu rekap absensi (Geofence auto-approve + ekspor CSV)",
+          lblSaveRoster: "Hemat waktu jadwal shift (Salin minggu lalu + template)",
+          lblSaveApp: "Hemat waktu approval cuti & lembur (Inbox terpadu + ringkasan OT)",
+          outAnnualTitle: "Estimasi Penghematan Biaya Admin Tahunan",
+          kpiHoursMo: "Jam Hemat / Bulan",
+          kpiCostMo: "Hemat Biaya / Bulan",
+          kpiCostNote: "Kapasitas admin kembali",
+          kpiWorkdays: "Hari Kerja Hemat / Thn",
+          kpiDayBasis: "Basis 8 jam kerja/hari",
+          breakdownTitle: "Penghematan Jam Bulanan per Alur Kerja",
+          breakdownSub: "Selaras dengan kapabilitas MVP siHR (PRD §3.3–3.7).",
+          wfAtt: "Rekap Absensi GPS Geofence",
+          wfRoster: "Penjadwalan Shift (Roster)",
+          wfApp: "Approval Cuti & Lembur",
+          hrsWkUnit: "jam/mgg",
+          hrsMoUnit: "jam/bln",
+          hrsUnit: "jam",
+          daysUnit: "hari",
+          avgLabel: "rata-rata",
+          disclaimerHtml: "<strong>Catatan Estimasi:</strong> Angka di atas merupakan estimasi perencanaan berdasarkan input dan asumsi efisiensi yang dapat Anda ubah (4,33 minggu/bulan). Hasil aktual bergantung pada adopsi tim, kompleksitas cabang, dan kecepatan approval. MVP siHR mengekspor ringkasan jam absen dan lembur terverifikasi dalam format CSV/Excel sebagai input payroll; perhitungan gaji/pajak berada di luar cakupan MVP.",
+          copiedToast: "Ringkasan ROI berhasil disalin"
+        }
+      };
+
+      const state = {
+        lang: "en",
+        currency: "IDR"
+      };
+
+      const els = {
+        employees: document.getElementById("employees"),
+        branches: document.getElementById("branches"),
+        hourlyCost: document.getElementById("hourlyCost"),
+        hrsAttendance: document.getElementById("hrsAttendance"),
+        hrsRoster: document.getElementById("hrsRoster"),
+        hrsApprovals: document.getElementById("hrsApprovals"),
+        saveAtt: document.getElementById("saveAtt"),
+        saveRoster: document.getElementById("saveRoster"),
+        saveApp: document.getElementById("saveApp"),
+        valEmployees: document.getElementById("valEmployees"),
+        valBranches: document.getElementById("valBranches"),
+        valHourlyCost: document.getElementById("valHourlyCost"),
+        valHrsAtt: document.getElementById("valHrsAtt"),
+        valHrsRoster: document.getElementById("valHrsRoster"),
+        valHrsApp: document.getElementById("valHrsApp"),
+        valSaveAtt: document.getElementById("valSaveAtt"),
+        valSaveRoster: document.getElementById("valSaveRoster"),
+        valSaveApp: document.getElementById("valSaveApp"),
+        avgReductionLabel: document.getElementById("avgReductionLabel"),
+        outAnnualSavings: document.getElementById("outAnnualSavings"),
+        outHeroSub: document.getElementById("outHeroSub"),
+        outMonthlyHours: document.getElementById("outMonthlyHours"),
+        outCurrentMonthly: document.getElementById("outCurrentMonthly"),
+        outMonthlySavings: document.getElementById("outMonthlySavings"),
+        outWorkdays: document.getElementById("outWorkdays"),
+        barAttText: document.getElementById("barAttText"),
+        barRosterText: document.getElementById("barRosterText"),
+        barAppText: document.getElementById("barAppText"),
+        barAttFill: document.getElementById("barAttFill"),
+        barRosterFill: document.getElementById("barRosterFill"),
+        barAppFill: document.getElementById("barAppFill"),
+        disclaimerText: document.getElementById("disclaimerText"),
+        toast: document.getElementById("toast"),
+        themeToggle: document.getElementById("themeToggle"),
+        navLogo: document.getElementById("navLogo"),
+        copySummaryBtn: document.getElementById("copySummaryBtn")
+      };
+
+      function formatMoney(amount) {
+        if (state.currency === "IDR") {
+          return new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            maximumFractionDigits: 0
+          }).format(Math.round(amount));
+        }
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: "USD",
+          maximumFractionDigits: 0
+        }).format(Math.round(amount));
+      }
+
+      function numVal(input, fallback, minVal) {
+        const parsed = parseFloat(input.value);
+        if (!Number.isFinite(parsed) || parsed < minVal) return fallback;
+        return parsed;
+      }
+
+      function calculate() {
+        const t = I18N[state.lang];
+        const employees = Math.max(1, numVal(els.employees, 80, 1));
+        const branches = Math.max(1, numVal(els.branches, 4, 1));
+        const hourlyCost = Math.max(0, numVal(els.hourlyCost, state.currency === "IDR" ? 65000 : 18, 0));
+
+        const hrsAtt = numVal(els.hrsAttendance, 6, 0);
+        const hrsRoster = numVal(els.hrsRoster, 4.5, 0);
+        const hrsApp = numVal(els.hrsApprovals, 4, 0);
+
+        const pctAtt = numVal(els.saveAtt, 70, 0) / 100;
+        const pctRoster = numVal(els.saveRoster, 65, 0) / 100;
+        const pctApp = numVal(els.saveApp, 60, 0) / 100;
+
+        const moAttCurrent = hrsAtt * WEEKS_PER_MONTH;
+        const moRosterCurrent = hrsRoster * WEEKS_PER_MONTH;
+        const moAppCurrent = hrsApp * WEEKS_PER_MONTH;
+        const totalMoCurrent = moAttCurrent + moRosterCurrent + moAppCurrent;
+
+        const moAttSaved = moAttCurrent * pctAtt;
+        const moRosterSaved = moRosterCurrent * pctRoster;
+        const moAppSaved = moAppCurrent * pctApp;
+        const totalMoSaved = moAttSaved + moRosterSaved + moAppSaved;
+
+        const annualHoursSaved = totalMoSaved * 12;
+        const monthlyCostSaved = totalMoSaved * hourlyCost;
+        const annualCostSaved = monthlyCostSaved * 12;
+        const workdaysReclaimed = annualHoursSaved / 8;
+        const avgPct = totalMoCurrent > 0 ? Math.round((totalMoSaved / totalMoCurrent) * 100) : Math.round(((pctAtt + pctRoster + pctApp) / 3) * 100);
+
+        // Update input labels
+        els.valEmployees.textContent = employees.toLocaleString(state.lang === "id" ? "id-ID" : "en-US");
+        els.valBranches.textContent = branches.toLocaleString(state.lang === "id" ? "id-ID" : "en-US");
+        els.valHourlyCost.textContent = formatMoney(hourlyCost);
+        els.valHrsAtt.textContent = hrsAtt.toFixed(1) + " " + t.hrsWkUnit;
+        els.valHrsRoster.textContent = hrsRoster.toFixed(1) + " " + t.hrsWkUnit;
+        els.valHrsApp.textContent = hrsApp.toFixed(1) + " " + t.hrsWkUnit;
+        els.valSaveAtt.textContent = Math.round(pctAtt * 100) + "%";
+        els.valSaveRoster.textContent = Math.round(pctRoster * 100) + "%";
+        els.valSaveApp.textContent = Math.round(pctApp * 100) + "%";
+        els.avgReductionLabel.textContent = "~" + avgPct + "% " + t.avgLabel;
+
+        // Update KPI outputs
+        els.outAnnualSavings.textContent = formatMoney(annualCostSaved);
+        els.outMonthlySavings.textContent = formatMoney(monthlyCostSaved);
+        els.outMonthlyHours.textContent = totalMoSaved.toFixed(1) + " " + t.hrsUnit;
+        els.outWorkdays.textContent = Math.round(workdaysReclaimed) + " " + t.daysUnit;
+
+        if (state.lang === "id") {
+          els.outHeroSub.textContent = "Berdasarkan " + Math.round(totalMoSaved * 12) + " jam/tahun dihemat untuk " + employees + " karyawan (" + branches + " lokasi)";
+          els.outCurrentMonthly.textContent = "dari " + totalMoCurrent.toFixed(1) + " jam/bln saat ini";
+        } else {
+          els.outHeroSub.textContent = "Based on " + Math.round(totalMoSaved * 12) + " hours/year saved across " + employees + " employees (" + branches + " locations)";
+          els.outCurrentMonthly.textContent = "of " + totalMoCurrent.toFixed(1) + " hrs/mo spent";
+        }
+
+        // Breakdown bars
+        const maxBar = Math.max(moAttSaved, moRosterSaved, moAppSaved, 1);
+        els.barAttText.textContent = moAttSaved.toFixed(1) + " " + t.hrsMoUnit;
+        els.barRosterText.textContent = moRosterSaved.toFixed(1) + " " + t.hrsMoUnit;
+        els.barAppText.textContent = moAppSaved.toFixed(1) + " " + t.hrsMoUnit;
+        els.barAttFill.style.width = Math.round((moAttSaved / maxBar) * 100) + "%";
+        els.barRosterFill.style.width = Math.round((moRosterSaved / maxBar) * 100) + "%";
+        els.barAppFill.style.width = Math.round((moAppSaved / maxBar) * 100) + "%";
+
+        return {
+          employees,
+          branches,
+          totalMoSaved,
+          monthlyCostSaved,
+          annualCostSaved,
+          workdaysReclaimed
+        };
+      }
+
+      function applyLanguage(lang) {
+        state.lang = lang;
+        const t = I18N[lang];
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+        els.disclaimerText.innerHTML = t.disclaimerHtml;
+        document.querySelectorAll("[data-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+        });
+        calculate();
+      }
+
+      function applyCurrency(curr) {
+        if (state.currency === curr) return;
+        state.currency = curr;
+        if (curr === "USD") {
+          els.hourlyCost.step = "1";
+          els.hourlyCost.value = "18";
+        } else {
+          els.hourlyCost.step = "1000";
+          els.hourlyCost.value = "65000";
+        }
+        document.querySelectorAll("[data-curr]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-curr") === curr);
+        });
+        calculate();
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        setTimeout(function () {
+          els.toast.classList.remove("show");
+        }, 2000);
+      }
+
+      // Event bindings
+      [
+        els.employees, els.branches, els.hourlyCost,
+        els.hrsAttendance, els.hrsRoster, els.hrsApprovals,
+        els.saveAtt, els.saveRoster, els.saveApp
+      ].forEach(function (input) {
+        input.addEventListener("input", calculate);
+      });
+
+      document.querySelectorAll("[data-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.getAttribute("data-lang"));
+        });
+      });
+
+      document.querySelectorAll("[data-curr]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyCurrency(btn.getAttribute("data-curr"));
+        });
+      });
+
+      document.querySelectorAll("[data-preset]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const p = btn.getAttribute("data-preset");
+          if (p === "sme") {
+            els.employees.value = 45;
+            els.branches.value = 2;
+            els.hrsAttendance.value = 4.5;
+            els.hrsRoster.value = 3;
+            els.hrsApprovals.value = 2.5;
+          } else if (p === "multi") {
+            els.employees.value = 140;
+            els.branches.value = 6;
+            els.hrsAttendance.value = 8.5;
+            els.hrsRoster.value = 6;
+            els.hrsApprovals.value = 5.5;
+          } else if (p === "ops") {
+            els.employees.value = 320;
+            els.branches.value = 12;
+            els.hrsAttendance.value = 14;
+            els.hrsRoster.value = 10;
+            els.hrsApprovals.value = 8;
+          }
+          calculate();
+        });
+      });
+
+      els.themeToggle.addEventListener("click", function () {
+        const root = document.documentElement;
+        const nextDark = root.getAttribute("data-theme") !== "dark";
+        root.setAttribute("data-theme", nextDark ? "dark" : "light");
+        els.themeToggle.setAttribute("aria-pressed", String(nextDark));
+        els.themeToggle.textContent = nextDark ? "Light Mode" : "Dark Mode";
+        els.navLogo.style.fill = nextDark ? "#FFFFFF" : "#182B49";
+      });
+
+      els.copySummaryBtn.addEventListener("click", function () {
+        const res = calculate();
+        const t = I18N[state.lang];
+        const summary = state.lang === "id"
+          ? "Estimasi ROI siHR (" + res.employees + " karyawan, " + res.branches + " lokasi): Hemat " + res.totalMoSaved.toFixed(1) + " jam/bln (" + formatMoney(res.monthlyCostSaved) + "/bln atau " + formatMoney(res.annualCostSaved) + "/tahun; " + Math.round(res.workdaysReclaimed) + " hari kerja/tahun)."
+          : "siHR ROI Estimate (" + res.employees + " employees, " + res.branches + " locations): Save " + res.totalMoSaved.toFixed(1) + " hrs/mo (" + formatMoney(res.monthlyCostSaved) + "/mo or " + formatMoney(res.annualCostSaved) + "/year; " + Math.round(res.workdaysReclaimed) + " workdays/year).";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).then(function () {
+            showToast(t.copiedToast);
+          }).catch(function () {
+            showToast(summary);
+          });
+        } else {
+          showToast(summary);
+        }
+      });
+
+      applyLanguage("en");
+    })();
+  </script>
+</body>
+</html>
