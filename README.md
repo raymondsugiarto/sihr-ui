@@ -218,6 +218,6 @@ Overtime (PRD 3.6), noticed while building the screens:
 
 - Employee mobile features (clock in/out, self-service, own roster) — Flutter app, out of scope.
 - SaaS Admin: 2FA, IP allowlist, impersonation, announcements, invoices, platform dashboard (not in the backend).
-- Shift swap (FR-4.7, post-MVP), employee-side overtime submission and own summary (mobile; the API client has `createRequest`, `myRequests`, `mySummary`), employee-side leave application and own balances (mobile; the API client has `createRequest`, `myRequests`, `myBalances` but the portal has no screen for them), Excel import/export (backend is CSV only).
+- Shift swap (FR-4.7, post-MVP), employee-side overtime submission and own summary (mobile; the API client has `createRequest`, `myRequests`, `mySummary`), employee-side leave application and own balances (mobile; the API client has `createRequest`, `myRequests`, `myBalances` but the portal has no screen for them), Excel import (exports offer CSV and Excel).
 - No end-to-end tests against a live backend (no PostgreSQL in this environment). Pages were smoke-tested with the API
   mocked in the browser (see the final report).

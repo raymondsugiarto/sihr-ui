@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon, Loader2Icon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { toast } from "sonner";
-import { errorMessage, saveDownload } from "@hr/api/core";
+import { errorMessage, saveDownload, type ExportFormat } from "@hr/api/core";
 import { DAY_STATUSES, type DayStatus, type EventOutput } from "@hr/api/merchant";
 import { addDays, isCivilDate } from "@hr/core/dates";
 import { formatMinutes } from "@hr/core/format";
@@ -26,6 +26,7 @@ import {
   TableRow,
 } from "@hr/ui/components/table";
 import { useApiList } from "@hr/ui/hooks/use-api";
+import { ExportButtons } from "@/components/export-buttons";
 import { DayStatusBadge } from "@/components/status-badges";
 import { useFormat } from "@/components/tenant-provider";
 import { useMasterData } from "@/hooks/use-master-data";
@@ -59,7 +60,6 @@ export function DailyView() {
   const [date, setDate] = React.useState("");
   const [departmentId, setDepartmentId] = React.useState("");
   const [status, setStatus] = React.useState<DayStatus | "">("");
-  const [exporting, setExporting] = React.useState(false);
 
   // "Today" is the tenant's today, not the browser's.
   React.useEffect(() => {
@@ -79,21 +79,17 @@ export function DailyView() {
   );
   const { state, reload } = useApiList(load, t("daily.loadFailed"));
 
-  async function exportCsv() {
-    setExporting(true);
+  async function exportAs(format: ExportFormat) {
     try {
       saveDownload(
-        await api.attendance.exportDays({
-          date,
-          departmentId: departmentId || undefined,
-          status: status || undefined,
-        }),
-        `attendance-${date}.csv`,
+        await api.attendance.exportDays(
+          { date, departmentId: departmentId || undefined, status: status || undefined },
+          format,
+        ),
+        `attendance-${date}.${format}`,
       );
     } catch (err) {
       toast.error(errorMessage(err, t("daily.exportFailed")));
-    } finally {
-      setExporting(false);
     }
   }
 
@@ -106,16 +102,7 @@ export function DailyView() {
       <PageHeader
         title={t("nav.attendanceDaily")}
         description={t("daily.description", { zone: fmt.timezone })}
-        actions={
-          <Button variant="outline" onClick={exportCsv} disabled={!valid || exporting}>
-            {exporting ? (
-              <Loader2Icon aria-hidden className="animate-spin" />
-            ) : (
-              <DownloadIcon aria-hidden />
-            )}
-            {t("common.exportCsv")}
-          </Button>
-        }
+        actions={<ExportButtons onExport={exportAs} disabled={!valid} />}
       />
       <Card>
         <CardContent className="space-y-4">

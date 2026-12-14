@@ -54,6 +54,8 @@ describe("route guards by role", () => {
     ["/overtime/requests", { tenant_admin: true, hr: true, manager: true, employee: false }],
     ["/overtime/summary", { tenant_admin: true, hr: true, manager: true, employee: false }],
     ["/overtime/rules", { tenant_admin: true, hr: true, manager: true, employee: false }],
+    ["/reports", { tenant_admin: true, hr: true, manager: true, employee: false }],
+    ["/reports/attendance", { tenant_admin: true, hr: true, manager: true, employee: false }],
     ["/shifts", { tenant_admin: true, hr: true, manager: true, employee: false }],
     ["/users", { tenant_admin: true, hr: false, manager: false, employee: false }],
     ["/settings", { tenant_admin: true, hr: true, manager: false, employee: false }],

@@ -222,7 +222,11 @@ export function LandingView() {
                     <div className="grid items-center gap-8 lg:grid-cols-12">
                       <div className="space-y-4 lg:col-span-5">
                         <Badge variant="info">{portal.audience}</Badge>
-                        <h3 className="text-h2 font-semibold tracking-tight">{portal.headline}</h3>
+                        {portal.headline && (
+                          <h3 className="text-h2 font-semibold tracking-tight">
+                            {portal.headline}
+                          </h3>
+                        )}
                         <p className="text-muted-foreground text-sm leading-relaxed">
                           {portal.subhead}
                         </p>
@@ -262,7 +266,7 @@ export function LandingView() {
           </div>
         </section>
 
-        {/* 4. Five MVP Capabilities + Geofence Diagram */}
+        {/* 4. Capabilities & roadmap + Geofence Diagram */}
         <section
           id="features"
           aria-labelledby="features-heading"
@@ -282,13 +286,10 @@ export function LandingView() {
             </div>
 
             <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {copy.features.items.map((feature, index) => (
+              {copy.features.items.map((feature) => (
                 <Card
                   key={feature.title}
-                  className={cn(
-                    "border-border bg-card rounded-2xl border p-6 shadow-none ring-0",
-                    index === 4 ? "md:col-span-2 lg:col-span-1" : "",
-                  )}
+                  className={cn("border-border bg-card rounded-2xl border p-6 shadow-none ring-0")}
                 >
                   <CardHeader className="px-0 pt-0">
                     <Badge variant={TONE_BADGE_VARIANT[feature.tone]} className="mb-1.5">
@@ -353,7 +354,7 @@ export function LandingView() {
           </div>
         </section>
 
-        {/* 6. Transparent MVP Pricing */}
+        {/* 6. Transparent Pricing */}
         <section
           id="pricing"
           aria-labelledby="pricing-heading"
@@ -506,12 +507,9 @@ export function LandingView() {
             </div>
 
             <div>
-              <div className="max-w-2xl space-y-2">
-                <p className="text-primary text-xs font-semibold tracking-wider uppercase">
-                  {copy.faq.kicker}
-                </p>
+              <div className="max-w-2xl">
                 <h2 id="faq-heading" className="text-h2 font-semibold tracking-tight sm:text-3xl">
-                  {copy.faq.title}
+                  {copy.faq.kicker}
                 </h2>
               </div>
 

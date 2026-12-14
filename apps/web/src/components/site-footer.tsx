@@ -17,13 +17,15 @@ export function SiteFooter() {
         <div className="grid gap-10 md:grid-cols-12">
           <div className="space-y-4 md:col-span-5">
             <div className="inline-flex items-center gap-3">
-              <Image
-                src="/brand/sihr-logo-white.svg"
-                alt="siHR"
-                width={96}
-                height={40}
-                className="h-9 w-auto"
-              />
+              <Link href="/" aria-label="siHR Home" className="inline-flex rounded-md">
+                <Image
+                  src="/brand/sihr-logo-white.svg"
+                  alt="siHR"
+                  width={96}
+                  height={40}
+                  className="h-9 w-auto"
+                />
+              </Link>
               <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-xs font-medium text-cyan-300">
                 {siteConfig.tagline}
               </span>

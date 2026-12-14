@@ -7,7 +7,7 @@ export interface PortalShowcaseItem {
   id: "employee" | "merchant" | "admin";
   tab: string;
   audience: string;
-  headline: string;
+  headline?: string;
   subhead: string;
   bullets: string[];
   privacyNote: string;
@@ -112,7 +112,6 @@ export interface LandingLocaleCopy {
   };
   faq: {
     kicker: string;
-    title: string;
     items: FaqItem[];
   };
   pilot: {
@@ -309,7 +308,6 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
           id: "admin",
           tab: "HR SaaS Admin (Platform)",
           audience: "For Platform Operators & Multi-Entity Groups",
-          headline: "Governance-first multi-tenant administration—with zero default PII access.",
           subhead:
             "Provision company workspaces, assign plans and seat limits, and audit every platform action while strictly protecting tenant employee privacy.",
           bullets: [
@@ -329,38 +327,194 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
       ],
     },
     features: {
-      kicker: "Verified MVP Capabilities",
-      title: "Five operational pillars ready from day one.",
+      kicker: "Product capabilities & roadmap",
+      title: "Everything siHR does today—and everything we are building next.",
       items: [
         {
-          title: "Server-Side GPS Geofencing",
-          chip: "Approved",
+          title: "Multi-Tenant Workspace & Company Code",
+          chip: "Available",
           tone: "success",
-          desc: "Coordinates, GPS accuracy, and authoritative server time are validated server-side using Haversine distance against branch radiuses. In-range clock-ins auto-approve in under 3 seconds.",
+          desc: "Self-serve sign-up with a 4–12 character Company code, a guided trial, and strict tenant_id isolation enforced at the data layer.",
+        },
+        {
+          title: "Roles, Invites & Secure Sign-In",
+          chip: "Available",
+          tone: "success",
+          desc: "Tenant Admin, HR, Manager, and Employee roles, invite links, password reset, rotating refresh tokens, and separate sign-in for each portal.",
+        },
+        {
+          title: "Employee Records & Master Data",
+          chip: "Available",
+          tone: "success",
+          desc: "Profiles, employment details, departments, positions, work locations, reporting lines, and one-click deactivation when someone leaves.",
+        },
+        {
+          title: "CSV Import/Export & Documents",
+          chip: "Available",
+          tone: "success",
+          desc: "Onboard a whole branch with validated CSV import, export employee lists, and attach ID or contract documents to each record.",
+        },
+        {
+          title: "Server-Side GPS Geofencing",
+          chip: "Available",
+          tone: "success",
+          desc: "Coordinates, GPS accuracy, and authoritative server time are validated with Haversine distance against branch radiuses. In-range clock-ins auto-approve in under 3 seconds.",
         },
         {
           title: "Calm Out-of-Range Workflow",
-          chip: "Pending approval",
-          tone: "warning",
-          desc: "Field teams are never locked out. Out-of-range clock-ins record cleanly with a mandatory employee reason and GPS pin, routing straight to the manager's approval inbox with map context.",
+          chip: "Available",
+          tone: "success",
+          desc: "Field teams are never locked out. Out-of-range clock-ins record with a mandatory reason and GPS pin, then route to the manager's approval inbox with map context.",
+        },
+        {
+          title: "Anti-Fraud Controls",
+          chip: "Available",
+          tone: "success",
+          desc: "Mock-location detection, low GPS accuracy thresholds, and optional one-device-per-account binding protect attendance integrity.",
+        },
+        {
+          title: "Attendance Corrections",
+          chip: "Available",
+          tone: "success",
+          desc: "Forgot to clock in? Employees file a correction request that goes through the same approval flow and leaves an audit trail.",
+        },
+        {
+          title: "Attendance Records, Maps & Exports",
+          chip: "Available",
+          tone: "success",
+          desc: "Daily and monthly attendance lists with late, early-leave, and absent status, a clock-in map, and CSV/Excel export.",
         },
         {
           title: "Cross-Midnight Shift Rostering",
-          chip: "Scheduled",
-          tone: "info",
-          desc: "Build shift templates with 8 color presets, break durations, and cross-midnight (+1) support. Copy previous week, apply recurring schedules, sync tenant holidays, and catch overlaps before publishing.",
+          chip: "Available",
+          tone: "success",
+          desc: "Shift templates with colors, breaks, and cross-midnight support. Copy last week, bulk-assign, apply recurring patterns, mark holidays, and catch overlaps before publishing.",
         },
         {
-          title: "Leave, Overtime & Payroll Inputs",
-          chip: "Unified queue",
-          tone: "info",
-          desc: "Configure paid/unpaid leave types (with half-day requests and optional attachments), auto-deduct/restore balances, enforce overtime rules, and export CSV/Excel summaries as clean payroll inputs.",
+          title: "Leave Management",
+          chip: "Available",
+          tone: "success",
+          desc: "Paid and unpaid leave types, half-day requests, attachments, balances that deduct and restore automatically, approvals, and a team leave calendar.",
         },
         {
-          title: "Anti-Fraud & < 1 Day Onboarding",
-          chip: "Tenant isolated",
-          tone: "neutral",
-          desc: "Protect attendance integrity with mock-location detection, low GPS accuracy thresholds, and optional 1-device-per-account binding. Onboard an entire branch via CSV import and a 4–12 character Company code.",
+          title: "Overtime Requests & Rules",
+          chip: "Available",
+          tone: "success",
+          desc: "Employees request overtime, managers approve, and rules for minimum duration, daily and monthly caps, and rounding keep it consistent. Monthly summaries export as payroll input.",
+        },
+        {
+          title: "Employee Mobile App",
+          chip: "Available",
+          tone: "success",
+          desc: "Android and iOS app for clock in/out, attendance history, roster, leave, overtime, and a limited self-service profile.",
+        },
+        {
+          title: "Audit Trail",
+          chip: "Available",
+          tone: "success",
+          desc: "Approvals and key profile changes are recorded, so every decision can be traced to who made it and when.",
+        },
+        {
+          title: "SaaS Admin Portal",
+          chip: "Available",
+          tone: "success",
+          desc: "Manage tenants across trial, active, suspended, and terminated states, assign plans and employee caps, manage platform staff, and review a platform audit log.",
+        },
+        {
+          title: "Unified Approval Inbox",
+          chip: "Available",
+          tone: "success",
+          desc: "One queue for leave, overtime, out-of-range attendance, and corrections, so approvers work from a single place.",
+        },
+        {
+          title: "Push, Email & In-App Notifications",
+          chip: "In development",
+          tone: "warning",
+          desc: "Alerts for submissions, approvals, and roster publishing on mobile, email, and inside the app.",
+        },
+        {
+          title: "Offline Clock-In & Sync",
+          chip: "In development",
+          tone: "warning",
+          desc: "Queue a clock-in on the phone when there is no signal and sync it later, clearly flagged as offline.",
+        },
+        {
+          title: "Dashboards & Reports",
+          chip: "Available",
+          tone: "success",
+          desc: "Headcount, today's attendance, late list, pending approvals, and leave and overtime summaries, with CSV/Excel export.",
+        },
+        {
+          title: "Consented Support Impersonation",
+          chip: "In development",
+          tone: "warning",
+          desc: "Platform support can sign in as a tenant only with the tenant's consent, for a limited time, with every step logged.",
+        },
+        {
+          title: "Platform Security Hardening",
+          chip: "In development",
+          tone: "warning",
+          desc: "Mandatory 2FA, an IP allowlist, and stricter sessions for platform staff.",
+        },
+        {
+          title: "Announcements & Feature Flags",
+          chip: "In development",
+          tone: "warning",
+          desc: "Broadcast maintenance notices and release notes to tenants, and switch features on or off per plan.",
+        },
+        {
+          title: "Leave Accrual & HR Second Level",
+          chip: "In development",
+          tone: "warning",
+          desc: "Rule-based leave accrual and an optional HR second approval level after the direct manager.",
+        },
+        {
+          title: "Billing & Invoices",
+          chip: "In development",
+          tone: "warning",
+          desc: "Plans, invoices, usage, and manual payment confirmation, followed by self-serve payment gateway checkout.",
+        },
+        {
+          title: "Payroll",
+          chip: "Planned",
+          tone: "info",
+          desc: "Salary calculation, income tax, and social security, built on the attendance, leave, and overtime data already in siHR.",
+        },
+        {
+          title: "Shift Swap & Auto-Scheduling",
+          chip: "Planned",
+          tone: "info",
+          desc: "Employees swap shifts with approval, and the roster fills itself from rules and availability.",
+        },
+        {
+          title: "Face Recognition, Wi-Fi & BLE Attendance",
+          chip: "Planned",
+          tone: "info",
+          desc: "More ways to verify presence: face recognition, Wi-Fi, and Bluetooth beacons alongside GPS.",
+        },
+        {
+          title: "SSO, Custom Roles & Custom Domains",
+          chip: "Planned",
+          tone: "info",
+          desc: "Single sign-on per company, roles you define yourself, and your own domain for the portal.",
+        },
+        {
+          title: "Custom Multi-Level Workflows",
+          chip: "Planned",
+          tone: "info",
+          desc: "Build approval chains with as many levels and conditions as your company needs.",
+        },
+        {
+          title: "Advanced Analytics & Org Chart",
+          chip: "Planned",
+          tone: "info",
+          desc: "Trends across attendance, leave, and overtime, plus an interactive organization chart.",
+        },
+        {
+          title: "HRIS & Accounting Integrations",
+          chip: "Planned",
+          tone: "info",
+          desc: "Native connectors to other HR and accounting systems, so data flows without exports.",
         },
       ],
       diagramCaption:
@@ -376,12 +530,12 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
       secondaryCta: "View Product One-Pager",
     },
     pricing: {
-      kicker: "Transparent MVP Packaging",
+      kicker: "Transparent Packaging",
       title: "Start with a 14-day guided pilot across 1–2 branches.",
       subhead:
-        "All MVP plans are provisioned manually by our onboarding team via the SaaS Admin Portal—no surprise hardware fees or automated billing traps.",
+        "All plans are provisioned manually by our onboarding team via the SaaS Admin Portal—no surprise hardware fees or automated billing traps.",
       footnote:
-        "*Pricing shown reflects MVP launch packages. Subscription plans and employee seat limits are assigned directly during guided onboarding (self-serve payment gateway checkout is planned post-MVP).",
+        "*Pricing shown reflects our current launch packages. Subscription plans and employee seat limits are assigned directly during guided onboarding (self-serve payment gateway checkout is on our roadmap).",
       currencyLabel: "Currency",
       tierCta: "Start 14-Day Pilot",
       tiers: [
@@ -446,7 +600,6 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
     },
     faq: {
       kicker: "Frequently Asked Questions",
-      title: "Honest answers on MVP scope, privacy, and rollout.",
       items: [
         {
           q: "Does siHR track employee GPS locations continuously after work hours?",
@@ -454,11 +607,11 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
         },
         {
           q: "Does siHR calculate monthly salaries, PPh 21, or BPJS?",
-          a: "Not in MVP—by design. siHR focuses 100% on accurate attendance verification, shift scheduling, leave balances, and overtime rules. It exports clean daily/monthly attendance and approved overtime summaries in CSV/Excel as payroll-ready inputs for your existing payroll workflow or accountant.",
+          a: "Not yet—payroll is on our roadmap. Today siHR focuses on accurate attendance verification, shift scheduling, leave balances, and overtime rules. It exports clean daily/monthly attendance and approved overtime summaries in CSV/Excel as payroll-ready inputs for your existing payroll workflow or accountant.",
         },
         {
           q: "Do we need face recognition or branch fingerprint hardware?",
-          a: "No. Face recognition and biometric hardware integrations are not part of MVP. Employees clock in on their existing Android 8+ or iOS 14+ phones, while siHR protects integrity via server-side Haversine geofencing, mock-location checks, GPS accuracy thresholds, and optional 1-device-per-account binding.",
+          a: "No. Face recognition and biometric integrations are on our roadmap, but you do not need them today. Employees clock in on their existing Android 8+ or iOS 14+ phones, while siHR protects integrity via server-side Haversine geofencing, mock-location checks, GPS accuracy thresholds, and optional 1-device-per-account binding.",
         },
         {
           q: "What happens if field staff or technicians clock in outside the office geofence?",
@@ -632,8 +785,6 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
           id: "admin",
           tab: "Admin SaaS HR (Platform)",
           audience: "Untuk Operator Platform & Grup Multi-Perusahaan",
-          headline:
-            "Administrasi platform multi-tenant mengutamakan tata kelola—tanpa akses PII bawaan.",
           subhead:
             "Kelola tenant perusahaan, tetapkan paket dan batas karyawan, serta audit setiap aktivitas platform sambil menjaga ketat privasi data karyawan tiap tenant.",
           bullets: [
@@ -653,38 +804,194 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
       ],
     },
     features: {
-      kicker: "Kemampuan Inti MVP",
-      title: "Lima pilar operasional siap pakai sejak hari pertama.",
+      kicker: "Kapabilitas Produk & Peta Jalan",
+      title: "Semua yang sudah dijalankan siHR—dan yang sedang kami bangun.",
       items: [
         {
-          title: "GPS Geofencing Sisi Server",
-          chip: "Disetujui",
+          title: "Ruang Kerja Multi-Tenant & Kode Perusahaan",
+          chip: "Tersedia",
           tone: "success",
-          desc: "Koordinat, akurasi GPS, dan waktu server otoritatif divalidasi di server dengan kalkulasi jarak Haversine terhadap radius cabang. Absen dalam radius otomatis disetujui < 3 detik.",
+          desc: "Pendaftaran mandiri dengan Kode Perusahaan 4–12 karakter, masa uji terpandu, dan isolasi tenant_id yang ketat di lapisan data.",
         },
         {
-          title: "Alur Tenang Luar Lokasi",
-          chip: "Menunggu persetujuan",
+          title: "Peran, Undangan & Masuk Aman",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Peran Admin Tenant, HR, Manajer, dan Karyawan, tautan undangan, reset kata sandi, refresh token berotasi, serta login terpisah untuk tiap portal.",
+        },
+        {
+          title: "Data Karyawan & Data Induk",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Profil, data kepegawaian, departemen, jabatan, lokasi kerja, garis pelaporan, dan penonaktifan akses saat karyawan keluar.",
+        },
+        {
+          title: "Impor/Ekspor CSV & Dokumen",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Onboarding satu cabang lewat impor CSV tervalidasi, ekspor daftar karyawan, serta lampirkan dokumen KTP atau kontrak pada tiap data.",
+        },
+        {
+          title: "Geofence GPS di Sisi Server",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Koordinat, akurasi GPS, dan waktu server divalidasi dengan jarak Haversine terhadap radius cabang. Absen dalam radius disetujui otomatis kurang dari 3 detik.",
+        },
+        {
+          title: "Alur Luar Radius yang Tenang",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Tim lapangan tidak pernah terkunci. Absen di luar radius tercatat dengan alasan wajib dan titik GPS, lalu diteruskan ke inbox persetujuan atasan dengan peta.",
+        },
+        {
+          title: "Kontrol Anti-Kecurangan",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Deteksi mock location, batas akurasi GPS rendah, dan penguncian satu perangkat per akun (opsional) menjaga integritas absensi.",
+        },
+        {
+          title: "Koreksi Absensi",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Lupa absen? Karyawan mengajukan koreksi yang melalui alur persetujuan yang sama dan meninggalkan jejak audit.",
+        },
+        {
+          title: "Rekap Absensi, Peta & Ekspor",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Daftar absensi harian dan bulanan dengan status terlambat, pulang cepat, dan absen, peta lokasi absen, serta ekspor CSV/Excel.",
+        },
+        {
+          title: "Roster Shift Lintas Tengah Malam",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Template shift dengan warna, jam istirahat, dan dukungan lintas tengah malam. Salin minggu lalu, tugaskan massal, pola berulang, tandai libur, dan cek tumpang tindih sebelum publikasi.",
+        },
+        {
+          title: "Manajemen Cuti",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Jenis cuti berbayar dan tidak berbayar, cuti setengah hari, lampiran, saldo yang berkurang dan kembali otomatis, persetujuan, serta kalender cuti tim.",
+        },
+        {
+          title: "Pengajuan & Aturan Lembur",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Karyawan mengajukan lembur, atasan menyetujui, dan aturan durasi minimum, batas harian/bulanan, serta pembulatan menjaga konsistensi. Ringkasan bulanan diekspor sebagai input penggajian.",
+        },
+        {
+          title: "Aplikasi Mobile Karyawan",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Aplikasi Android dan iOS untuk absen masuk/pulang, riwayat absensi, jadwal, cuti, lembur, dan profil swalayan terbatas.",
+        },
+        {
+          title: "Jejak Audit",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Persetujuan dan perubahan penting pada profil tercatat, sehingga setiap keputusan dapat ditelusuri ke siapa dan kapan.",
+        },
+        {
+          title: "Portal Admin SaaS",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Kelola tenant di status trial, aktif, ditangguhkan, dan dihentikan, tetapkan paket dan batas karyawan, kelola staf platform, dan tinjau log audit platform.",
+        },
+        {
+          title: "Inbox Persetujuan Terpadu",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Satu antrean untuk cuti, lembur, absensi luar radius, dan koreksi, sehingga penyetuju bekerja dari satu tempat.",
+        },
+        {
+          title: "Notifikasi Push, Email & Dalam Aplikasi",
+          chip: "Dalam pengembangan",
           tone: "warning",
-          desc: "Pekerja lapangan tidak pernah diblokir. Absen di luar radius tersimpan rapi dengan alasan tertulis dan titik GPS, lalu masuk ke antrean persetujuan manajer lengkap dengan konteks peta.",
+          desc: "Pemberitahuan untuk pengajuan, persetujuan, dan publikasi roster lewat mobile, email, dan di dalam aplikasi.",
         },
         {
-          title: "Jadwal Shift Lintas Tengah Malam",
-          chip: "Terjadwal",
+          title: "Absen Offline & Sinkronisasi",
+          chip: "Dalam pengembangan",
+          tone: "warning",
+          desc: "Antrekan absen di ponsel saat tanpa sinyal dan sinkronkan nanti, ditandai jelas sebagai offline.",
+        },
+        {
+          title: "Dasbor & Laporan",
+          chip: "Tersedia",
+          tone: "success",
+          desc: "Jumlah karyawan, absensi hari ini, daftar terlambat, persetujuan tertunda, serta ringkasan cuti dan lembur, dengan ekspor CSV/Excel.",
+        },
+        {
+          title: "Impersonasi Dukungan Berizin",
+          chip: "Dalam pengembangan",
+          tone: "warning",
+          desc: "Dukungan platform hanya dapat masuk sebagai tenant dengan izin tenant, dalam waktu terbatas, dan setiap langkah dicatat.",
+        },
+        {
+          title: "Penguatan Keamanan Platform",
+          chip: "Dalam pengembangan",
+          tone: "warning",
+          desc: "2FA wajib, daftar IP yang diizinkan, dan sesi lebih ketat untuk staf platform.",
+        },
+        {
+          title: "Pengumuman & Feature Flag",
+          chip: "Dalam pengembangan",
+          tone: "warning",
+          desc: "Siarkan pemberitahuan pemeliharaan dan catatan rilis ke tenant, serta aktifkan atau matikan fitur per paket.",
+        },
+        {
+          title: "Akrual Cuti & Persetujuan Tahap HR",
+          chip: "Dalam pengembangan",
+          tone: "warning",
+          desc: "Akrual cuti berbasis aturan dan tahap persetujuan HR opsional setelah atasan langsung.",
+        },
+        {
+          title: "Penagihan & Faktur",
+          chip: "Dalam pengembangan",
+          tone: "warning",
+          desc: "Paket, faktur, pemakaian, dan konfirmasi pembayaran manual, diikuti pembayaran mandiri lewat payment gateway.",
+        },
+        {
+          title: "Penggajian",
+          chip: "Direncanakan",
           tone: "info",
-          desc: "Susun master shift dengan 8 pilihan warna, jam istirahat, dan dukungan lintas tengah malam (+1). Salin jadwal minggu lalu, pakai templat berulang, sinkronkan hari libur, dan deteksi bentrok sebelum terbit.",
+          desc: "Perhitungan gaji, pajak penghasilan, dan jaminan sosial, dibangun di atas data absensi, cuti, dan lembur yang sudah ada di siHR.",
         },
         {
-          title: "Cuti, Lembur & Input Payroll",
-          chip: "Antrean terpadu",
+          title: "Tukar Shift & Penjadwalan Otomatis",
+          chip: "Direncanakan",
           tone: "info",
-          desc: "Atur jenis cuti berbayar/tidak berbayar (termasuk setengah hari dan lampiran opsional), potong/pulihkan saldo otomatis, terapkan aturan lembur, dan ekspor ringkasan CSV/Excel sebagai input payroll yang bersih.",
+          desc: "Karyawan bertukar shift dengan persetujuan, dan roster terisi sendiri dari aturan dan ketersediaan.",
         },
         {
-          title: "Anti-Kecurangan & Setup < 1 Hari",
-          chip: "Data terisolasi",
-          tone: "neutral",
-          desc: "Jaga integritas absensi dengan deteksi mock location, batas akurasi GPS rendah, dan penguncian 1 perangkat opsional. Aktifkan seluruh cabang lewat impor CSV dan Kode perusahaan 4–12 karakter.",
+          title: "Absensi Wajah, Wi-Fi & BLE",
+          chip: "Direncanakan",
+          tone: "info",
+          desc: "Cara verifikasi kehadiran tambahan: pengenalan wajah, Wi-Fi, dan beacon Bluetooth di samping GPS.",
+        },
+        {
+          title: "SSO, Peran Kustom & Domain Sendiri",
+          chip: "Direncanakan",
+          tone: "info",
+          desc: "Single sign-on per perusahaan, peran yang Anda tentukan sendiri, dan domain sendiri untuk portal.",
+        },
+        {
+          title: "Alur Persetujuan Multi-Level Kustom",
+          chip: "Direncanakan",
+          tone: "info",
+          desc: "Susun rantai persetujuan dengan jumlah tingkat dan kondisi sesuai kebutuhan perusahaan Anda.",
+        },
+        {
+          title: "Analitik Lanjutan & Bagan Organisasi",
+          chip: "Direncanakan",
+          tone: "info",
+          desc: "Tren absensi, cuti, dan lembur, serta bagan organisasi interaktif.",
+        },
+        {
+          title: "Integrasi HRIS & Akuntansi",
+          chip: "Direncanakan",
+          tone: "info",
+          desc: "Konektor bawaan ke sistem HR dan akuntansi lain, sehingga data mengalir tanpa ekspor.",
         },
       ],
       diagramCaption:
@@ -700,12 +1007,12 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
       secondaryCta: "Lihat Ringkasan Produk",
     },
     pricing: {
-      kicker: "Paket MVP Transparan",
+      kicker: "Paket Transparan",
       title: "Mulai dengan Pilot Terpandu 14 Hari di 1–2 cabang.",
       subhead:
-        "Seluruh paket MVP diaktifkan secara terpandu melalui Admin SaaS HR—tanpa biaya mesin absensi atau jebakan tagihan otomatis.",
+        "Seluruh paket diaktifkan secara terpandu melalui Admin SaaS HR—tanpa biaya mesin absensi atau jebakan tagihan otomatis.",
       footnote:
-        "*Harga di atas merupakan skema paket MVP. Penetapan paket dan batas jumlah karyawan dilakukan secara langsung saat aktivasi pilot terpandu (gerbang pembayaran mandiri dijadwalkan pasca-MVP).",
+        "*Harga di atas merupakan skema paket peluncuran saat ini. Penetapan paket dan batas jumlah karyawan dilakukan secara langsung saat aktivasi pilot terpandu (gerbang pembayaran mandiri ada di peta jalan kami).",
       currencyLabel: "Mata Uang",
       tierCta: "Mulai Pilot 14 Hari",
       tiers: [
@@ -770,7 +1077,6 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
     },
     faq: {
       kicker: "Pertanyaan yang Sering Diajukan",
-      title: "Jawaban jujur seputar cakupan MVP, privasi, dan implementasi.",
       items: [
         {
           q: "Apakah siHR melacak lokasi GPS karyawan terus-menerus di luar jam kerja?",
@@ -778,11 +1084,11 @@ export const landingCopy: Record<Locale, LandingLocaleCopy> = {
         },
         {
           q: "Apakah siHR menghitung gaji bulanan, PPh 21, atau BPJS?",
-          a: "Tidak di cakupan MVP—dan itu disengaja. siHR berfokus penuh pada akurasi absensi, jadwal shift, saldo cuti, dan aturan lembur. Hasilnya diekspor dalam format CSV/Excel yang rapi sebagai input siap pakai untuk proses penggajian atau akuntan Anda.",
+          a: "Belum—penggajian ada di peta jalan kami. Saat ini siHR berfokus penuh pada akurasi absensi, jadwal shift, saldo cuti, dan aturan lembur. Hasilnya diekspor dalam format CSV/Excel yang rapi sebagai input siap pakai untuk proses penggajian atau akuntan Anda.",
         },
         {
           q: "Apakah perusahaan harus membeli mesin sidik jari atau pakai face recognition?",
-          a: "Tidak perlu. Pengenalan wajah dan integrasi mesin biometrik tidak termasuk dalam MVP. Karyawan absen dari ponsel Android 8+ atau iOS 14+ yang sudah dimiliki, sementara integritas data dijaga lewat geofence Haversine di server, deteksi mock location, batas akurasi GPS, dan penguncian 1 perangkat opsional.",
+          a: "Tidak perlu. Pengenalan wajah dan integrasi mesin biometrik ada di peta jalan kami, tetapi belum Anda butuhkan sekarang. Karyawan absen dari ponsel Android 8+ atau iOS 14+ yang sudah dimiliki, sementara integritas data dijaga lewat geofence Haversine di server, deteksi mock location, batas akurasi GPS, dan penguncian 1 perangkat opsional.",
         },
         {
           q: "Bagaimana jika tim lapangan atau teknisi absen di luar radius kantor?",
@@ -954,7 +1260,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
         id: "not-collected",
         title: "3. Data We Do NOT Collect",
         paragraphs: [
-          "In accordance with our Android manifest, iOS Info.plist, and MVP codebase, the siHR mobile app does not collect or access:",
+          "In accordance with our Android manifest, iOS Info.plist, and current codebase, the siHR mobile app does not collect or access:",
         ],
         bullets: [
           "Continuous or background location (ACCESS_BACKGROUND_LOCATION is never requested or declared).",
@@ -962,7 +1268,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
           "Health records or biometric / face-recognition templates.",
           "Device contacts, SMS/call logs, personal calendar, or web browsing history.",
           "Advertising ID (AD_ID) or third-party behavioral advertising SDKs.",
-          "Automated crash-reporting or analytics SDKs (not wired in the current MVP; this policy will be updated prior to enabling any diagnostic SDK).",
+          "Automated crash-reporting or analytics SDKs (not wired in the current release; this policy will be updated prior to enabling any diagnostic SDK).",
         ],
       },
       {
@@ -1014,7 +1320,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
         id: "changes-contact",
         title: "8. Changes to This Policy & Contact",
         paragraphs: [
-          "We may update this Privacy Policy before introducing new capabilities such as optional crash diagnostics or post-MVP modules. The latest version is always published at /privacy-policy with its updated effective date.",
+          "We may update this Privacy Policy before introducing new capabilities such as optional crash diagnostics or upcoming modules. The latest version is always published at /privacy-policy with its updated effective date.",
         ],
       },
     ],
@@ -1126,7 +1432,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
         id: "not-collected",
         title: "3. Data yang TIDAK Kami Kumpulkan",
         paragraphs: [
-          "Sesuai manifes Android, Info.plist iOS, dan kode MVP kami saat ini, aplikasi mobile siHR tidak mengumpulkan atau mengakses:",
+          "Sesuai manifes Android, Info.plist iOS, dan kode kami saat ini, aplikasi mobile siHR tidak mengumpulkan atau mengakses:",
         ],
         bullets: [
           "Lokasi terus-menerus atau di latar belakang (ACCESS_BACKGROUND_LOCATION tidak pernah diminta maupun dideklarasikan).",
@@ -1134,7 +1440,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
           "Data kesehatan maupun templat biometrik / pengenalan wajah.",
           "Daftar kontak, SMS/riwayat panggilan, kalender pribadi, atau riwayat penjelajahan web.",
           "ID Iklan (AD_ID) atau SDK pelacak iklan pihak ketiga.",
-          "SDK pelaporan kerusakan (crash logs) atau analitik otomatis (belum diaktifkan di MVP; kebijakan ini akan diperbarui sebelum SDK diagnostik apa pun ditambahkan).",
+          "SDK pelaporan kerusakan (crash logs) atau analitik otomatis (belum diaktifkan di rilis saat ini; kebijakan ini akan diperbarui sebelum SDK diagnostik apa pun ditambahkan).",
         ],
       },
       {
@@ -1184,7 +1490,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
         id: "changes-contact",
         title: "8. Perubahan Kebijakan & Kontak",
         paragraphs: [
-          "Kami dapat memperbarui Kebijakan Privasi ini sebelum merilis kemampuan baru seperti diagnostik crash opsional atau modul pasca-MVP. Versi terbaru selalu tersedia di /privacy-policy dengan tanggal berlaku yang diperbarui.",
+          "Kami dapat memperbarui Kebijakan Privasi ini sebelum merilis kemampuan baru seperti diagnostik crash opsional atau modul mendatang. Versi terbaru selalu tersedia di /privacy-policy dengan tanggal berlaku yang diperbarui.",
         ],
       },
     ],

@@ -2,9 +2,9 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { DownloadIcon, Loader2Icon, PlusIcon, SearchIcon, UploadIcon } from "lucide-react";
+import { PlusIcon, SearchIcon, UploadIcon } from "lucide-react";
 import { toast } from "sonner";
-import { errorMessage, saveDownload } from "@hr/api/core";
+import { errorMessage, saveDownload, type ExportFormat } from "@hr/api/core";
 import {
   EMPLOYEE_STATUSES,
   EMPLOYMENT_TYPES,
@@ -30,6 +30,7 @@ import {
 } from "@hr/ui/components/table";
 import { useApiList } from "@hr/ui/hooks/use-api";
 import { useDebouncedValue } from "@hr/ui/hooks/use-debounced-value";
+import { ExportButtons } from "@/components/export-buttons";
 import { useAuth } from "@/components/auth-provider";
 import { EmployeeStatusBadge } from "@/components/status-badges";
 import { useFormat } from "@/components/tenant-provider";
@@ -52,7 +53,6 @@ export function EmployeesView() {
   const [status, setStatus] = React.useState<EmployeeStatus | "">("active");
   const [employmentType, setEmploymentType] = React.useState<EmploymentType | "">("");
   const [page, setPage] = React.useState(1);
-  const [exporting, setExporting] = React.useState(false);
 
   const filters: ListEmployeesInput = React.useMemo(
     () => ({
@@ -74,15 +74,12 @@ export function EmployeesView() {
   );
   const { state, reload } = useApiList(load, t("employees.loadFailed"));
 
-  async function exportCsv() {
-    setExporting(true);
+  async function exportAs(format: ExportFormat) {
     try {
-      saveDownload(await api.employees.exportCsv(filters), "employees.csv");
+      saveDownload(await api.employees.exportCsv(filters, format), `employees.${format}`);
       toast.success(t("employees.exported"));
     } catch (err) {
       toast.error(errorMessage(err, t("employees.exportFailed")));
-    } finally {
-      setExporting(false);
     }
   }
 
@@ -101,14 +98,7 @@ export function EmployeesView() {
         actions={
           canWrite ? (
             <>
-              <Button variant="outline" onClick={exportCsv} disabled={exporting}>
-                {exporting ? (
-                  <Loader2Icon aria-hidden className="animate-spin" />
-                ) : (
-                  <DownloadIcon aria-hidden />
-                )}
-                {t("employees.exportCsv")}
-              </Button>
+              <ExportButtons onExport={exportAs} />
               <Button
                 nativeButton={false}
                 variant="outline"

@@ -20,6 +20,9 @@ export type ApiCode =
   | "ABORTED";
 
 /** One entry of the envelope `errors` array; `field` is set for validation errors. */
+/** Table exports (`?format=`): CSV, or an Excel workbook. */
+export type ExportFormat = "csv" | "xlsx";
+
 export interface ErrorDetail {
   field?: string;
   message: string;

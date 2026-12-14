@@ -44,6 +44,12 @@ export const PERMISSIONS = {
   "overtime.read": STAFF,
   /** Overtime approval inbox and approve / reject (managers: direct reports). */
   "overtime.review": STAFF,
+  /** Unified approval inbox across leave, overtime and attendance (PRD 3.7); read-only, decisions stay in each module. */
+  "approval.inbox": STAFF,
+  /** In-app notification center (PRD 3.7); every portal role sees its own notifications. */
+  "notification.read": STAFF,
+  /** Reports and the dashboard data behind them (PRD 3.7); managers only see their direct reports. */
+  "report.read": STAFF,
   /** Edit the overtime rules (the backend also lets HR cancel approved overtime). */
   "overtime.manage": HR,
   "user.manage": ADMIN,

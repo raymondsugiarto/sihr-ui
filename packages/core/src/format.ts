@@ -142,3 +142,29 @@ export function zoneLabel(timeZone: string, at: Date = new Date()): string {
     .find((p) => p.type === "timeZoneName");
   return part?.value ?? timeZone;
 }
+
+const RELATIVE_UNITS: ReadonlyArray<[Intl.RelativeTimeFormatUnit, number]> = [
+  ["year", 365 * 24 * 3600],
+  ["month", 30 * 24 * 3600],
+  ["day", 24 * 3600],
+  ["hour", 3600],
+  ["minute", 60],
+];
+
+/** "5 minutes ago" / "2 days ago"; "now" under a minute; "—" for null/invalid. */
+export function formatRelativeTime(
+  value: string | Date | null | undefined,
+  locale: Locale = "en",
+  now: Date = new Date(),
+): string {
+  if (!value) return "—";
+  const d = toDate(value);
+  if (!d) return "—";
+  const rtf = new Intl.RelativeTimeFormat(INTL_LOCALE[locale], { numeric: "auto" });
+  const seconds = Math.round((d.getTime() - now.getTime()) / 1000);
+  const abs = Math.abs(seconds);
+  for (const [unit, size] of RELATIVE_UNITS) {
+    if (abs >= size) return rtf.format(Math.trunc(seconds / size), unit);
+  }
+  return rtf.format(0, "second");
+}

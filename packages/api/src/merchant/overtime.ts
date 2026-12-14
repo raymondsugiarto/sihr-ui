@@ -1,6 +1,6 @@
 /** module/overtime (web side): rules, requests + inbox, monthly summary (PRD 3.6). */
 import { seg, unwrap, type ApiClient, type DownloadResult } from "../core/client";
-import type { ListOutput, PaginationInput } from "../core/types";
+import type { ExportFormat, ListOutput, PaginationInput } from "../core/types";
 
 export type OvertimeStatus = "pending" | "approved" | "rejected" | "cancelled";
 export const OVERTIME_STATUSES: readonly OvertimeStatus[] = [
@@ -204,8 +204,9 @@ export function createOvertimeApi(c: ApiClient) {
     },
     async exportSummary(
       input: Omit<OvertimeSummaryInput, keyof PaginationInput>,
+      format: ExportFormat = "csv",
     ): Promise<DownloadResult> {
-      return c.download("/overtime-summary/export", { query: { ...input } });
+      return c.download("/overtime-summary/export", { query: { ...input, format } });
     },
     async mySummary(month?: string, signal?: AbortSignal): Promise<OvertimeSummaryOutput> {
       return unwrap(

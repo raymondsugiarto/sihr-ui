@@ -9,6 +9,7 @@ import { ForbiddenState } from "@hr/ui/components/states";
 import { AppShell } from "@hr/ui/components/shell/app-shell";
 import { useAuth } from "@/components/auth-provider";
 import { FullPageLoader } from "@/components/full-page-loader";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { TenantProvider, useFormat, useTenant } from "@/components/tenant-provider";
 import { navForRole } from "@/lib/nav";
 import { canAccessPath } from "@/lib/routes";
@@ -65,6 +66,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       ]}
       onSignOut={() => void logout()}
       banner={<TrialBanner />}
+      headerActions={<NotificationBell />}
     >
       {canAccessPath(user.role, pathname) ? children : <ForbiddenState />}
     </AppShell>

@@ -162,5 +162,5 @@
 
   <!-- Bottom Guarantee Strip -->
   <text x="32" y="392" class="sans" font-size="11.5" font-weight="500" fill="#64748B">Strict tenant_id isolation · No biometric hardware required · No continuous background GPS tracking</text>
-  <text x="1168" y="392" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#475569">siHR MVP Architecture</text>
+  <text x="1168" y="392" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#475569">siHR Architecture</text>
 </svg>

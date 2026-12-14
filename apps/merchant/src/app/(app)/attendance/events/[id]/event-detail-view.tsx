@@ -13,6 +13,7 @@ import { PageHeader } from "@hr/ui/components/page-header";
 import { EmptyState, ErrorState, ForbiddenState, LoadingState } from "@hr/ui/components/states";
 import { useApiResource } from "@hr/ui/hooks/use-api";
 import { EventFlags } from "@/components/event-flags";
+import { EventPhoto } from "@/components/event-photo";
 import { EventLocationMap } from "@/components/map";
 import { ReviewDialog, type ReviewMode } from "@/components/review-dialog";
 import { EventStatusBadge } from "@/components/status-badges";
@@ -148,6 +149,9 @@ export function EventDetailView() {
                 <EventFlags flags={ev.flags} />
               </Row>
               <Row label={t("attendance.reason")}>{ev.reason || "—"}</Row>
+              <Row label={t("attendance.photo")}>
+                <EventPhoto eventId={ev.id} hasPhoto={ev.hasPhoto} />
+              </Row>
               {ev.reviewedAt ? (
                 <>
                   <Row label={t("attendance.reviewedAt")}>{fmt.dateTime(ev.reviewedAt)}</Row>

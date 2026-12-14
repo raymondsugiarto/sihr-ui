@@ -36,6 +36,26 @@ describe("leaveRequestBody", () => {
     expect(form.get("endHalfDay")).toBe("false");
     expect((form.get("file") as File).name).toBe("note.pdf");
   });
+
+  it("passes the on-behalf fields in both bodies, and only when set", () => {
+    const base = {
+      leaveTypeId: "t1",
+      startDate: "2026-12-01",
+      endDate: "2026-12-01",
+      reason: "Call",
+    };
+    expect(leaveRequestBody({ ...base, employeeId: "e1", approve: true })).toMatchObject({
+      employeeId: "e1",
+      approve: true,
+    });
+    const file = new File(["x"], "n.pdf", { type: "application/pdf" });
+    const form = leaveRequestBody({ ...base, employeeId: "e1", approve: true, file }) as FormData;
+    expect(form.get("employeeId")).toBe("e1");
+    expect(form.get("approve")).toBe("true");
+    const own = leaveRequestBody({ ...base, file }) as FormData;
+    expect(own.has("employeeId")).toBe(false);
+    expect(own.has("approve")).toBe(false);
+  });
 });
 
 describe("leave api paths", () => {
@@ -69,5 +89,41 @@ describe("leave api paths", () => {
     expect(calls[2]?.url).toContain(
       "/leave-calendar?startDate=2026-12-01&endDate=2026-12-31&status=pending",
     );
+  });
+
+  it("exports as CSV by default and as Excel on request", async () => {
+    const { api, calls } = setup();
+    await api.exportBalances({ year: 2026 });
+    await api.exportBalances({ year: 2026 }, "xlsx");
+    expect(calls[0]?.url).toContain("/leave-balances/export?year=2026&format=csv");
+    expect(calls[1]?.url).toContain("/leave-balances/export?year=2026&format=xlsx");
+  });
+
+  it("sends the allocate-year options", async () => {
+    const calls: Array<{ body?: string }> = [];
+    const client = createApiClient({
+      baseUrl: "/api/v1",
+      tokenStore: createMemoryTokenStore(),
+      refreshPath: "/auth/refresh",
+      fetch: (async (_u: string, init: RequestInit) => {
+        calls.push({ body: typeof init.body === "string" ? init.body : undefined });
+        return new Response(
+          JSON.stringify({ code: "SUCCESS", message: "", errors: [], data: {}, timestamp: "" }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }) as unknown as typeof fetch,
+    });
+    await createLeaveApi(client).allocateYear({
+      year: 2027,
+      proRate: true,
+      carryOver: true,
+      carryOverMax: 5,
+    });
+    expect(JSON.parse(calls[0]?.body ?? "{}")).toEqual({
+      year: 2027,
+      proRate: true,
+      carryOver: true,
+      carryOverMax: 5,
+    });
   });
 });

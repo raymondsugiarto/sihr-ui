@@ -23,7 +23,7 @@ RUN corepack enable && corepack prepare pnpm@10.33.2 --activate
 # Public website settings are inlined at build time (apps/web only reads these).
 ARG NEXT_PUBLIC_SITE_URL=https://sihr.b8space.com
 ARG NEXT_PUBLIC_MERCHANT_URL=https://sihr.b8space.com/merchant
-ARG NEXT_PUBLIC_CONTACT_EMAIL=hello@sihr.app
+ARG NEXT_PUBLIC_CONTACT_EMAIL=hi.b8space@gmail.com
 ARG NEXT_PUBLIC_PLAY_STORE_URL=
 ENV NEXT_TELEMETRY_DISABLED=1 \
     NEXT_BASE_PATH=$BASE_PATH \

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { EyeIcon } from "lucide-react";
+import { EyeIcon, PlusIcon } from "lucide-react";
 import { LEAVE_REQUEST_STATUSES, type LeaveRequestStatus } from "@hr/api/merchant";
 import { useT } from "@hr/core/i18n";
 import { Button } from "@hr/ui/components/button";
@@ -22,6 +22,8 @@ import {
   TableRow,
 } from "@hr/ui/components/table";
 import { useApiList } from "@hr/ui/hooks/use-api";
+import { useAuth } from "@/components/auth-provider";
+import { FileLeaveDialog } from "@/components/leave/file-leave-dialog";
 import { EmployeeCell, LeaveRange } from "@/components/leave/leave-parts";
 import { LeaveRequestDialog } from "@/components/leave/leave-request-dialog";
 import { LeaveStatusBadge } from "@/components/status-badges";
@@ -48,6 +50,8 @@ export function LeaveRequestsView() {
   const [endDate, setEndDate] = React.useState("");
   const [page, setPage] = React.useState(1);
   const [viewId, setViewId] = React.useState<string | null>(null);
+  const [fileOpen, setFileOpen] = React.useState(false);
+  const { can } = useAuth();
 
   React.useEffect(
     () => setPage(1),
@@ -77,7 +81,17 @@ export function LeaveRequestsView() {
 
   return (
     <>
-      <PageHeader title={t("nav.leaveRequests")} description={t("leave.requestsDescription")} />
+      <PageHeader
+        title={t("nav.leaveRequests")}
+        description={t("leave.requestsDescription")}
+        actions={
+          can("leave.manage") ? (
+            <Button onClick={() => setFileOpen(true)}>
+              <PlusIcon aria-hidden /> {t("leave.onBehalf.open")}
+            </Button>
+          ) : null
+        }
+      />
       <Card>
         <CardContent className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -218,6 +232,13 @@ export function LeaveRequestsView() {
         </CardContent>
       </Card>
       <LeaveRequestDialog requestId={viewId} onClose={() => setViewId(null)} onChanged={reload} />
+      <FileLeaveDialog
+        open={fileOpen}
+        onOpenChange={setFileOpen}
+        types={types}
+        today={fmt.today()}
+        onSaved={reload}
+      />
     </>
   );
 }

@@ -5,6 +5,7 @@ import {
   formatDateTime,
   formatDistance,
   formatMinutes,
+  formatRelativeTime,
   formatTime,
   todayInZone,
 } from "./format";
@@ -45,5 +46,20 @@ describe("numbers", () => {
     expect(formatDistance(120.4)).toBe("120 m");
     expect(formatDistance(1530)).toBe("1.5 km");
     expect(formatDistance(null)).toBe("—");
+  });
+});
+
+describe("formatRelativeTime", () => {
+  const now = new Date("2026-12-14T10:00:00Z");
+  it("formats minutes, hours and days in both locales", () => {
+    expect(formatRelativeTime("2026-12-14T09:55:00Z", "en", now)).toBe("5 minutes ago");
+    expect(formatRelativeTime("2026-12-14T07:00:00Z", "en", now)).toBe("3 hours ago");
+    expect(formatRelativeTime("2026-12-12T10:00:00Z", "en", now)).toBe("2 days ago");
+    expect(formatRelativeTime("2026-12-14T09:55:00Z", "id", now)).toContain("5 menit");
+  });
+  it("handles now and invalid input", () => {
+    expect(formatRelativeTime("2026-12-14T09:59:50Z", "en", now)).toBe("now");
+    expect(formatRelativeTime(null)).toBe("—");
+    expect(formatRelativeTime("nope")).toBe("—");
   });
 });

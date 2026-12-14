@@ -29,8 +29,8 @@ describe("siHR bilingual content & PRD guardrails", () => {
   it("keeps EN and ID structural parity across landing and privacy content", () => {
     expect(landingCopy.en.portals.items).toHaveLength(3);
     expect(landingCopy.id.portals.items).toHaveLength(3);
-    expect(landingCopy.en.features.items).toHaveLength(5);
-    expect(landingCopy.id.features.items).toHaveLength(5);
+    expect(landingCopy.en.features.items.length).toBeGreaterThan(20);
+    expect(landingCopy.id.features.items).toHaveLength(landingCopy.en.features.items.length);
     expect(landingCopy.en.pricing.tiers).toHaveLength(3);
     expect(landingCopy.id.pricing.tiers).toHaveLength(3);
     expect(landingCopy.en.faq.items).toHaveLength(6);

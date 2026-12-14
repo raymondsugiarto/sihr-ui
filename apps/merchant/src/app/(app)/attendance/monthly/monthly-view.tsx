@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon, Loader2Icon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { toast } from "sonner";
-import { errorMessage, saveDownload } from "@hr/api/core";
+import { errorMessage, saveDownload, type ExportFormat } from "@hr/api/core";
 import { addMonths } from "@hr/core/dates";
 import { formatMinutes, formatMonth } from "@hr/core/format";
 import { useI18n } from "@hr/core/i18n";
@@ -23,6 +23,7 @@ import {
   TableRow,
 } from "@hr/ui/components/table";
 import { useApiList } from "@hr/ui/hooks/use-api";
+import { ExportButtons } from "@/components/export-buttons";
 import { useFormat } from "@/components/tenant-provider";
 import { useMasterData } from "@/hooks/use-master-data";
 import { api } from "@/lib/api";
@@ -36,7 +37,6 @@ export function MonthlyView() {
   const { departments } = useMasterData();
   const [month, setMonth] = React.useState("");
   const [departmentId, setDepartmentId] = React.useState("");
-  const [exporting, setExporting] = React.useState(false);
 
   React.useEffect(() => {
     setMonth((m) => m || fmt.today().slice(0, 7));
@@ -52,21 +52,17 @@ export function MonthlyView() {
   );
   const { state, reload } = useApiList(load, t("monthly.loadFailed"));
 
-  async function exportCsv() {
-    setExporting(true);
+  async function exportAs(format: ExportFormat) {
     try {
       saveDownload(
-        await api.attendance.exportDays({
-          view: "monthly",
-          month,
-          departmentId: departmentId || undefined,
-        }),
-        `attendance-${month}.csv`,
+        await api.attendance.exportDays(
+          { view: "monthly", month, departmentId: departmentId || undefined },
+          format,
+        ),
+        `attendance-${month}.${format}`,
       );
     } catch (err) {
       toast.error(errorMessage(err, t("daily.exportFailed")));
-    } finally {
-      setExporting(false);
     }
   }
 
@@ -79,16 +75,7 @@ export function MonthlyView() {
       <PageHeader
         title={t("nav.attendanceMonthly")}
         description={valid ? formatMonth(month, locale) : t("monthly.description")}
-        actions={
-          <Button variant="outline" onClick={exportCsv} disabled={!valid || exporting}>
-            {exporting ? (
-              <Loader2Icon aria-hidden className="animate-spin" />
-            ) : (
-              <DownloadIcon aria-hidden />
-            )}
-            {t("common.exportCsv")}
-          </Button>
-        }
+        actions={<ExportButtons onExport={exportAs} disabled={!valid} />}
       />
       <Card>
         <CardContent className="space-y-4">

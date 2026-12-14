@@ -323,7 +323,7 @@
     }
     .pvs-list li + li { margin-top: 3px; }
 
-    /* 5 MVP Feature Highlights */
+    /* Feature Highlights */
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -522,7 +522,7 @@
     <div class="toolbar-inner">
       <div class="toolbar-left">
         <span class="toolbar-badge">A4 Sales Sheet</span>
-        <span id="toolbarHint">Bilingual EN / ID · Strict PRD MVP Scope</span>
+        <span id="toolbarHint">Bilingual EN / ID · Product Overview</span>
       </div>
       <div class="toolbar-actions">
         <div class="lang-switch" role="group" aria-label="Language switcher">
@@ -544,6 +544,7 @@
           <div>
             <div class="brand-row">
               <!-- Exact connected-lettering siHR SVG wordmark from asset/logo/sihr-logo-white.svg -->
+              <a href="/" aria-label="siHR - back to home" style="display:inline-flex;text-decoration:none;">
               <svg class="hero-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" role="img" aria-label="siHR Connected Corporate Wordmark">
                 <title>siHR</title>
                 <g fill="#FFFFFF" transform="translate(23.5, 19.4)">
@@ -554,6 +555,7 @@
                   <path d="M 198.5 80.6 C 206.8 80.4, 214.5 78.4, 221.5 74.8 L 221.5 119.0 L 198.5 119.0 Z"/>
                 </g>
               </svg>
+              </a>
               <span class="tagline-pill" id="heroPill">Workforce Operations, Verified</span>
             </div>
             <h1 class="hero-title" id="heroTitle">Calm, Location-Verified Attendance & Shift Operations for Multi-Branch Teams.</h1>
@@ -605,11 +607,11 @@
           </div>
         </section>
 
-        <!-- 2. MVP Feature Highlights -->
+        <!-- 2. Feature Highlights -->
         <section>
           <div class="section-head">
             <div>
-              <div class="section-kicker" id="featKicker">Core MVP Capabilities</div>
+              <div class="section-kicker" id="featKicker">Core Capabilities</div>
               <h2 class="section-title" id="featTitle">Five Operational Pillars Built for Day-One Speed</h2>
             </div>
           </div>
@@ -693,9 +695,9 @@
           </div>
         </section>
 
-        <!-- Privacy & MVP Boundary Note -->
+        <!-- Privacy Note -->
         <div class="trust-strip" id="trustStrip">
-          <span><strong>Privacy-Explicit &amp; MVP-Honest:</strong> Location is captured solely on clock-in/out tap (no 24/7 tracking). siHR exports clean attendance &amp; approved overtime CSV/Excel sheets as payroll inputs—without payroll calculation, biometric hardware, or complex ERP bloat.</span>
+          <span><strong>Privacy-Explicit &amp; Transparent:</strong> Location is captured solely on clock-in/out tap (no 24/7 tracking). siHR exports clean attendance &amp; approved overtime CSV/Excel sheets as payroll inputs—without payroll calculation, biometric hardware, or complex ERP bloat.</span>
         </div>
       </div>
 
@@ -707,7 +709,7 @@
         </div>
         <div class="cta-right">
           <div class="cta-contact" id="ctaContact">
-            <strong>hello@sihr.app</strong><br>
+            <strong>hi.b8space@gmail.com</strong><br>
             <span>WIB Mon–Fri · 09:00–18:00</span>
           </div>
           <a href="#demo" class="cta-pill" id="ctaBtn" onclick="return false;">Request Guided Pilot &rarr;</a>
@@ -720,7 +722,7 @@
     const COPY = {
       en: {
         title: "siHR — Product One-Pager & B2B Sales Sheet",
-        toolbarHint: "Bilingual EN / ID · Strict PRD MVP Scope",
+        toolbarHint: "Bilingual EN / ID · Product Overview",
         printBtn: "Print / Save A4 PDF",
         heroPill: "Workforce Operations, Verified",
         heroTitle: "Calm, Location-Verified Attendance & Shift Operations for Multi-Branch Teams.",
@@ -745,7 +747,7 @@
           "Bulk shift assignment, copy-previous-week, cross-midnight (+1), and conflict warnings.",
           "Unified approval inbox with clean CSV/Excel exports ready as accurate payroll inputs."
         ],
-        featKicker: "Core MVP Capabilities",
+        featKicker: "Core Capabilities",
         featTitle: "Five Operational Pillars Built for Day-One Speed",
         f1Title: "GPS Geofence Clock-In",
         f1Chip: "Approved",
@@ -785,15 +787,15 @@
           "Mandatory 2FA & aggregate platform health stats",
           "Zero default employee PII; consent-audited support"
         ],
-        trustHtml: "<strong>Privacy-Explicit &amp; MVP-Honest:</strong> Location is captured solely on clock-in/out tap (no 24/7 tracking). siHR exports clean attendance &amp; approved overtime CSV/Excel sheets as payroll inputs—without payroll calculation, biometric hardware, or complex ERP bloat.",
+        trustHtml: "<strong>Privacy-Explicit &amp; Transparent:</strong> Location is captured solely on clock-in/out tap (no 24/7 tracking). siHR exports clean attendance &amp; approved overtime CSV/Excel sheets as payroll inputs—without payroll calculation, biometric hardware, or complex ERP bloat.",
         ctaTitle: "Ready to Go Live Across All Branches in Under 1 Day?",
         ctaSub: "Book a 20-minute walkthrough or launch a 14-day guided pilot tenant with CSV employee import.",
-        ctaContactHtml: "<strong>hello@sihr.app</strong><br><span>WIB Mon–Fri · 09:00–18:00</span>",
+        ctaContactHtml: "<strong>hi.b8space@gmail.com</strong><br><span>WIB Mon–Fri · 09:00–18:00</span>",
         ctaBtn: "Request Guided Pilot →"
       },
       id: {
         title: "siHR — Ringkasan Produk & Lembar Penjualan B2B",
-        toolbarHint: "Dwibahasa EN / ID · Sesuai Cakupan MVP PRD",
+        toolbarHint: "Dwibahasa EN / ID · Ringkasan Produk",
         printBtn: "Cetak / Simpan PDF A4",
         heroPill: "Operasional Tenaga Kerja, Terverifikasi",
         heroTitle: "Absensi Terverifikasi Lokasi & Jadwal Shift yang Tenang untuk Tim Multi-Cabang.",
@@ -818,7 +820,7 @@
           "Penjadwalan massal, salin minggu lalu, shift lintas tengah malam (+1), & cek bentrok.",
           "Kotak masuk persetujuan terpadu + ekspor CSV/Excel rapi sebagai input payroll akurat."
         ],
-        featKicker: "Kemampuan Inti MVP",
+        featKicker: "Kemampuan Inti",
         featTitle: "Lima Pilar Operasional Siap Pakai Sejak Hari Pertama",
         f1Title: "Absen Masuk GPS Geofence",
         f1Chip: "Disetujui",
@@ -858,10 +860,10 @@
           "Wajib 2FA & statistik kesehatan platform agregat",
           "Tanpa akses PII karyawan bawaan; audit dukungan berizin"
         ],
-        trustHtml: "<strong>Transparan Privasi &amp; Jujur MVP:</strong> Lokasi hanya dibaca saat tombol absen ditekan (tanpa pelacakan 24/7). siHR mengekspor lembar CSV/Excel absensi &amp; lembur disetujui sebagai input payroll—tanpa hitung gaji, mesin biometrik, atau kerumitan ERP.",
+        trustHtml: "<strong>Transparan Privasi &amp; Jujur:</strong> Lokasi hanya dibaca saat tombol absen ditekan (tanpa pelacakan 24/7). siHR mengekspor lembar CSV/Excel absensi &amp; lembur disetujui sebagai input payroll—tanpa hitung gaji, mesin biometrik, atau kerumitan ERP.",
         ctaTitle: "Siap Aktif di Semua Cabang dalam Kurang dari 1 Hari?",
         ctaSub: "Jadwalkan demo 20 menit atau jalankan pilot terpandu 14 hari dengan impor data karyawan CSV.",
-        ctaContactHtml: "<strong>hello@sihr.app</strong><br><span>WIB Sen–Jum · 09:00–18:00</span>",
+        ctaContactHtml: "<strong>hi.b8space@gmail.com</strong><br><span>WIB Sen–Jum · 09:00–18:00</span>",
         ctaBtn: "Ajukan Pilot Terpandu →"
       }
     };

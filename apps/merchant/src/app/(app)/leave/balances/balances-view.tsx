@@ -1,14 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { DownloadIcon, Loader2Icon, PencilIcon, PlusIcon, SparklesIcon } from "lucide-react";
+import { PencilIcon, PlusIcon, SparklesIcon } from "lucide-react";
 import { toast } from "sonner";
-import { errorMessage, saveDownload } from "@hr/api/core";
+import { errorMessage, saveDownload, type ExportFormat } from "@hr/api/core";
 import type { LeaveBalanceOutput } from "@hr/api/merchant";
 import { useT } from "@hr/core/i18n";
 import { Button } from "@hr/ui/components/button";
 import { Card, CardContent } from "@hr/ui/components/card";
+import { Checkbox } from "@hr/ui/components/checkbox";
 import { ConfirmDialog } from "@hr/ui/components/confirm-dialog";
+import { Input } from "@hr/ui/components/input";
 import { Label } from "@hr/ui/components/label";
 import { NativeSelect, NativeSelectOption } from "@hr/ui/components/native-select";
 import { PageHeader } from "@hr/ui/components/page-header";
@@ -24,6 +26,7 @@ import {
   TableRow,
 } from "@hr/ui/components/table";
 import { useApiList } from "@hr/ui/hooks/use-api";
+import { ExportButtons } from "@/components/export-buttons";
 import { useAuth } from "@/components/auth-provider";
 import { useFormat } from "@/components/tenant-provider";
 import { EmployeeCell } from "@/components/leave/leave-parts";
@@ -52,7 +55,6 @@ export function BalancesView() {
   const [leaveTypeId, setLeaveTypeId] = React.useState("");
   const [employee, setEmployee] = React.useState<SelectOption | null>(null);
   const [page, setPage] = React.useState(1);
-  const [exporting, setExporting] = React.useState(false);
   const [allocate, setAllocate] = React.useState<AllocatePreset | null>(null);
   const [yearOpen, setYearOpen] = React.useState(false);
 
@@ -77,14 +79,14 @@ export function BalancesView() {
   );
   const { state, reload } = useApiList(load, t("leave.balances.loadFailed"));
 
-  async function exportCsv() {
-    setExporting(true);
+  async function exportAs(format: ExportFormat) {
     try {
-      saveDownload(await api.leave.exportBalances(filters), `leave-balances-${effectiveYear}.csv`);
+      saveDownload(
+        await api.leave.exportBalances(filters, format),
+        `leave-balances-${effectiveYear}.${format}`,
+      );
     } catch (err) {
       toast.error(errorMessage(err, t("leave.balances.exportFailed")));
-    } finally {
-      setExporting(false);
     }
   }
 
@@ -113,14 +115,7 @@ export function BalancesView() {
         description={t("leave.balances.description")}
         actions={
           <>
-            <Button variant="outline" onClick={exportCsv} disabled={exporting}>
-              {exporting ? (
-                <Loader2Icon aria-hidden className="animate-spin" />
-              ) : (
-                <DownloadIcon aria-hidden />
-              )}
-              {t("common.exportCsv")}
-            </Button>
+            <ExportButtons onExport={exportAs} />
             {canManage ? (
               <>
                 <Button variant="outline" onClick={() => setYearOpen(true)}>
@@ -321,20 +316,35 @@ function AllocateYearDialog({
     types.find((lt) => lt.id === leaveTypeId)?.name ?? t("leave.balances.allTypesOption");
   const deptName =
     departments.find((d) => d.id === departmentId)?.name ?? t("employees.allDepartments");
+  const [proRate, setProRate] = React.useState(false);
+  const [carryOver, setCarryOver] = React.useState(false);
+  const [carryMax, setCarryMax] = React.useState("5");
+  const carryValue = Number(carryMax);
+  const carryInvalid = carryOver && !(carryValue > 0 && carryValue <= 365);
 
   async function run() {
+    if (carryInvalid) {
+      toast.error(t("leave.balances.carryOverMaxInvalid"));
+      throw new Error("invalid carry-over limit");
+    }
     try {
       const out = await api.leave.allocateYear({
         year,
         leaveTypeId: leaveTypeId || undefined,
         departmentId: departmentId || undefined,
+        proRate: proRate || undefined,
+        carryOver: carryOver || undefined,
+        carryOverMax: carryOver ? carryValue : undefined,
       });
       toast.success(
         t("leave.balances.yearDone", {
           created: out.created,
           skipped: out.skipped,
           year: out.year,
-        }),
+        }) +
+          (out.carriedDays > 0
+            ? " " + t("leave.balances.yearCarried", { days: out.carriedDays })
+            : ""),
       );
       onDone();
     } catch (err) {
@@ -360,6 +370,34 @@ function AllocateYearDialog({
           {t("employees.department")}: <span className="font-medium">{deptName}</span>
         </li>
       </ul>
+      <div className="mt-4 space-y-3">
+        <Label className="flex min-h-10 items-center gap-2">
+          <Checkbox checked={proRate} onCheckedChange={(c) => setProRate(c === true)} />
+          {t("leave.balances.proRate")}
+        </Label>
+        <p className="text-small text-text-muted -mt-2 ml-6">{t("leave.balances.proRateHint")}</p>
+        <Label className="flex min-h-10 items-center gap-2">
+          <Checkbox checked={carryOver} onCheckedChange={(c) => setCarryOver(c === true)} />
+          {t("leave.balances.carryOver")}
+        </Label>
+        {carryOver ? (
+          <div className="ml-6 space-y-1">
+            <Label htmlFor="carry-max">{t("leave.balances.carryOverMax")}</Label>
+            <Input
+              id="carry-max"
+              type="number"
+              inputMode="decimal"
+              min={0.5}
+              max={365}
+              step={0.5}
+              value={carryMax}
+              aria-invalid={carryInvalid}
+              onChange={(e) => setCarryMax(e.target.value)}
+              className="w-32"
+            />
+          </div>
+        ) : null}
+      </div>
     </ConfirmDialog>
   );
 }

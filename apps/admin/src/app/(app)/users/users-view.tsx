@@ -4,7 +4,7 @@ import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
-import { Loader2Icon, UserPlusIcon } from "lucide-react";
+import { Loader2Icon, ShieldOffIcon, UserPlusIcon } from "lucide-react";
 import { toast } from "sonner";
 import { errorMessage } from "@hr/api/core";
 import { PLATFORM_ROLES, type PlatformRole, type UserOutput } from "@hr/api/platform";
@@ -12,6 +12,7 @@ import { useI18n } from "@hr/core/i18n";
 import { Badge } from "@hr/ui/components/badge";
 import { Button } from "@hr/ui/components/button";
 import { Card, CardContent } from "@hr/ui/components/card";
+import { ConfirmDialog } from "@hr/ui/components/confirm-dialog";
 import {
   Dialog,
   DialogContent,
@@ -154,6 +155,7 @@ export function PlatformUsersView() {
   const { user: me } = useAuth();
   const [page, setPage] = React.useState(1);
   const [createOpen, setCreateOpen] = React.useState(false);
+  const [resetting, setResetting] = React.useState<UserOutput | null>(null);
   const load = React.useCallback(
     (signal: AbortSignal) => api.users.list({ page, pageSize: 20 }, signal),
     [page],
@@ -170,6 +172,17 @@ export function PlatformUsersView() {
       reload();
     } catch (err) {
       toast.error(errorMessage(err, t("common.actionFailed")));
+    }
+  }
+
+  async function resetTwoFactor(u: UserOutput) {
+    try {
+      await api.users.resetTwoFactor(u.id);
+      toast.success(t("admin.users.twoFactorReset", { name: u.fullName }));
+      reload();
+    } catch (err) {
+      toast.error(errorMessage(err, t("common.actionFailed")));
+      throw err; // keeps the confirmation open
     }
   }
 
@@ -202,6 +215,7 @@ export function PlatformUsersView() {
                     <TableHead>{t("common.name")}</TableHead>
                     <TableHead>{t("users.role")}</TableHead>
                     <TableHead>{t("common.status")}</TableHead>
+                    <TableHead>{t("admin.users.twoFactor")}</TableHead>
                     <TableHead>{t("users.lastLogin")}</TableHead>
                     <TableHead className="text-right">{t("common.actions")}</TableHead>
                   </TableRow>
@@ -233,10 +247,27 @@ export function PlatformUsersView() {
                           {t(`userStatus.${u.status}`)}
                         </Badge>
                       </TableCell>
+                      <TableCell>
+                        <Badge variant={u.twoFactorEnabled ? "success" : "secondary"}>
+                          {u.twoFactorEnabled
+                            ? t("admin.users.twoFactorOn")
+                            : t("admin.users.twoFactorOff")}
+                        </Badge>
+                      </TableCell>
                       <TableCell className="tabular-nums">
                         {formatInstant(u.lastLoginAt, locale)}
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="space-x-2 text-right">
+                        {u.id !== me?.id && u.twoFactorEnabled ? (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="h-10"
+                            onClick={() => setResetting(u)}
+                          >
+                            <ShieldOffIcon aria-hidden /> {t("admin.users.resetTwoFactor")}
+                          </Button>
+                        ) : null}
                         {u.id !== me?.id ? (
                           <Button
                             variant={u.status === "active" ? "destructive" : "outline"}
@@ -269,6 +300,15 @@ export function PlatformUsersView() {
         </CardContent>
       </Card>
       <CreateUserDialog open={createOpen} onOpenChange={setCreateOpen} onSaved={reload} />
+      <ConfirmDialog
+        open={resetting !== null}
+        onOpenChange={(o) => !o && setResetting(null)}
+        title={t("admin.users.resetTwoFactorTitle", { name: resetting?.fullName ?? "" })}
+        description={t("admin.users.resetTwoFactorBody")}
+        confirmLabel={t("admin.users.resetTwoFactor")}
+        destructive
+        onConfirm={() => (resetting ? resetTwoFactor(resetting) : undefined)}
+      />
     </>
   );
 }

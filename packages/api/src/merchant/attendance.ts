@@ -1,6 +1,6 @@
 /** module/attendance (web side): approval inbox, corrections, day summaries, CSV export. */
 import { seg, unwrap, type ApiClient, type DownloadResult } from "../core/client";
-import type { ListOutput, PaginationInput } from "../core/types";
+import type { ExportFormat, ListOutput, PaginationInput } from "../core/types";
 
 export type EventStatus = "approved" | "pending" | "rejected";
 export type EventType = "clock_in" | "clock_out";
@@ -174,6 +174,16 @@ export function createAttendanceApi(c: ApiClient) {
     async getEvent(id: string, signal?: AbortSignal): Promise<EventOutput> {
       return unwrap(await c.get<EventOutput>(ev(id), { signal }));
     },
+    /** The proof photo of one's own clock event (JPEG/PNG/WebP, once, within 24 h). */
+    async attachEventPhoto(id: string, file: File): Promise<EventOutput> {
+      const form = new FormData();
+      form.append("file", file);
+      return unwrap(await c.post<EventOutput>(`${ev(id)}/photo`, form));
+    },
+    /** Same visibility as the event; 404 when there is no photo. */
+    async eventPhoto(id: string, signal?: AbortSignal): Promise<DownloadResult> {
+      return c.download(`${ev(id)}/photo`, { signal });
+    },
     async approveEvent(id: string, input: ReviewInput = {}): Promise<EventOutput> {
       return unwrap(await c.post<EventOutput>(`${ev(id)}/approve`, input));
     },
@@ -200,8 +210,8 @@ export function createAttendanceApi(c: ApiClient) {
         }),
       );
     },
-    async exportDays(input: ListDaysInput): Promise<DownloadResult> {
-      return c.download("/attendance-days/export", { query: { ...input } });
+    async exportDays(input: ListDaysInput, format: ExportFormat = "csv"): Promise<DownloadResult> {
+      return c.download("/attendance-days/export", { query: { ...input, format } });
     },
     async listCorrections(
       input: ListCorrectionsInput = {},

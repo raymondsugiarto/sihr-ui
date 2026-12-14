@@ -1,6 +1,6 @@
 /** module/leave (web side): leave types, balances + report, approval inbox, requests, calendar. */
 import { seg, unwrap, type ApiClient, type DownloadResult } from "../core/client";
-import type { ListOutput, PaginationInput } from "../core/types";
+import type { ExportFormat, ListOutput, PaginationInput } from "../core/types";
 
 export type LeaveRequestStatus = "pending" | "approved" | "rejected" | "cancelled";
 
@@ -64,12 +64,20 @@ export interface AllocateLeaveYearInput {
   year: number;
   leaveTypeId?: string;
   departmentId?: string;
+  /** Employees who joined during the year get the whole months from their join month. */
+  proRate?: boolean;
+  /** Add the unused days of the previous year, at most `carryOverMax` per employee and type. */
+  carryOver?: boolean;
+  /** Required (above 0) when `carryOver` is set. */
+  carryOverMax?: number;
 }
 
 export interface AllocateLeaveYearOutput {
   year: number;
   created: number;
   skipped: number;
+  carriedDays: number;
+  proRatedRows: number;
 }
 
 export interface ListLeaveBalancesInput extends PaginationInput {
@@ -100,6 +108,10 @@ export interface LeaveBalanceOutput {
 
 /** POST /leave-requests (JSON, or multipart when `file` is set). Dates are tenant-local yyyy-MM-dd. */
 export interface CreateLeaveRequestInput {
+  /** HR / tenant admin only: file for this employee instead of oneself. */
+  employeeId?: string;
+  /** With `employeeId`: approve in the same step (never for one's own request). */
+  approve?: boolean;
   leaveTypeId: string;
   startDate: string;
   endDate: string;
@@ -216,6 +228,8 @@ export function leaveRequestBody(
   const { file, ...fields } = input;
   if (!file) return { ...fields };
   const form = new FormData();
+  if (fields.employeeId) form.append("employeeId", fields.employeeId);
+  if (fields.approve) form.append("approve", "true");
   form.append("leaveTypeId", fields.leaveTypeId);
   form.append("startDate", fields.startDate);
   form.append("endDate", fields.endDate);
@@ -273,8 +287,9 @@ export function createLeaveApi(c: ApiClient) {
     },
     async exportBalances(
       input: Omit<ListLeaveBalancesInput, keyof PaginationInput> = {},
+      format: ExportFormat = "csv",
     ): Promise<DownloadResult> {
-      return c.download("/leave-balances/export", { query: { ...input } });
+      return c.download("/leave-balances/export", { query: { ...input, format } });
     },
     async allocateBalance(input: AllocateLeaveBalanceInput): Promise<LeaveBalanceOutput> {
       return unwrap(await c.post<LeaveBalanceOutput>("/leave-balances/allocate", input));

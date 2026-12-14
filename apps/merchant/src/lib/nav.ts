@@ -25,6 +25,11 @@ import {
   AlarmClockPlusIcon,
   SlidersHorizontalIcon,
   SigmaIcon,
+  BellIcon,
+  BarChart3Icon,
+  UserRoundCheckIcon,
+  UsersRoundIcon,
+  FileSpreadsheetIcon,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { TenantRole } from "@hr/api/merchant";
@@ -52,6 +57,18 @@ export const NAV: NavGroup[] = [
         labelKey: "nav.dashboard",
         icon: LayoutDashboardIcon,
         permission: "dashboard.view",
+      },
+      {
+        href: "/approvals",
+        labelKey: "nav.unifiedInbox",
+        icon: ListChecksIcon,
+        permission: "approval.inbox",
+      },
+      {
+        href: "/notifications",
+        labelKey: "nav.notifications",
+        icon: BellIcon,
+        permission: "notification.read",
       },
     ],
   },
@@ -204,6 +221,35 @@ export const NAV: NavGroup[] = [
         labelKey: "nav.overtimeRules",
         icon: SlidersHorizontalIcon,
         permission: "overtime.read",
+      },
+    ],
+  },
+  {
+    labelKey: "nav.group.reports",
+    items: [
+      {
+        href: "/reports",
+        labelKey: "nav.reports",
+        icon: BarChart3Icon,
+        permission: "report.read",
+      },
+      {
+        href: "/reports/attendance",
+        labelKey: "nav.reportAttendance",
+        icon: UserRoundCheckIcon,
+        permission: "report.read",
+      },
+      {
+        href: "/reports/leave",
+        labelKey: "nav.reportLeave",
+        icon: FileSpreadsheetIcon,
+        permission: "report.read",
+      },
+      {
+        href: "/reports/headcount",
+        labelKey: "nav.reportHeadcount",
+        icon: UsersRoundIcon,
+        permission: "report.read",
       },
     ],
   },

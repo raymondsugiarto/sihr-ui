@@ -438,9 +438,11 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-lockup">
-        <svg id="navLogo" width="74" height="31" role="img" aria-label="siHR logo" style="fill: var(--navy-wordmark);">
-          <use href="#sihr-wordmark"/>
-        </svg>
+        <a href="/" aria-label="siHR - back to home" style="display:inline-flex;text-decoration:none;">
+          <svg id="navLogo" width="74" height="31" role="img" aria-label="siHR logo" style="fill: var(--navy-wordmark);">
+            <use href="#sihr-wordmark"/>
+          </svg>
+        </a>
         <div class="brand-divider"></div>
         <span class="brand-subtitle" data-i18n="toolLabel">Workforce Ops ROI Calculator</span>
       </div>
@@ -594,7 +596,7 @@
 
         <div class="card">
           <h3 class="card-title" data-i18n="breakdownTitle">Monthly Hours Saved by Workflow</h3>
-          <p class="card-sub" data-i18n="breakdownSub">Mapped directly to siHR MVP capabilities (PRD §3.3–3.7).</p>
+          <p class="card-sub" data-i18n="breakdownSub">Mapped directly to siHR capabilities.</p>
 
           <div class="bar-item">
             <div class="bar-top">
@@ -628,7 +630,7 @@
         </div>
 
         <div class="disclaimer-box" id="disclaimerText">
-          <strong>Estimation Disclaimer:</strong> Figures above are illustrative planning estimates derived from your editable inputs and time-savings assumptions (4.33 weeks/month). Actual results depend on tenant adoption, branch workflow complexity, and approval turnaround. siHR MVP exports approved attendance and overtime hours as CSV/Excel payroll inputs; payroll tax and salary calculation remain outside MVP scope.
+          <strong>Estimation Disclaimer:</strong> Figures above are illustrative planning estimates derived from your editable inputs and time-savings assumptions (4.33 weeks/month). Actual results depend on tenant adoption, branch workflow complexity, and approval turnaround. siHR exports approved attendance and overtime hours as CSV/Excel payroll inputs; payroll tax and salary calculation are on our roadmap and not yet part of siHR.
         </div>
       </div>
     </div>
@@ -669,7 +671,7 @@
           kpiWorkdays: "Workdays Reclaimed / Yr",
           kpiDayBasis: "8-hour workday basis",
           breakdownTitle: "Monthly Hours Saved by Workflow",
-          breakdownSub: "Mapped directly to siHR MVP capabilities (PRD §3.3–3.7).",
+          breakdownSub: "Mapped directly to siHR capabilities.",
           wfAtt: "GPS Geofence Attendance Recap",
           wfRoster: "Shift Roster Scheduling",
           wfApp: "Leave & Overtime Approvals",
@@ -678,7 +680,7 @@
           hrsUnit: "hrs",
           daysUnit: "days",
           avgLabel: "avg",
-          disclaimerHtml: "<strong>Estimation Disclaimer:</strong> Figures above are illustrative planning estimates derived from your editable inputs and time-savings assumptions (4.33 weeks/month). Actual results depend on tenant adoption, branch workflow complexity, and approval turnaround. siHR MVP exports approved attendance and overtime hours as CSV/Excel payroll inputs; payroll tax and salary calculation remain outside MVP scope.",
+          disclaimerHtml: "<strong>Estimation Disclaimer:</strong> Figures above are illustrative planning estimates derived from your editable inputs and time-savings assumptions (4.33 weeks/month). Actual results depend on tenant adoption, branch workflow complexity, and approval turnaround. siHR exports approved attendance and overtime hours as CSV/Excel payroll inputs; payroll tax and salary calculation are on our roadmap and not yet part of siHR.",
           copiedToast: "ROI summary copied to clipboard"
         },
         id: {
@@ -709,7 +711,7 @@
           kpiWorkdays: "Hari Kerja Hemat / Thn",
           kpiDayBasis: "Basis 8 jam kerja/hari",
           breakdownTitle: "Penghematan Jam Bulanan per Alur Kerja",
-          breakdownSub: "Selaras dengan kapabilitas MVP siHR (PRD §3.3–3.7).",
+          breakdownSub: "Selaras dengan kapabilitas siHR.",
           wfAtt: "Rekap Absensi GPS Geofence",
           wfRoster: "Penjadwalan Shift (Roster)",
           wfApp: "Approval Cuti & Lembur",
@@ -718,7 +720,7 @@
           hrsUnit: "jam",
           daysUnit: "hari",
           avgLabel: "rata-rata",
-          disclaimerHtml: "<strong>Catatan Estimasi:</strong> Angka di atas merupakan estimasi perencanaan berdasarkan input dan asumsi efisiensi yang dapat Anda ubah (4,33 minggu/bulan). Hasil aktual bergantung pada adopsi tim, kompleksitas cabang, dan kecepatan approval. MVP siHR mengekspor ringkasan jam absen dan lembur terverifikasi dalam format CSV/Excel sebagai input payroll; perhitungan gaji/pajak berada di luar cakupan MVP.",
+          disclaimerHtml: "<strong>Catatan Estimasi:</strong> Angka di atas merupakan estimasi perencanaan berdasarkan input dan asumsi efisiensi yang dapat Anda ubah (4,33 minggu/bulan). Hasil aktual bergantung pada adopsi tim, kompleksitas cabang, dan kecepatan approval. siHR mengekspor ringkasan jam absen dan lembur terverifikasi dalam format CSV/Excel sebagai input payroll; perhitungan gaji/pajak ada di peta jalan kami dan belum menjadi bagian siHR.",
           copiedToast: "Ringkasan ROI berhasil disalin"
         }
       };

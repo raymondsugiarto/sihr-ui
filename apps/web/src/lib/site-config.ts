@@ -1,5 +1,5 @@
 const DEFAULT_SITE_URL = "https://sihr.b8space.com";
-const DEFAULT_CONTACT_EMAIL = "hello@sihr.app";
+const DEFAULT_CONTACT_EMAIL = "hi.b8space@gmail.com";
 
 export const siteConfig = {
   name: "siHR",

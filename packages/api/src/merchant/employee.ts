@@ -1,6 +1,6 @@
 /** module/employee: employees, CSV import/export, photo, documents, invite/deactivate. */
 import { seg, unwrap, type ApiClient, type DownloadResult } from "../core/client";
-import type { ListOutput, PaginationInput } from "../core/types";
+import type { ExportFormat, ListOutput, PaginationInput } from "../core/types";
 import type { InviteOutput, TenantRole } from "./auth";
 
 export type EmployeeStatus = "active" | "inactive" | "terminated";
@@ -207,8 +207,11 @@ export function createEmployeeApi(c: ApiClient) {
     async importCsv(file: File): Promise<ImportOutput> {
       return unwrap(await c.post<ImportOutput>("/employees/import", fileForm(file)));
     },
-    async exportCsv(input: ListEmployeesInput = {}): Promise<DownloadResult> {
-      return c.download("/employees/export", { query: { ...input } });
+    async exportCsv(
+      input: ListEmployeesInput = {},
+      format: ExportFormat = "csv",
+    ): Promise<DownloadResult> {
+      return c.download("/employees/export", { query: { ...input, format } });
     },
     async photo(id: string, signal?: AbortSignal): Promise<DownloadResult> {
       return c.download(`${byId(id)}/photo`, { signal });

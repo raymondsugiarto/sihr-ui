@@ -210,6 +210,25 @@ export const leaveAllocateSchema = z
     message: "An entitlement cannot be negative",
   });
 
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Pick a date");
+
+/** HR files a leave request for an employee (POST /leave-requests with employeeId). */
+export const leaveOnBehalfSchema = z
+  .object({
+    employeeId: z.string().min(1, "Pick an employee"),
+    leaveTypeId: z.string().min(1, "Pick a leave type"),
+    startDate: isoDate,
+    endDate: isoDate,
+    startHalfDay: z.boolean(),
+    endHalfDay: z.boolean(),
+    reason: z.string().trim().min(3, "Give a reason (at least 3 characters)").max(1000),
+    approve: z.boolean(),
+  })
+  .refine((v) => v.endDate >= v.startDate, {
+    path: ["endDate"],
+    message: "The end date cannot be before the start date",
+  });
+
 export const leaveAllocateYearSchema = z.object({
   year: intIn(2000, 2100),
   leaveTypeId: optionalUuid,
@@ -291,6 +310,7 @@ export type SettingsValues = z.infer<typeof settingsSchema>;
 export type ShiftValues = z.infer<typeof shiftSchema>;
 export type OvertimeRulesValues = z.infer<typeof overtimeRulesSchema>;
 export type LeaveTypeValues = z.infer<typeof leaveTypeSchema>;
+export type LeaveOnBehalfValues = z.infer<typeof leaveOnBehalfSchema>;
 export type LeaveAllocateValues = z.infer<typeof leaveAllocateSchema>;
 export type LeaveAllocateYearValues = z.infer<typeof leaveAllocateYearSchema>;
 export type TemplateValues = z.infer<typeof templateSchema>;

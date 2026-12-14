@@ -53,6 +53,8 @@ interface AppShellProps {
   onSignOut: () => void;
   /** Optional banner above the content (e.g. trial notice). */
   banner?: React.ReactNode;
+  /** Optional controls in the header, left of the user menu (e.g. a notification bell). */
+  headerActions?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -184,6 +186,7 @@ export function AppShell({
   menuLinks,
   onSignOut,
   banner,
+  headerActions,
   children,
 }: AppShellProps) {
   const { t } = useI18n();
@@ -231,6 +234,7 @@ export function AppShell({
             <MenuIcon aria-hidden />
           </Button>
           <div className="flex-1" />
+          {headerActions}
           <UserMenu
             userName={userName}
             userSubtitle={userSubtitle}

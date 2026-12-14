@@ -34,12 +34,53 @@ export interface UserOutput {
   role: PlatformRole;
   status: PlatformUserStatus;
   lastLoginAt: string | null;
+  /** false until the account has enrolled an authenticator (mandatory before it can sign in) */
+  twoFactorEnabled: boolean;
   createdAt: string;
   updatedAt: string;
 }
 
-export interface LoginOutput extends TokenOutput {
+/** A finished sign-in: tokens (flattened in the JSON) plus the user. */
+export interface SessionOutput extends TokenOutput {
   user: UserOutput;
+}
+
+/**
+ * The password step passed but a second factor is pending. "verify": enter an authenticator code (or a
+ * recovery code); "setup": enroll an authenticator first. The challenge is valid for a few minutes and
+ * opens only the /platform/auth/2fa/* endpoints.
+ */
+export interface TwoFactorChallengeOutput {
+  twoFactor: "verify" | "setup";
+  challengeToken: string;
+  challengeExpiresAt: string;
+}
+
+/** POST /platform/auth/login answers with one of the two. */
+export type LoginOutput = SessionOutput | TwoFactorChallengeOutput;
+
+export function isTwoFactorChallenge(out: LoginOutput): out is TwoFactorChallengeOutput {
+  return "challengeToken" in out && Boolean(out.challengeToken);
+}
+
+/** POST /platform/auth/2fa/setup and /enable take the challenge. */
+export interface TwoFactorSetupOutput {
+  /** base32 key to type into an authenticator app */
+  secret: string;
+  /** otpauth:// URI (what a QR code would encode) */
+  otpauthUri: string;
+}
+
+/** POST /platform/auth/2fa/enable: the finished session plus the one-time recovery codes. */
+export interface EnableTwoFactorOutput extends SessionOutput {
+  recoveryCodes: string[];
+}
+
+/** POST /platform/auth/2fa/verify: give either `code` or `recoveryCode`. */
+export interface VerifyTwoFactorInput {
+  challengeToken: string;
+  code?: string;
+  recoveryCode?: string;
 }
 
 export interface CreateUserInput {
@@ -178,6 +219,29 @@ export function createPlatformApi(c: ApiClient) {
       async login(input: LoginInput): Promise<LoginOutput> {
         return unwrap(await c.post<LoginOutput>("/platform/auth/login", input, { auth: false }));
       },
+      async setupTwoFactor(challengeToken: string): Promise<TwoFactorSetupOutput> {
+        return unwrap(
+          await c.post<TwoFactorSetupOutput>(
+            "/platform/auth/2fa/setup",
+            { challengeToken },
+            { auth: false },
+          ),
+        );
+      },
+      async enableTwoFactor(challengeToken: string, code: string): Promise<EnableTwoFactorOutput> {
+        return unwrap(
+          await c.post<EnableTwoFactorOutput>(
+            "/platform/auth/2fa/enable",
+            { challengeToken, code },
+            { auth: false },
+          ),
+        );
+      },
+      async verifyTwoFactor(input: VerifyTwoFactorInput): Promise<SessionOutput> {
+        return unwrap(
+          await c.post<SessionOutput>("/platform/auth/2fa/verify", input, { auth: false }),
+        );
+      },
       async logout(input: RefreshInput): Promise<void> {
         await c.post("/platform/auth/logout", input, { auth: false });
       },
@@ -249,6 +313,10 @@ export function createPlatformApi(c: ApiClient) {
       },
       async update(id: string, input: UpdateUserInput): Promise<UserOutput> {
         return unwrap(await c.patch<UserOutput>(`/platform/users/${seg(id)}`, input));
+      },
+      /** Clears a lost second factor and ends the account's sessions; they enroll again at next sign-in. */
+      async resetTwoFactor(id: string): Promise<UserOutput> {
+        return unwrap(await c.post<UserOutput>(`/platform/users/${seg(id)}/reset-two-factor`, {}));
       },
     },
     audit: {

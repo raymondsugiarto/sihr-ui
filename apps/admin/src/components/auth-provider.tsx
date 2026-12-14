@@ -3,7 +3,13 @@
 import * as React from "react";
 import { toast } from "sonner";
 import { ApiError, toSessionTokens } from "@hr/api/core";
-import type { LoginInput, UserOutput } from "@hr/api/platform";
+import {
+  isTwoFactorChallenge,
+  type LoginInput,
+  type SessionOutput,
+  type TwoFactorChallengeOutput,
+  type UserOutput,
+} from "@hr/api/platform";
 import { useT } from "@hr/core/i18n";
 import { api, onSessionExpired, SESSION_KEY, tokenStore } from "@/lib/api";
 import { hasPermission, isPlatformRole, type Permission } from "@/lib/permissions";
@@ -17,7 +23,13 @@ interface AuthContextValue {
   state: AuthState;
   user: UserOutput | null;
   can: (p: Permission) => boolean;
-  login: (input: LoginInput) => Promise<void>;
+  /**
+   * Password step. Resolves to null once signed in, or to the two-factor challenge that the second step
+   * (verify, or set up then enable) must answer; no session exists until then.
+   */
+  login: (input: LoginInput) => Promise<TwoFactorChallengeOutput | null>;
+  /** Stores a finished session (after the second factor passed) and signs in. */
+  completeSignIn: (session: SessionOutput) => Promise<void>;
   logout: (notice?: string) => Promise<void>;
 }
 
@@ -72,9 +84,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("storage", onStorage);
   }, [loadMe]);
 
-  const login = React.useCallback(
-    async (input: LoginInput) => {
-      const out = await api.auth.login(input);
+  const completeSignIn = React.useCallback(
+    async (out: SessionOutput) => {
       if (!isPlatformRole(out.user.role)) {
         await api.auth.logout({ refreshToken: out.refreshToken }).catch(() => undefined);
         throw new Error(t("admin.notStaff"));
@@ -83,6 +94,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setState({ status: "authenticated", user: out.user });
     },
     [t],
+  );
+
+  const login = React.useCallback(
+    async (input: LoginInput) => {
+      const out = await api.auth.login(input);
+      if (isTwoFactorChallenge(out)) return out;
+      await completeSignIn(out);
+      return null;
+    },
+    [completeSignIn],
   );
 
   const logout = React.useCallback(async (notice?: string) => {
@@ -94,8 +115,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const value = React.useMemo<AuthContextValue>(() => {
     const user = state.status === "authenticated" ? state.user : null;
-    return { state, user, can: (p) => hasPermission(user?.role, p), login, logout };
-  }, [state, login, logout]);
+    return { state, user, can: (p) => hasPermission(user?.role, p), login, completeSignIn, logout };
+  }, [state, login, completeSignIn, logout]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
