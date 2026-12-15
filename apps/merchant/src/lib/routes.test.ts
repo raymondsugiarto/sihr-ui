@@ -67,6 +67,8 @@ describe("route guards by role", () => {
     ["/settings", { tenant_admin: true, hr: true, manager: false, employee: false }],
     ["/audit-logs", { tenant_admin: true, hr: true, manager: false, employee: false }],
     ["/company", { tenant_admin: true, hr: true, manager: true, employee: false }],
+    ["/billing", { tenant_admin: true, hr: false, manager: false, employee: false }],
+    ["/billing/invoices/inv1", { tenant_admin: true, hr: false, manager: false, employee: false }],
   ];
   for (const [path, expected] of cases) {
     it(`guards ${path}`, () => {
@@ -154,6 +156,16 @@ describe("navigation per role", () => {
     for (const role of ["manager", "employee"] as const) {
       expect(hrefs(role).some((h) => h.startsWith("/payroll"))).toBe(false);
     }
+  });
+
+  it("shows Billing to the tenant admin only", () => {
+    expect(hrefs("tenant_admin")).toContain("/billing");
+    for (const role of ["hr", "manager", "employee"] as const) {
+      expect(hrefs(role)).not.toContain("/billing");
+      expect(hasPermission(role, "billing.read")).toBe(false);
+    }
+    expect(hasPermission("tenant_admin", "billing.read")).toBe(true);
+    expect(requiredPermission("/billing/invoices/x")).toBe("billing.read");
   });
 
   it("gives employees no web navigation", () => {

@@ -6,6 +6,7 @@ export const ROUTE_RULES: ReadonlyArray<{ prefix: string; permission: Permission
   { prefix: "/plans", permission: "plan.read" },
   { prefix: "/users", permission: "platformUser.manage" },
   { prefix: "/audit-logs", permission: "audit.read" },
+  { prefix: "/billing", permission: "billing.read" },
 ];
 
 function matches(prefix: string, pathname: string): boolean {

@@ -16,6 +16,11 @@ export const PERMISSIONS = {
   "plan.delete": SUPER,
   "platformUser.manage": SUPER,
   "audit.read": SUPER,
+  /** Billing and invoices: the backend refuses support everywhere (module/billing router.go). */
+  "billing.read": BILLING,
+  "billing.write": BILLING,
+  /** Reversing a recorded payment is super_admin only. */
+  "billing.reversePayment": SUPER,
 } as const satisfies Record<string, readonly PlatformRole[]>;
 
 export type Permission = keyof typeof PERMISSIONS;

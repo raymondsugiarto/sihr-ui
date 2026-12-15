@@ -65,6 +65,8 @@ export const PERMISSIONS = {
   "settings.view": HR,
   "settings.write": ADMIN,
   "audit.read": HR,
+  /** The company's plan, usage and invoices from the platform: tenant_admin only (backend: /billing RequireRoles admin). */
+  "billing.read": ADMIN,
   "account.self": STAFF,
 } as const satisfies Record<string, readonly TenantRole[]>;
 

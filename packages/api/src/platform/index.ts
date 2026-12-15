@@ -4,6 +4,9 @@
  */
 import { seg, unwrap, type ApiClient } from "../core/client";
 import type { ListOutput, PaginationInput, TokenOutput } from "../core/types";
+import { createBillingApi } from "./billing";
+
+export * from "./billing";
 
 export type PlatformRole = "super_admin" | "support" | "finance";
 export const PLATFORM_ROLES: readonly PlatformRole[] = ["super_admin", "support", "finance"];
@@ -215,6 +218,7 @@ export function createPlatformApi(c: ApiClient) {
   const tenant = (id: string) => `/platform/tenants/${seg(id)}`;
   const plan = (id: string) => `/platform/plans/${seg(id)}`;
   return {
+    billing: createBillingApi(c),
     auth: {
       async login(input: LoginInput): Promise<LoginOutput> {
         return unwrap(await c.post<LoginOutput>("/platform/auth/login", input, { auth: false }));

@@ -1,4 +1,14 @@
-import { BuildingIcon, LayersIcon, ScrollTextIcon, ShieldIcon } from "lucide-react";
+import {
+  BuildingIcon,
+  LayersIcon,
+  ReceiptTextIcon,
+  RepeatIcon,
+  ScrollTextIcon,
+  SettingsIcon,
+  ShieldIcon,
+  TagsIcon,
+  WalletIcon,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { PlatformRole } from "@hr/api/platform";
 import type { MessageKey } from "@hr/core/i18n";
@@ -20,6 +30,41 @@ export const NAV: NavGroup[] = [
         permission: "tenant.read",
       },
       { href: "/plans", labelKey: "admin.nav.plans", icon: LayersIcon, permission: "plan.read" },
+    ],
+  },
+  {
+    labelKey: "admin.nav.group.billing",
+    items: [
+      {
+        href: "/billing",
+        labelKey: "admin.nav.billingOverview",
+        icon: WalletIcon,
+        permission: "billing.read",
+      },
+      {
+        href: "/billing/invoices",
+        labelKey: "admin.nav.invoices",
+        icon: ReceiptTextIcon,
+        permission: "billing.read",
+      },
+      {
+        href: "/billing/plans",
+        labelKey: "admin.nav.priceBook",
+        icon: TagsIcon,
+        permission: "billing.read",
+      },
+      {
+        href: "/billing/subscriptions",
+        labelKey: "admin.nav.subscriptions",
+        icon: RepeatIcon,
+        permission: "billing.read",
+      },
+      {
+        href: "/billing/settings",
+        labelKey: "admin.nav.billingSettings",
+        icon: SettingsIcon,
+        permission: "billing.read",
+      },
     ],
   },
   {

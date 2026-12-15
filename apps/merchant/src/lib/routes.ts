@@ -35,6 +35,7 @@ export const ROUTE_RULES: ReadonlyArray<{ pattern: string; permission: Permissio
   { pattern: "/company", permission: "company.read" },
   { pattern: "/settings", permission: "settings.view" },
   { pattern: "/audit-logs", permission: "audit.read" },
+  { pattern: "/billing", permission: "billing.read" },
   { pattern: "/account", permission: "account.self" },
 ];
 

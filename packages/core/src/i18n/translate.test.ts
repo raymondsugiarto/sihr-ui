@@ -47,3 +47,21 @@ describe("payroll messages", () => {
     }
   });
 });
+
+describe("billing messages", () => {
+  const isBilling = (k: string) =>
+    /^(billing\.|admin\.billing\.|admin\.nav\..*(billing|invoices|priceBook|subscriptions)|nav\.billing|admin\.tenants\.subscription)/i.test(
+      k,
+    );
+
+  it("has the same billing key set in English and Indonesian", () => {
+    const enKeys = Object.keys(en).filter(isBilling).sort();
+    const idKeys = Object.keys(id).filter(isBilling).sort();
+    expect(enKeys.length).toBeGreaterThan(250);
+    expect(idKeys).toEqual(enKeys);
+  });
+
+  it("leaves no billing key untranslated", () => {
+    expect(missingKeys("id").filter(isBilling)).toEqual([]);
+  });
+});

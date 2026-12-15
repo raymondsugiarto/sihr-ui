@@ -35,6 +35,7 @@ import {
   ReceiptTextIcon,
   WalletIcon,
   CoinsIcon,
+  CreditCardIcon,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { TenantRole } from "@hr/api/merchant";
@@ -303,6 +304,12 @@ export const NAV: NavGroup[] = [
         labelKey: "nav.settings",
         icon: SettingsIcon,
         permission: "settings.view",
+      },
+      {
+        href: "/billing",
+        labelKey: "nav.billing",
+        icon: CreditCardIcon,
+        permission: "billing.read",
       },
       {
         href: "/audit-logs",

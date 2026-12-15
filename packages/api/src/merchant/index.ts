@@ -4,6 +4,7 @@
 import type { ApiClient } from "../core/client";
 import { createAttendanceApi } from "./attendance";
 import { createAuditApi } from "./audit";
+import { createBillingApi } from "./billing";
 import { createAuthApi, createUserApi } from "./auth";
 import { createEmployeeApi } from "./employee";
 import { createApprovalsApi } from "./approvals";
@@ -35,6 +36,7 @@ export * from "./notifications";
 export * from "./reports";
 export * from "./payroll";
 export * from "./payroll-statutory";
+export * from "./billing";
 
 /** Refresh endpoint of the merchant portal. */
 export const MERCHANT_REFRESH_PATH = "/auth/refresh";
@@ -60,6 +62,7 @@ export function createMerchantApi(c: ApiClient) {
     notifications: createNotificationApi(c),
     reports: createReportApi(c),
     payroll: createPayrollApi(c),
+    billing: createBillingApi(c),
   };
 }
 

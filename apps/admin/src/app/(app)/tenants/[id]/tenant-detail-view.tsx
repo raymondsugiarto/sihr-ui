@@ -37,6 +37,7 @@ import { useAuth } from "@/components/auth-provider";
 import { TenantStatusBadge } from "@/components/tenant-status-badge";
 import { api } from "@/lib/api";
 import { formatInstant } from "@/lib/format";
+import { TenantSubscriptionCard } from "./tenant-subscription-card";
 
 type Target = ChangeTenantStatusInput["status"];
 
@@ -264,6 +265,7 @@ export function TenantDetailView() {
             ) : null}
           </CardContent>
         </Card>
+        <TenantSubscriptionCard tenant={tn} />
       </div>
 
       <ConfirmDialog
