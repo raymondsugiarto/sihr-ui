@@ -30,6 +30,11 @@ import {
   UserRoundCheckIcon,
   UsersRoundIcon,
   FileSpreadsheetIcon,
+  BanknoteIcon,
+  LandmarkIcon,
+  ReceiptTextIcon,
+  WalletIcon,
+  CoinsIcon,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { TenantRole } from "@hr/api/merchant";
@@ -250,6 +255,41 @@ export const NAV: NavGroup[] = [
         labelKey: "nav.reportHeadcount",
         icon: UsersRoundIcon,
         permission: "report.read",
+      },
+    ],
+  },
+  {
+    labelKey: "nav.group.payroll",
+    items: [
+      {
+        href: "/payroll",
+        labelKey: "nav.payrollRuns",
+        icon: ReceiptTextIcon,
+        permission: "payroll.read",
+      },
+      {
+        href: "/payroll/salaries",
+        labelKey: "nav.payrollSalaries",
+        icon: WalletIcon,
+        permission: "payroll.read",
+      },
+      {
+        href: "/payroll/components",
+        labelKey: "nav.payrollComponents",
+        icon: CoinsIcon,
+        permission: "payroll.read",
+      },
+      {
+        href: "/payroll/settings",
+        labelKey: "nav.payrollSettings",
+        icon: BanknoteIcon,
+        permission: "payroll.read",
+      },
+      {
+        href: "/payroll/statutory",
+        labelKey: "nav.payrollStatutory",
+        icon: LandmarkIcon,
+        permission: "payroll.read",
       },
     ],
   },

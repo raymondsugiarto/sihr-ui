@@ -50,6 +50,12 @@ export const PERMISSIONS = {
   "notification.read": STAFF,
   /** Reports and the dashboard data behind them (PRD 3.7); managers only see their direct reports. */
   "report.read": STAFF,
+  /** Payroll (salary data): setup, pay runs, payslips and exports. admin and HR only. */
+  "payroll.read": HR,
+  /** Create / edit components, salaries, pay items and settings; create, calculate and void runs. */
+  "payroll.manage": HR,
+  /** Approve and lock a run, and void an approved one: tenant_admin only (backend: RequireRoles admin). */
+  "payroll.approve": ADMIN,
   /** Edit the overtime rules (the backend also lets HR cancel approved overtime). */
   "overtime.manage": HR,
   "user.manage": ADMIN,

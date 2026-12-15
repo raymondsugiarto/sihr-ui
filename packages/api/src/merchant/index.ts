@@ -9,6 +9,7 @@ import { createEmployeeApi } from "./employee";
 import { createApprovalsApi } from "./approvals";
 import { createLeaveApi } from "./leave";
 import { createNotificationApi } from "./notifications";
+import { createPayrollApi } from "./payroll";
 import { createReportApi } from "./reports";
 import { createOvertimeApi } from "./overtime";
 import { createDepartmentApi, createPositionApi, createWorkLocationApi } from "./organization";
@@ -32,6 +33,8 @@ export * from "./overtime";
 export * from "./approvals";
 export * from "./notifications";
 export * from "./reports";
+export * from "./payroll";
+export * from "./payroll-statutory";
 
 /** Refresh endpoint of the merchant portal. */
 export const MERCHANT_REFRESH_PATH = "/auth/refresh";
@@ -56,6 +59,7 @@ export function createMerchantApi(c: ApiClient) {
     approvals: createApprovalsApi(c),
     notifications: createNotificationApi(c),
     reports: createReportApi(c),
+    payroll: createPayrollApi(c),
   };
 }
 

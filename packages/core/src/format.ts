@@ -135,6 +135,17 @@ export function formatNumber(value: number, locale: Locale = "en"): string {
   return new Intl.NumberFormat(INTL_LOCALE[locale]).format(value);
 }
 
+/** Whole rupiah ("Rp 1.500.000" / "Rp1,500,000"): IDR never shows decimals. Null/invalid -> "—". */
+export function formatMoney(value: number | null | undefined, locale: Locale = "en"): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return "—";
+  return new Intl.NumberFormat(INTL_LOCALE[locale], {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
+  }).format(value);
+}
+
 /** Short zone label, e.g. "GMT+7", for showing next to times. */
 export function zoneLabel(timeZone: string, at: Date = new Date()): string {
   const part = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "short" })

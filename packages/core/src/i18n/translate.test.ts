@@ -29,3 +29,21 @@ describe("i18n", () => {
     }
   });
 });
+
+describe("payroll messages", () => {
+  const isPayroll = (k: string) => /^(payroll\.|nav\.payroll|nav\.group\.payroll)/.test(k);
+
+  it("has an Indonesian translation for every English payroll key and no strays", () => {
+    const enKeys = Object.keys(en).filter(isPayroll).sort();
+    const idKeys = Object.keys(id).filter(isPayroll).sort();
+    expect(enKeys.length).toBeGreaterThan(100);
+    expect(idKeys).toEqual(enKeys);
+    // placeholders must match so interpolation works in both languages
+    const vars = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(",");
+    for (const k of enKeys) {
+      expect(vars((id as Record<string, string>)[k] ?? ""), k).toBe(
+        vars((en as Record<string, string>)[k] ?? ""),
+      );
+    }
+  });
+});

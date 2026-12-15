@@ -56,6 +56,12 @@ describe("route guards by role", () => {
     ["/overtime/rules", { tenant_admin: true, hr: true, manager: true, employee: false }],
     ["/reports", { tenant_admin: true, hr: true, manager: true, employee: false }],
     ["/reports/attendance", { tenant_admin: true, hr: true, manager: true, employee: false }],
+    ["/payroll", { tenant_admin: true, hr: true, manager: false, employee: false }],
+    ["/payroll/runs/r1", { tenant_admin: true, hr: true, manager: false, employee: false }],
+    ["/payroll/components", { tenant_admin: true, hr: true, manager: false, employee: false }],
+    ["/payroll/settings", { tenant_admin: true, hr: true, manager: false, employee: false }],
+    ["/payroll/salaries", { tenant_admin: true, hr: true, manager: false, employee: false }],
+    ["/payroll/salaries/e1", { tenant_admin: true, hr: true, manager: false, employee: false }],
     ["/shifts", { tenant_admin: true, hr: true, manager: true, employee: false }],
     ["/users", { tenant_admin: true, hr: false, manager: false, employee: false }],
     ["/settings", { tenant_admin: true, hr: true, manager: false, employee: false }],
@@ -72,6 +78,26 @@ describe("route guards by role", () => {
 
   it("denies an unknown/absent role", () => {
     expect(canAccessPath(null, "/")).toBe(false);
+  });
+
+  it("splits payroll permissions: HR manages, only the admin approves", () => {
+    expect(hasPermission("hr", "payroll.read")).toBe(true);
+    expect(hasPermission("hr", "payroll.manage")).toBe(true);
+    expect(hasPermission("hr", "payroll.approve")).toBe(false);
+    expect(hasPermission("tenant_admin", "payroll.approve")).toBe(true);
+    for (const p of ["payroll.read", "payroll.manage", "payroll.approve"] as const) {
+      expect(hasPermission("manager", p)).toBe(false);
+      expect(hasPermission("employee", p)).toBe(false);
+      expect(hasPermission(null, p)).toBe(false);
+    }
+  });
+
+  it("keeps the bank transfer file (payroll.approve) admin-only and payslip PDFs on payroll.read", () => {
+    expect(hasPermission("tenant_admin", "payroll.approve")).toBe(true);
+    expect(hasPermission("hr", "payroll.approve")).toBe(false);
+    expect(hasPermission("hr", "payroll.read")).toBe(true);
+    expect(hasPermission("tenant_admin", "payroll.read")).toBe(true);
+    expect(hasPermission("manager", "payroll.read")).toBe(false);
   });
 
   it("lets HR and admin, not managers, edit the overtime rules", () => {
@@ -110,6 +136,24 @@ describe("navigation per role", () => {
   it("shows tenant admins everything", () => {
     expect(hrefs("tenant_admin")).toContain("/users");
     expect(hrefs("hr")).not.toContain("/users");
+  });
+
+  it("shows the payroll group to admin and HR only (salary data)", () => {
+    for (const role of ["tenant_admin", "hr"] as const) {
+      const nav = hrefs(role);
+      for (const h of [
+        "/payroll",
+        "/payroll/salaries",
+        "/payroll/components",
+        "/payroll/settings",
+      ]) {
+        expect(nav).toContain(h);
+        expect(canAccessPath(role, h)).toBe(true);
+      }
+    }
+    for (const role of ["manager", "employee"] as const) {
+      expect(hrefs(role).some((h) => h.startsWith("/payroll"))).toBe(false);
+    }
   });
 
   it("gives employees no web navigation", () => {

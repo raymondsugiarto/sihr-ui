@@ -5,6 +5,7 @@ import {
   formatDateTime,
   formatDistance,
   formatMinutes,
+  formatMoney,
   formatRelativeTime,
   formatTime,
   todayInZone,
@@ -61,5 +62,23 @@ describe("formatRelativeTime", () => {
     expect(formatRelativeTime("2026-12-14T09:59:50Z", "en", now)).toBe("now");
     expect(formatRelativeTime(null)).toBe("—");
     expect(formatRelativeTime("nope")).toBe("—");
+  });
+});
+
+describe("formatMoney (whole rupiah)", () => {
+  const plain = (v: string) => v.replace(/\s/g, " ");
+
+  it("never shows decimals and groups thousands per locale", () => {
+    expect(plain(formatMoney(1500000, "id"))).toBe("Rp 1.500.000");
+    expect(plain(formatMoney(1500000, "en"))).toMatch(/^IDR ?1,500,000$/);
+    expect(formatMoney(0, "id")).toMatch(/0$/);
+    expect(formatMoney(12345.6, "id")).not.toMatch(/,\d/);
+  });
+
+  it("keeps the sign of negative amounts and shows a dash for missing ones", () => {
+    expect(formatMoney(-250000, "id")).toContain("-");
+    expect(formatMoney(null)).toBe("—");
+    expect(formatMoney(undefined)).toBe("—");
+    expect(formatMoney(Number.NaN)).toBe("—");
   });
 });
