@@ -203,9 +203,9 @@ export function AppShell({
 
   return (
     <div className="bg-background flex min-h-dvh">
-      <aside className="bg-sidebar hidden w-64 shrink-0 flex-col gap-6 border-r py-5 lg:flex">
+      <aside className="bg-sidebar sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 border-r py-5 lg:flex">
         {brandBlock}
-        <div className="flex-1 overflow-y-auto px-2">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2">
           <NavLinks nav={nav} />
         </div>
       </aside>
@@ -216,7 +216,7 @@ export function AppShell({
             <SheetTitle className="sr-only">{t("common.menu")}</SheetTitle>
             {brandBlock}
           </SheetHeader>
-          <div className="overflow-y-auto px-2">
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2">
             <NavLinks nav={nav} onNavigate={() => setMobileOpen(false)} />
           </div>
         </SheetContent>
