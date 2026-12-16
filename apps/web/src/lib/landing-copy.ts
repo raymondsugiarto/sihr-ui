@@ -1114,8 +1114,8 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
     quickSummaryTitle: "Plain-Language Privacy Commitment",
     quickSummaryItems: [
       "Foreground location only: GPS is read strictly when an employee taps Clock in or Clock out — never in the background.",
-      "Zero ad trackers: No advertising IDs, no third-party ad SDKs, and no crash/analytics SDKs wired in the mobile app.",
-      "Strict tenant_id isolation: Each company's workspace is isolated at the database layer; platform staff have zero default PII access.",
+      "Zero ad trackers: No advertising IDs, no third-party advertising tools, and no automatic crash-reporting or analytics tools in the mobile app.",
+      "Each company's data is kept separate: no company can see another's data, and siHR staff cannot see your employees' personal data by default.",
       "Employer-managed deletion: Accounts are provisioned by your employer (Data Controller). Deletion, correction, and access requests go through your HR / Tenant Admin or our privacy contact.",
     ],
     dataTableSectionId: "data-collected",
@@ -1130,7 +1130,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
         category: "Precise Location (Foreground Only)",
         data: "Latitude, longitude, GPS accuracy, server-calculated geofence distance (ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)",
         purpose:
-          "Captured strictly when you tap Clock in or Clock out (after an explicit location notice) to verify Haversine geofence range on the server and detect mock locations. Never collected in the background.",
+          "Captured strictly when you tap Clock in or Clock out (after an explicit location notice) so our server can check that you are within your work location's radius and detect fake (spoofed) locations. Never collected in the background.",
         optional: "Required to clock in/out via app",
       },
       {
@@ -1162,9 +1162,9 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
       },
       {
         category: "Device & Security Identifiers",
-        data: "Random per-install UUID device ID; encrypted/Keystore/Keychain auth tokens (Android allowBackup disabled); user-agent & IP in refresh/audit logs",
+        data: "A random device ID created when the app is installed; login keys stored in your phone's secure storage (not included in cloud backups); browser/app type and IP address in security and activity logs",
         purpose:
-          "Generated on install for session security, rate limiting, auditability, and optional 1-device-per-account anti-fraud binding.",
+          "Generated on install for session security, limiting repeated login attempts, activity records, and optionally locking each account to one phone to prevent cheating.",
         optional: "Required for app security",
       },
       {
@@ -1181,7 +1181,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
         title: "1. Multi-Tenant Roles: Employer (Data Controller) vs. siHR (Data Processor)",
         paragraphs: [
           "siHR is a multi-tenant B2B workforce operations platform.",
-          "For Workplace & Employee Data: Your employer or organization (the Tenant) is the Data Controller. Your employer determines who is onboarded, sets work location geofences and attendance policies, and manages shift, leave, and overtime approvals. siHR acts as the Data Processor, processing workplace records strictly on your employer's behalf and isolated by tenant_id.",
+          "For Workplace & Employee Data: Your employer or organization (the Tenant) is the Data Controller. Your employer determines who is onboarded, sets work location geofences and attendance policies, and manages shift, leave, and overtime approvals. siHR acts as the Data Processor, processing workplace records strictly on your employer's behalf, kept separate from every other company's data.",
           `For Website & Pilot Inquiries: When you contact us or request a guided pilot via ${siteConfig.contactEmail}, siHR acts as the Data Controller for that business inquiry.`,
         ],
       },
@@ -1204,7 +1204,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
           "Health records or biometric / face-recognition templates.",
           "Device contacts, SMS/call logs, personal calendar, or web browsing history.",
           "Advertising ID (AD_ID) or third-party behavioral advertising SDKs.",
-          "Automated crash-reporting or analytics SDKs (not wired in the current release; this policy will be updated prior to enabling any diagnostic SDK).",
+          "Automatic crash-reporting or analytics tools (not used in the current release; this policy will be updated before any such tool is added).",
         ],
       },
       {
@@ -1214,9 +1214,9 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
           "We never sell personal data or share it with advertisers. Access is bounded strictly by role and tenant:",
         ],
         bullets: [
-          "Your Employer (Tenant Admin, HR & Assigned Managers): Profile, attendance records, clock-in map coordinates, leave, overtime, and correction logs are visible only to authorized users within your tenant_id. Managers view records for their assigned team.",
-          "siHR Platform Staff (Zero Default Access & Audited Impersonation): Super Admin, Support, and Finance roles have zero default access to employee personal or location data—they view aggregate tenant metrics and plan limits only. Any technical support troubleshooting inside a tenant workspace requires explicit tenant consent, is time-limited, and is logged in the platform audit trail.",
-          "Essential Infrastructure Providers: Data is processed on encrypted servers, relational database/object storage, and push notification gateways (Firebase Cloud Messaging / Apple Push Notification service) strictly to operate the service.",
+          "Your Employer (Tenant Admin, HR & Assigned Managers): Profile, attendance records, clock-in map coordinates, leave, overtime, and correction logs are visible only to authorized users in your own company. Managers view records for their assigned team.",
+          "siHR Staff (No Access by Default, Every Support Visit Recorded): siHR's admin, support, and finance staff cannot see employees' personal or location data by default—they only see company-level totals and plan limits. If support needs to look inside your company's account to fix a problem, your company must give explicit permission first, the access is time-limited, and it is permanently recorded in our audit log.",
+          "Essential Infrastructure Providers: Data is processed on encrypted servers, databases and file storage, and phone notification services (Google Firebase / Apple Push Notification service) strictly to operate the service.",
         ],
       },
       {
@@ -1226,22 +1226,22 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
           "We protect workplace and account data using defense-in-depth engineering controls:",
         ],
         bullets: [
-          "Encryption in transit via HTTPS/TLS and storage encryption at rest.",
-          "Strict tenant_id isolation enforced at the data layer; API endpoints resolve tenant identity exclusively from server-issued JWT claims, never client parameters.",
-          'Authentication tokens and per-install device IDs are stored in Android Keystore / iOS Keychain (FlutterSecureStorage), with Android cloud backup (android:allowBackup="false") explicitly disabled.',
-          "Login and password-reset responses prevent tenant/email enumeration, and platform admin accounts enforce mandatory 2FA.",
+          "Data is encrypted while being sent (HTTPS) and while stored on our servers.",
+          "Each company's data is kept separate inside our database. The system identifies your company from your secure login issued by our server, never from information the app or browser could alter.",
+          "Login keys and device IDs are stored in your phone's secure storage (Android Keystore / iOS Keychain) and are excluded from Android cloud backups.",
+          "Login and password-reset screens do not reveal whether a company or email is registered, and siHR admin accounts must use two-step verification (2FA).",
         ],
       },
       {
         id: "retention-deletion",
         title: "6. Data Retention & Deletion Requests",
         paragraphs: [
-          "Retention During Active Employment: Workplace records are retained while your employer maintains an active tenant workspace or as needed to comply with applicable labor, tax, and recordkeeping laws (including Indonesian Law No. 27 of 2022 on Personal Data Protection / UU PDP).",
-          "Tenant Termination Lifecycle: Tenants move through Trial → Active → Suspended → Terminated states. Upon termination, all tenant logins and API access are blocked immediately, and employers may request full deletion after completing any required data export.",
+          "Retention During Active Employment: Workplace records are retained while your employer's company account is active or as needed to comply with applicable labor, tax, and recordkeeping laws (including Indonesian Law No. 27 of 2022 on Personal Data Protection / UU PDP).",
+          "When a Company Account Ends: A company account moves from Trial → Active → Suspended → Terminated. Once terminated, all logins and system access for that company are blocked immediately, and employers may request full deletion after completing any required data export.",
           "Important Note on Account & Data Deletion: siHR is an employer-provisioned B2B platform and does not currently expose an automated self-service deletion button inside the mobile app.",
         ],
         bullets: [
-          "For Employees (Primary Path): Submit account deactivation, correction, or data erasure requests directly to your Employer's HR Department or Tenant Admin. HR can deactivate login access and remove/soft-delete employee records immediately, and escalate full erasure requests to siHR.",
+          "For Employees (Primary Path): Submit account deactivation, correction, or data erasure requests directly to your Employer's HR Department or Company Admin. HR can immediately deactivate login access and take employee records out of active use (archived, not yet permanently erased), and escalate full erasure requests to siHR.",
           `Direct Escalation & Website Inquiries: If your employer is unreachable or you submitted a pilot inquiry on our website, email ${siteConfig.contactEmail} with your full name, Company code (if applicable), and work email. We acknowledge verified requests within 3 business days and coordinate completion within 14–30 days in accordance with UU PDP and GDPR principles.`,
         ],
       },
@@ -1287,8 +1287,8 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
     quickSummaryTitle: "Ringkasan Komitmen Privasi",
     quickSummaryItems: [
       "Lokasi hanya di latar depan (foreground): GPS dibaca tepat saat karyawan menekan Absen masuk atau Absen pulang — tidak pernah di latar belakang.",
-      "Tanpa pelacak iklan: Tidak ada ID iklan (AD_ID), tidak ada SDK iklan, dan belum ada SDK crash/telemetri otomatis di aplikasi mobile.",
-      "Isolasi tenant_id ketat: Data tiap perusahaan terpisah di lapisan basis data; staf platform tidak memiliki akses bawaan ke data pribadi karyawan.",
+      "Tanpa pelacak iklan: Tidak ada ID iklan (AD_ID), tidak ada alat iklan pihak ketiga, dan belum ada alat pelaporan kerusakan atau analitik otomatis di aplikasi mobile.",
+      "Data tiap perusahaan terpisah: tidak ada perusahaan yang bisa melihat data perusahaan lain, dan staf siHR tidak bisa melihat data pribadi karyawan Anda secara bawaan.",
       "Penghapusan melalui perusahaan: Akun disediakan oleh pemberi kerja (Pengendali Data). Permintaan koreksi atau penghapusan diajukan ke HR / Admin Perusahaan atau kontak privasi kami.",
     ],
     dataTableSectionId: "data-collected",
@@ -1303,7 +1303,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
         category: "Lokasi Presisi (Hanya Latar Depan)",
         data: "Lintang, bujur, akurasi GPS, jarak geofence hasil hitung server (ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION)",
         purpose:
-          "Diambil tepat saat Anda menekan tombol Absen masuk atau Absen pulang (setelah pemberitahuan izin lokasi) untuk memverifikasi jarak Haversine di server dan mendeteksi mock location. Tidak pernah dikumpulkan di latar belakang.",
+          "Diambil tepat saat Anda menekan tombol Absen masuk atau Absen pulang (setelah pemberitahuan izin lokasi) agar server kami dapat memastikan Anda berada dalam radius lokasi kerja dan mendeteksi lokasi palsu. Tidak pernah dikumpulkan di latar belakang.",
         optional: "Wajib untuk absen via aplikasi",
       },
       {
@@ -1334,7 +1334,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
       },
       {
         category: "Pengenal Perangkat & Keamanan",
-        data: "ID perangkat UUID acak per instalasi; token autentikasi di penyimpanan aman Keystore/Keychain (allowBackup Android dinonaktifkan); user-agent & IP pada log sesi/audit",
+        data: "ID perangkat acak yang dibuat saat aplikasi dipasang; kunci login disimpan di penyimpanan aman ponsel (tidak ikut dicadangkan ke cloud); jenis browser/aplikasi dan alamat IP pada catatan keamanan dan aktivitas",
         purpose:
           "Dibuat saat instalasi untuk keamanan sesi, pembatasan percobaan login, jejak audit, dan penguncian opsional 1 perangkat per akun.",
         optional: "Wajib untuk keamanan aplikasi",
@@ -1353,7 +1353,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
         title: "1. Peran Multi-Tenant: Pemberi Kerja (Pengendali Data) vs. siHR (Prosesor Data)",
         paragraphs: [
           "siHR adalah platform SaaS operasional tenaga kerja B2B multi-tenant.",
-          "Untuk Data Kerja & Karyawan: Perusahaan atau pemberi kerja Anda (Tenant) bertindak sebagai Pengendali Data (Data Controller). Perusahaan Anda menentukan karyawan yang didaftarkan, mengatur lokasi kerja dan geofence, serta mengelola persetujuan shift, cuti, dan lembur. siHR bertindak sebagai Prosesor Data (Data Processor) yang memproses data kerja semata-mata atas nama perusahaan Anda dengan isolasi tenant_id.",
+          "Untuk Data Kerja & Karyawan: Perusahaan atau pemberi kerja Anda (Tenant) bertindak sebagai Pengendali Data (Data Controller). Perusahaan Anda menentukan karyawan yang didaftarkan, mengatur lokasi kerja dan geofence, serta mengelola persetujuan shift, cuti, dan lembur. siHR bertindak sebagai Prosesor Data (Data Processor) yang memproses data kerja semata-mata atas nama perusahaan Anda, terpisah dari data perusahaan lain.",
           `Untuk Permintaan Pilot Situs Web: Saat Anda menghubungi kami atau mengajukan pilot terpandu melalui ${siteConfig.contactEmail}, siHR bertindak sebagai Pengendali Data atas data prospek tersebut.`,
         ],
       },
@@ -1376,7 +1376,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
           "Data kesehatan maupun templat biometrik / pengenalan wajah.",
           "Daftar kontak, SMS/riwayat panggilan, kalender pribadi, atau riwayat penjelajahan web.",
           "ID Iklan (AD_ID) atau SDK pelacak iklan pihak ketiga.",
-          "SDK pelaporan kerusakan (crash logs) atau analitik otomatis (belum diaktifkan di rilis saat ini; kebijakan ini akan diperbarui sebelum SDK diagnostik apa pun ditambahkan).",
+          "Alat pelaporan kerusakan atau analitik otomatis (belum digunakan di rilis saat ini; kebijakan ini akan diperbarui sebelum alat semacam itu ditambahkan).",
         ],
       },
       {
@@ -1386,9 +1386,9 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
           "Kami tidak pernah menjual data pribadi atau membagikannya kepada pengiklan. Akses dibatasi ketat berdasarkan peran dan tenant:",
         ],
         bullets: [
-          "Perusahaan Anda (Admin Perusahaan, HR & Manajer Terkait): Profil, riwayat absen, titik koordinat absen, cuti, lembur, dan koreksi hanya dapat dilihat oleh pengguna berwenang dalam tenant_id yang sama. Manajer hanya melihat data timnya.",
-          "Staf Platform siHR (Tanpa Akses Bawaan & Impersonation Teraudit): Operator platform (Super Admin, Dukungan, Keuangan) tidak memiliki akses bawaan ke data pribadi atau lokasi karyawan—mereka hanya melihat angka agregat dan batas paket. Bantuan teknis di dalam ruang kerja perusahaan wajib memperoleh persetujuan eksplisit tenant, berbatas waktu, dan tercatat permanen di log audit platform.",
-          "Penyedia Infrastruktur Inti: Data diproses melalui server terenkripsi, penyimpanan basis data/objek, serta layanan notifikasi push (Firebase Cloud Messaging / Apple Push Notification service) semata-mata untuk menjalankan layanan.",
+          "Perusahaan Anda (Admin Perusahaan, HR & Manajer Terkait): Profil, riwayat absen, titik koordinat absen, cuti, lembur, dan koreksi hanya dapat dilihat oleh pengguna berwenang di perusahaan Anda sendiri. Manajer hanya melihat data timnya.",
+          "Staf siHR (Tanpa Akses Bawaan, Setiap Bantuan Tercatat): Staf admin, dukungan, dan keuangan siHR tidak bisa melihat data pribadi atau lokasi karyawan secara bawaan—mereka hanya melihat angka total per perusahaan dan batas paket. Jika tim dukungan perlu melihat akun perusahaan Anda untuk memperbaiki masalah, perusahaan Anda harus memberi izin terlebih dahulu, aksesnya dibatasi waktu, dan tercatat permanen di catatan audit kami.",
+          "Penyedia Infrastruktur Inti: Data diproses melalui server terenkripsi, basis data dan penyimpanan file, serta layanan notifikasi ponsel (Google Firebase / Apple Push Notification service) semata-mata untuk menjalankan layanan.",
         ],
       },
       {
@@ -1396,22 +1396,22 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
         title: "5. Perlindungan Keamanan",
         paragraphs: ["Kami melindungi data kerja dan akun dengan kontrol keamanan berlapis:"],
         bullets: [
-          "Enkripsi lalu lintas data menggunakan HTTPS/TLS serta enkripsi data tersimpan (at rest).",
-          "Isolasi tenant_id ketat di lapisan basis data; seluruh API membaca identitas perusahaan secara eksklusif dari klaim JWT sisi server, bukan parameter klien.",
-          'Token autentikasi dan ID perangkat acak disimpan di Android Keystore / iOS Keychain (FlutterSecureStorage), dengan pencadangan cloud Android (android:allowBackup="false") dinonaktifkan.',
-          "Respons gagal masuk dan lupa kata sandi mencegah enumerasi tenant/email, serta akun admin platform mewajibkan autentikasi 2FA.",
+          "Data dienkripsi saat dikirim (HTTPS) dan saat disimpan di server kami.",
+          "Data tiap perusahaan dipisahkan di dalam basis data kami. Sistem mengenali perusahaan Anda dari login aman yang diterbitkan server kami, bukan dari informasi yang bisa diubah di aplikasi atau browser.",
+          "Kunci login dan ID perangkat disimpan di penyimpanan aman ponsel (Android Keystore / iOS Keychain) dan tidak ikut dicadangkan ke cloud Android.",
+          "Halaman login dan lupa kata sandi tidak menunjukkan apakah suatu perusahaan atau email terdaftar, dan akun admin siHR wajib memakai verifikasi dua langkah (2FA).",
         ],
       },
       {
         id: "retention-deletion",
         title: "6. Retensi Data & Permintaan Penghapusan",
         paragraphs: [
-          "Retensi Selama Masa Aktif: Data kerja disimpan selama perusahaan Anda mempertahankan ruang kerja tenant aktif atau sesuai kebutuhan kepatuhan hukum ketenagakerjaan dan pelindungan data yang berlaku (termasuk UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi / UU PDP).",
-          "Siklus Hidup Tenant: Status tenant bergerak dari Trial → Aktif → Ditangguhkan → Dihentikan. Saat dihentikan, seluruh login dan akses API langsung diblokir, dan perusahaan dapat meminta penghapusan penuh setelah menyelesaikan ekspor data yang diperlukan.",
+          "Retensi Selama Masa Aktif: Data kerja disimpan selama akun perusahaan Anda masih aktif atau sesuai kebutuhan kepatuhan hukum ketenagakerjaan dan pelindungan data yang berlaku (termasuk UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi / UU PDP).",
+          "Saat Akun Perusahaan Berakhir: Status akun perusahaan bergerak dari Trial → Aktif → Ditangguhkan → Dihentikan. Saat dihentikan, seluruh login dan akses sistem perusahaan tersebut langsung diblokir, dan perusahaan dapat meminta penghapusan penuh setelah menyelesaikan ekspor data yang diperlukan.",
           "Catatan Penting Penghapusan Akun & Data: siHR adalah platform B2B yang disediakan oleh pemberi kerja dan saat ini belum menyediakan tombol penghapusan akun mandiri otomatis di dalam aplikasi mobile.",
         ],
         bullets: [
-          "Untuk Karyawan (Jalur Utama): Ajukan permintaan penonaktifan akun, koreksi data, atau penghapusan data langsung ke Departemen HR atau Admin Perusahaan Anda. HR dapat langsung menonaktifkan akses login serta menghapus/soft-delete data karyawan, dan meneruskan permintaan penghapusan penuh ke siHR.",
+          "Untuk Karyawan (Jalur Utama): Ajukan permintaan penonaktifan akun, koreksi data, atau penghapusan data langsung ke Departemen HR atau Admin Perusahaan Anda. HR dapat langsung menonaktifkan akses login serta mengeluarkan data karyawan dari penggunaan aktif (diarsipkan, belum dihapus permanen), dan meneruskan permintaan penghapusan penuh ke siHR.",
           `Eskalasi Langsung & Prospek Situs Web: Jika perusahaan Anda tidak dapat dihubungi atau Anda mengirim permintaan pilot melalui situs web kami, kirim email ke ${siteConfig.contactEmail} dengan nama lengkap, Kode perusahaan (jika ada), dan email kerja Anda. Kami menanggapi permintaan terverifikasi dalam 3 hari kerja dan mengoordinasikan penyelesaiannya dalam 14–30 hari sesuai prinsip UU PDP dan GDPR.`,
         ],
       },
@@ -1432,7 +1432,7 @@ export const privacyCopy: Record<Locale, PrivacyLocaleCopy> = {
     ],
     contactCard: {
       title: "Kontak Privasi & Pelindungan Data",
-      body: "Untuk pertanyaan privasi, eskalasi ekspor/penghapusan data tenant, atau verifikasi Keamanan Data Google Play:",
+      body: "Untuk pertanyaan privasi, eskalasi ekspor/penghapusan data perusahaan, atau verifikasi Keamanan Data Google Play:",
       emailLabel: "Email",
       hoursLabel: "Jam Layanan",
       hoursValue: "Senin–Jumat, 09:00–18:00 WIB (UTC+07:00), Jakarta, Indonesia",
