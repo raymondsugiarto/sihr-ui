@@ -27,7 +27,7 @@ export function SiteFooter() {
                 />
               </Link>
               <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-xs font-medium text-cyan-300">
-                {siteConfig.tagline}
+                {copy.footer.tagline}
               </span>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-slate-400">{copy.footer.summary}</p>
@@ -80,13 +80,20 @@ export function SiteFooter() {
               <li>
                 <a
                   href="/tools/sihr-roi-calculator.html"
+                  target="_blank"
+                  rel="noopener"
                   className="transition-colors hover:text-white"
                 >
                   {copy.footer.roiCalculator}
                 </a>
               </li>
               <li>
-                <a href="/tools/sihr-one-pager.html" className="transition-colors hover:text-white">
+                <a
+                  href="/tools/sihr-one-pager.html"
+                  target="_blank"
+                  rel="noopener"
+                  className="transition-colors hover:text-white"
+                >
                   {copy.footer.onePager}
                 </a>
               </li>
@@ -138,7 +145,7 @@ export function SiteFooter() {
                       {copy.footer.playStorePending}
                     </p>
                   )}
-                  <p className="text-xs text-slate-400">Company code · Foreground GPS</p>
+                  <p className="text-xs text-slate-400">{copy.footer.appNote}</p>
                 </div>
               </div>
             </div>

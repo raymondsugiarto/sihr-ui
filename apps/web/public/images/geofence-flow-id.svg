@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="siHR GPS Geofence Attendance Workflow Diagram">
+  <title>Alur Absensi GPS &amp; Approval siHR</title>
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .num { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+    </style>
+    <marker id="arrowCobalt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16A34A"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Cool Slate Background Container -->
+  <rect x="0.5" y="0.5" width="1199" height="419" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Top Diagram Header -->
+  <text x="32" y="38" class="sans" font-size="14" font-weight="700" fill="#0F172A">Cara Kerja Absen dengan Cek Lokasi</text>
+  <text x="312" y="38" class="sans" font-size="13" font-weight="500" fill="#64748B">· Dicek terhadap radius tiap cabang, lalu satu kotak approval</text>
+
+  <rect x="928" y="18" width="240" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <circle cx="944" cy="32" r="4" fill="#2563EB"/>
+  <text x="956" y="36" class="sans" font-size="11.5" font-weight="600" fill="#1D4ED8">GPS saat ketuk · &lt; 3 dtk di radius</text>
+
+  <!-- STEP 1: Tap Clock In (x=32..258, w=226, y=68..356, h=288) -->
+  <rect x="32" y="68" width="226" height="288" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="48" y="84" width="58" height="24" rx="12" fill="#2563EB"/>
+  <text x="77" y="100" text-anchor="middle" class="num" font-size="11" font-weight="700" fill="#FFFFFF">TAHAP 01</text>
+
+  <!-- Mobile Icon -->
+  <rect x="210" y="82" width="32" height="32" rx="8" fill="#EFF6FF"/>
+  <g transform="translate(218, 89)" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="1" width="10" height="16" rx="2"/>
+    <line x1="7" y1="14" x2="9" y2="14"/>
+  </g>
+
+  <text x="48" y="140" class="sans" font-size="16" font-weight="700" fill="#0F172A">Tekan Absen Masuk</text>
+  <text x="48" y="160" class="sans" font-size="12" font-weight="500" fill="#64748B">Aplikasi Karyawan</text>
+
+  <line x1="48" y1="176" x2="242" y2="176" stroke="#F1F5F9" stroke-width="1"/>
+
+  <!-- Bullet items Step 1 -->
+  <circle cx="54" cy="200" r="3" fill="#2563EB"/>
+  <text x="65" y="204" class="sans" font-size="12" font-weight="600" fill="#334155">GPS hanya saat ditekan</text>
+  <text x="65" y="220" class="sans" font-size="11" font-weight="400" fill="#64748B">Tanpa pelacakan</text>
+  <text x="65" y="234" class="sans" font-size="11" font-weight="400" fill="#64748B">di latar belakang</text>
+
+  <circle cx="54" cy="258" r="3" fill="#2563EB"/>
+  <text x="65" y="262" class="sans" font-size="12" font-weight="600" fill="#334155">Pemberitahuan jelas</text>
+  <text x="65" y="278" class="sans" font-size="11" font-weight="400" fill="#64748B">"Lokasi hanya dibaca</text>
+  <text x="65" y="292" class="sans" font-size="11" font-weight="400" fill="#64748B">saat tombol ditekan"</text>
+
+  <rect x="48" y="314" width="194" height="26" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="145" y="331" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#475569">Masuk dengan Kode perusahaan</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="258" y1="212" x2="294" y2="212" stroke="#2563EB" stroke-width="2" marker-end="url(#arrowCobalt)"/>
+  <text x="276" y="202" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#2563EB">Aman</text>
+
+  <!-- STEP 2: Server Haversine & Anti-Fraud (x=298..542, w=244, y=68..356, h=288) -->
+  <rect x="298" y="68" width="244" height="288" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="314" y="84" width="58" height="24" rx="12" fill="#2563EB"/>
+  <text x="343" y="100" text-anchor="middle" class="num" font-size="11" font-weight="700" fill="#FFFFFF">TAHAP 02</text>
+
+  <!-- Shield Icon -->
+  <rect x="494" y="82" width="32" height="32" rx="8" fill="#EFF6FF"/>
+  <g transform="translate(502, 90)" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 1L2.5 3.3v4.2c0 3.7 2.3 7 5.5 8 3.2-1 5.5-4.3 5.5-8V3.3L8 1Z"/>
+    <path d="M5.5 8.2l1.7 1.7 3.3-3.4"/>
+  </g>
+
+  <text x="314" y="140" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Cek lokasi</text>
+  <text x="314" y="160" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">&amp; anti GPS palsu</text>
+
+  <line x1="314" y1="176" x2="526" y2="176" stroke="#F1F5F9" stroke-width="1"/>
+
+  <circle cx="320" cy="200" r="3" fill="#2563EB"/>
+  <text x="331" y="204" class="sans" font-size="12" font-weight="600" fill="#334155">Deteksi GPS palsu</text>
+  <text x="331" y="220" class="sans" font-size="11" fill="#64748B">Menandai aplikasi GPS</text>
+  <text x="331" y="234" class="sans" font-size="11" fill="#64748B">palsu &amp; sinyal lemah</text>
+
+  <circle cx="320" cy="256" r="3" fill="#2563EB"/>
+  <text x="331" y="260" class="sans" font-size="12" font-weight="600" fill="#334155">Satu HP per akun</text>
+  <text x="331" y="276" class="sans" font-size="11" fill="#64748B">Kunci perangkat opsional</text>
+
+  <circle cx="320" cy="298" r="3" fill="#2563EB"/>
+  <text x="331" y="302" class="sans" font-size="12" font-weight="600" fill="#334155">Jarak ke radius cabang</text>
+
+  <rect x="314" y="314" width="212" height="26" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
+  <text x="420" y="331" text-anchor="middle" class="sans" font-size="11" font-weight="600" fill="#1D4ED8">Waktu dari siHR, bukan HP</text>
+
+  <!-- Branching Connectors 2 -> 3 -->
+  <path d="M 542 184 C 564 184, 560 136, 584 136" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M 542 246 C 564 246, 560 288, 584 288" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- STEP 3: Branching Outcome (x=588..884, w=296, two stacked cards) -->
+  <!-- Branch A: In Range -> Approved (<3s) -->
+  <rect x="588" y="68" width="296" height="136" rx="14" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <rect x="604" y="84" width="58" height="22" rx="11" fill="#DCFCE7"/>
+  <text x="633" y="99" text-anchor="middle" class="num" font-size="10.5" font-weight="700" fill="#15803D">TAHAP 03A</text>
+  <rect x="670" y="84" width="198" height="22" rx="11" fill="#DCFCE7"/>
+  <text x="769" y="99" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#15803D">Di radius → Disetujui (&lt;3 dtk)</text>
+
+  <text x="604" y="132" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">Langsung disetujui · 1 ketuk</text>
+  <text x="604" y="152" class="sans" font-size="11.5" fill="#475569">Jarak ≤ radius cabang (mis. 150 m).</text>
+  <text x="604" y="170" class="sans" font-size="11.5" fill="#475569">Langsung tersimpan dengan waktu resmi</text>
+  <text x="604" y="188" class="sans" font-size="11.5" font-weight="600" fill="#15803D">Status: Disetujui · Tanpa menunggu</text>
+
+  <!-- Branch B: Out of Range -> Pending Approval + Reason -->
+  <rect x="588" y="220" width="296" height="136" rx="14" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <rect x="604" y="236" width="58" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="633" y="251" text-anchor="middle" class="num" font-size="10.5" font-weight="700" fill="#92400E">TAHAP 03B</text>
+  <rect x="666" y="236" width="204" height="22" rx="11" fill="#FEF3C7"/>
+  <text x="768" y="251" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#92400E">Luar radius → Menunggu approval</text>
+
+  <text x="604" y="284" class="sans" font-size="13.5" font-weight="700" fill="#0F172A">Wajib selfie + alasan</text>
+  <text x="604" y="304" class="sans" font-size="11.5" fill="#475569">Tim lapangan tidak pernah terblokir.</text>
+  <text x="604" y="322" class="sans" font-size="11.5" fill="#475569">Selfie, alasan &amp; pin peta dikirim</text>
+  <text x="604" y="340" class="sans" font-size="11.5" font-weight="600" fill="#92400E">Status: Menunggu approval + pin peta</text>
+
+  <!-- Merging Connectors 3 -> 4 -->
+  <path d="M 884 136 C 904 136, 902 192, 922 192" fill="none" stroke="#16A34A" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <path d="M 884 288 C 904 288, 902 232, 922 232" fill="none" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- STEP 4: Manager Inbox -> CSV/Excel Payroll-Input Export (x=926..1168, w=242, y=68..356, h=288) -->
+  <rect x="926" y="68" width="242" height="288" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="942" y="84" width="58" height="24" rx="12" fill="#182B49"/>
+  <text x="971" y="100" text-anchor="middle" class="num" font-size="11" font-weight="700" fill="#FFFFFF">TAHAP 04</text>
+
+  <!-- Export / Inbox Icon -->
+  <rect x="1120" y="82" width="32" height="32" rx="8" fill="#F1F5F9"/>
+  <g transform="translate(1128, 90)" fill="none" stroke="#182B49" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 2v8M5 7l3 3 3-3"/>
+    <path d="M2 12.5h12"/>
+  </g>
+
+  <text x="942" y="140" class="sans" font-size="15.5" font-weight="700" fill="#0F172A">Kotak Approval →</text>
+  <text x="942" y="160" class="sans" font-size="13.5" font-weight="700" fill="#2563EB">Rekap Excel/CSV untuk payroll</text>
+
+  <line x1="942" y1="176" x2="1152" y2="176" stroke="#F1F5F9" stroke-width="1"/>
+
+  <circle cx="948" cy="200" r="3" fill="#182B49"/>
+  <text x="959" y="204" class="sans" font-size="12" font-weight="600" fill="#334155">Satu kotak approval</text>
+  <text x="959" y="220" class="sans" font-size="11" fill="#64748B">Tinjau selfie, alasan &amp; pin</text>
+  <text x="959" y="234" class="sans" font-size="11" fill="#64748B">di Portal HR</text>
+
+  <circle cx="948" cy="258" r="3" fill="#182B49"/>
+  <text x="959" y="262" class="sans" font-size="12" font-weight="600" fill="#334155">Export siap payroll</text>
+  <text x="959" y="278" class="sans" font-size="11" fill="#64748B">Rekap absensi &amp; lembur</text>
+  <text x="959" y="292" class="sans" font-size="11" fill="#64748B">yang rapi (Excel/CSV)</text>
+
+  <rect x="942" y="314" width="210" height="26" rx="8" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1"/>
+  <text x="1047" y="331" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#15803D">Siap untuk payroll</text>
+
+  <!-- Bottom Guarantee Strip -->
+  <text x="32" y="392" class="sans" font-size="11.5" font-weight="500" fill="#64748B">Data tiap perusahaan terpisah · Tanpa mesin fingerprint · Tanpa pelacakan GPS di latar belakang</text>
+  <text x="1168" y="392" text-anchor="end" class="sans" font-size="11.5" font-weight="600" fill="#475569">siHR</text>
+</svg>

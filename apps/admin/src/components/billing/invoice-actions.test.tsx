@@ -49,15 +49,15 @@ describe("InvoiceActions by status and role", () => {
 
   it("offers payment, void and the PDF on an issued invoice without payments", () => {
     renderActions("issued");
-    expect(buttons()).toEqual(["Record payment", "Void", "Download PDF"]);
+    expect(buttons()).toEqual(["Record payment", "Mark paid", "Void", "Download PDF"]);
   });
 
   it("drops void once a payment exists, and payment once the balance is zero", () => {
     renderActions("issued", { amountPaid: 100, balance: 50 });
-    expect(buttons()).toEqual(["Record payment", "Download PDF"]);
+    expect(buttons()).toEqual(["Record payment", "Mark paid", "Download PDF"]);
     cleanup();
     renderActions("paid", { amountPaid: 1110000, balance: 0 });
-    expect(buttons()).toEqual(["Download PDF"]);
+    expect(buttons()).toEqual(["Unmark paid", "Download PDF"]);
   });
 
   it("offers only the PDF on a void invoice", () => {
@@ -102,6 +102,37 @@ describe("InvoiceActions by status and role", () => {
     await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1));
     expect(JSON.parse(String(fetchMock.mock.calls[0]![1]?.body))).toEqual({
       reason: "Wrong company",
+    });
+  });
+
+  it("marks the whole balance paid on a date with a note", async () => {
+    const onChanged = renderActions("issued");
+    fireEvent.click(screen.getByRole("button", { name: "Mark paid" }));
+    expect(await screen.findByText(/Records the whole balance of/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText(/Paid date/), { target: { value: "2026-12-01" } });
+    fireEvent.change(screen.getByLabelText(/Note/), { target: { value: "BCA transfer 8812" } });
+    fireEvent.click(screen.getAllByRole("button", { name: "Mark paid" }).at(-1)!);
+    await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1));
+    expect(String(fetchMock.mock.calls[0]![0])).toMatch(/\/invoices\/inv1\/mark-paid$/);
+    expect(JSON.parse(String(fetchMock.mock.calls[0]![1]?.body))).toEqual({
+      paidDate: "2026-12-01",
+      method: "bank_transfer",
+      reference: "",
+      note: "BCA transfer 8812",
+    });
+  });
+
+  it("unmarks a paid invoice with a reason", async () => {
+    const onChanged = renderActions("paid", { amountPaid: 1110000, balance: 0 });
+    fireEvent.click(screen.getByRole("button", { name: "Unmark paid" }));
+    fireEvent.change(await screen.findByLabelText(/Reason/), {
+      target: { value: "Transfer bounced" },
+    });
+    fireEvent.click(screen.getAllByRole("button", { name: "Unmark paid" }).at(-1)!);
+    await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1));
+    expect(String(fetchMock.mock.calls[0]![0])).toMatch(/\/invoices\/inv1\/unmark-paid$/);
+    expect(JSON.parse(String(fetchMock.mock.calls[0]![1]?.body))).toEqual({
+      reason: "Transfer bounced",
     });
   });
 });

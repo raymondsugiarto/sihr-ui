@@ -19,6 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@hr/ui/components/card
 import { PageHeader } from "@hr/ui/components/page-header";
 import { EmptyState, ErrorState, ForbiddenState, LoadingState } from "@hr/ui/components/states";
 import { useApiResource } from "@hr/ui/hooks/use-api";
+import { PayInvoiceCard, payableOnline } from "@/components/billing/pay-invoice-card";
 import { useFormat } from "@/components/tenant-provider";
 import { api } from "@/lib/api";
 
@@ -31,7 +32,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
-/** One of the company's invoices (issued, paid or void). Drafts never reach this page. */
+/** One of the company's invoices (issued, paid, void or expired). Drafts never reach this page. */
 export function MyInvoiceView() {
   const { t } = useI18n();
   const f = useFormat();
@@ -87,6 +88,7 @@ export function MyInvoiceView() {
           </>
         }
       />
+      {payableOnline(inv) ? <PayInvoiceCard invoice={inv} /> : null}
       <Card>
         <CardContent className="pt-4">
           <dl className="grid gap-3 sm:grid-cols-2 sm:gap-x-8">

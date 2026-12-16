@@ -62,7 +62,7 @@ export function InvoicesView() {
   const [genOpen, setGenOpen] = React.useState(false);
   const [genAllOpen, setGenAllOpen] = React.useState(false);
 
-  // Deep links from the overview (?status=overdue) and the tenant page (?search=ACME).
+  // Deep links from the overview (?status=overdue) and the tenant page (?tenantId=…&tenantName=…).
   React.useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const s = q.get("status");
@@ -70,6 +70,8 @@ export function InvoicesView() {
       setStatus(s as InvoiceFilterStatus);
     const text = q.get("search");
     if (text) setSearch(text);
+    const tenantId = q.get("tenantId");
+    if (tenantId) setTenant({ value: tenantId, label: q.get("tenantName") ?? tenantId });
   }, []);
 
   React.useEffect(() => setPage(1), [status, debounced, tenant, from, to]);

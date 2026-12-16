@@ -521,6 +521,7 @@
   <header class="screen-toolbar" aria-label="One-pager controls">
     <div class="toolbar-inner">
       <div class="toolbar-left">
+        <a class="print-btn" id="backLink" href="/" style="text-decoration:none;">&larr; Back to siHR</a>
         <span class="toolbar-badge">A4 Sales Sheet</span>
         <span id="toolbarHint">Bilingual EN / ID · Product Overview</span>
       </div>
@@ -723,6 +724,7 @@
       en: {
         title: "siHR — Product One-Pager & B2B Sales Sheet",
         toolbarHint: "Bilingual EN / ID · Product Overview",
+        backLink: "\u2190 Back to siHR",
         printBtn: "Print / Save A4 PDF",
         heroPill: "Workforce Operations, Verified",
         heroTitle: "Calm, Location-Verified Attendance & Shift Operations for Multi-Branch Teams.",
@@ -796,6 +798,7 @@
       id: {
         title: "siHR — Ringkasan Produk & Lembar Penjualan B2B",
         toolbarHint: "Dwibahasa EN / ID · Ringkasan Produk",
+        backLink: "\u2190 Kembali ke siHR",
         printBtn: "Cetak / Simpan PDF A4",
         heroPill: "Operasional Tenaga Kerja, Terverifikasi",
         heroTitle: "Absensi Terverifikasi Lokasi & Jadwal Shift yang Tenang untuk Tim Multi-Cabang.",
@@ -884,7 +887,7 @@
       document.getElementById("btnId").classList.toggle("active", lang === "id");
 
       const textIds = [
-        "toolbarHint", "printBtn", "heroPill", "heroTitle", "heroSubtitle",
+        "backLink", "toolbarHint", "printBtn", "heroPill", "heroTitle", "heroSubtitle",
         "m1Val", "m1Lbl", "m2Val", "m2Lbl", "m3Val", "m3Lbl",
         "pvsKicker", "pvsTitle", "probLabel", "solLabel",
         "featKicker", "featTitle",

@@ -5,6 +5,7 @@ import type { BillingPlanOutput } from "@hr/api/merchant";
 import { formatMoney } from "@hr/core/format";
 import { useI18n } from "@hr/core/i18n";
 import { Badge } from "@hr/ui/components/badge";
+import { Button } from "@hr/ui/components/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@hr/ui/components/card";
 import { EmptyState } from "@hr/ui/components/states";
 import { useFormat } from "@/components/tenant-provider";
@@ -14,6 +15,8 @@ const TONE = {
   active: "success",
   past_due: "warning",
   cancelled: "secondary",
+  free: "outline",
+  enterprise: "success",
 } as const;
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -25,8 +28,14 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
+interface PlanCardProps {
+  plan: BillingPlanOutput;
+  /** Opens the plan picker; omitted when plans cannot be bought online. */
+  onChoosePlan?: () => void;
+}
+
 /** The company's plan and how it is billed; an empty state while there is no subscription. */
-export function PlanCard({ plan }: { plan: BillingPlanOutput }) {
+export function PlanCard({ plan, onChoosePlan }: PlanCardProps) {
   const { t, locale } = useI18n();
   const f = useFormat();
   if (!plan.subscribed) {
@@ -37,6 +46,16 @@ export function PlanCard({ plan }: { plan: BillingPlanOutput }) {
       />
     );
   }
+  const notice =
+    plan.status === "trial"
+      ? t("billing.my.trialBody")
+      : plan.status === "free"
+        ? t("billing.my.freeBody")
+        : plan.status === "past_due" && plan.periodEnd
+          ? t("billing.my.pastDueBody")
+          : null;
+  const canBuy =
+    Boolean(onChoosePlan) && plan.kind !== "enterprise" && plan.status !== "enterprise";
   return (
     <Card>
       <CardHeader>
@@ -48,6 +67,7 @@ export function PlanCard({ plan }: { plan: BillingPlanOutput }) {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
+        {notice ? <p className="text-small text-text-muted">{notice}</p> : null}
         <dl className="space-y-3">
           <Row label={t("billing.my.plan")}>
             <span className="font-medium">{plan.planName}</span>{" "}
@@ -65,7 +85,24 @@ export function PlanCard({ plan }: { plan: BillingPlanOutput }) {
             ) : null}
           </Row>
           <Row label={t("billing.my.startDate")}>{f.date(plan.startDate)}</Row>
-          <Row label={t("billing.my.nextInvoice")}>{f.date(plan.nextInvoiceDate)}</Row>
+          {plan.periodEnd ? (
+            <Row label={t("billing.my.periodEnds")}>{f.date(plan.periodEnd)}</Row>
+          ) : (
+            <Row label={t("billing.my.nextInvoice")}>{f.date(plan.nextInvoiceDate)}</Row>
+          )}
+          {plan.contractNumber ? (
+            <Row label={t("billing.my.contract")}>
+              <span className="font-mono">{plan.contractNumber}</span>
+            </Row>
+          ) : null}
+          {plan.contractEnd ? (
+            <Row label={t("billing.my.contractEnds")}>{f.date(plan.contractEnd)}</Row>
+          ) : null}
+          {plan.selfieRetentionDays > 0 ? (
+            <Row label={t("billing.my.selfieRetention")}>
+              {t("billing.my.days", { days: plan.selfieRetentionDays })}
+            </Row>
+          ) : null}
           {plan.trialEndsAt ? (
             <Row label={t("billing.my.trialEnds")}>{f.date(plan.trialEndsAt)}</Row>
           ) : null}
@@ -81,6 +118,13 @@ export function PlanCard({ plan }: { plan: BillingPlanOutput }) {
               ))}
             </ul>
           </div>
+        ) : null}
+        {canBuy ? (
+          <Button onClick={onChoosePlan}>
+            {plan.status === "trial" || plan.status === "free"
+              ? t("billing.my.choosePlan")
+              : t("billing.my.renew")}
+          </Button>
         ) : null}
       </CardContent>
     </Card>

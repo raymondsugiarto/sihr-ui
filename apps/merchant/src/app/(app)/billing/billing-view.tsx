@@ -25,6 +25,7 @@ import {
 } from "@hr/ui/components/table";
 import { useApiList, useApiResource } from "@hr/ui/hooks/use-api";
 import { PlanCard } from "@/components/billing/plan-card";
+import { PlanPickerDialog } from "@/components/billing/plan-picker-dialog";
 import { UsageCard } from "@/components/billing/usage-card";
 import { useFormat } from "@/components/tenant-provider";
 import { api } from "@/lib/api";
@@ -134,6 +135,10 @@ export function BillingView() {
   const loadUsage = React.useCallback((signal: AbortSignal) => api.billing.usage(signal), []);
   const plan = useApiResource(loadPlan, t("billing.my.loadFailed"));
   const usage = useApiResource(loadUsage, t("billing.my.usageLoadFailed"));
+  const [pickerOpen, setPickerOpen] = React.useState(false);
+  const [invoicesKey, setInvoicesKey] = React.useState(0);
+  const online = plan.state.kind === "ok" && plan.state.data.onlinePayment;
+  const openPicker = online ? () => setPickerOpen(true) : undefined;
 
   return (
     <>
@@ -148,19 +153,25 @@ export function BillingView() {
             <ErrorState message={plan.state.message} onRetry={plan.reload} />
           ) : (
             <div className="grid gap-6 lg:grid-cols-2">
-              <PlanCard plan={plan.state.data} />
+              <PlanCard plan={plan.state.data} onChoosePlan={openPicker} />
               {plan.state.data.subscribed ? (
                 usage.state.kind === "loading" ? (
                   <LoadingState rows={4} />
                 ) : usage.state.kind === "ok" ? (
-                  <UsageCard usage={usage.state.data} />
+                  <UsageCard usage={usage.state.data} onViewPlans={openPicker} />
                 ) : usage.state.kind === "forbidden" ? null : (
                   <ErrorState message={usage.state.message} onRetry={usage.reload} />
                 )
               ) : null}
             </div>
           )}
-          <InvoicesCard />
+          {/* a new key remounts the list after a checkout created an invoice */}
+          <InvoicesCard key={invoicesKey} />
+          <PlanPickerDialog
+            open={pickerOpen}
+            onOpenChange={setPickerOpen}
+            onCheckout={() => setInvoicesKey((k) => k + 1)}
+          />
         </>
       )}
     </>

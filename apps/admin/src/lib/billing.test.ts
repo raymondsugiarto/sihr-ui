@@ -27,6 +27,8 @@ describe("invoiceActions: status x role matrix", () => {
         issue: true,
         void: true,
         recordPayment: false,
+        markPaid: false,
+        unmarkPaid: false,
         pdf: true,
       });
     }
@@ -38,6 +40,8 @@ describe("invoiceActions: status x role matrix", () => {
       issue: false,
       void: true,
       recordPayment: true,
+      markPaid: true,
+      unmarkPaid: false,
       pdf: true,
     });
     const part = invoice("issued", { amountPaid: 100, balance: 1109900 });
@@ -45,16 +49,25 @@ describe("invoiceActions: status x role matrix", () => {
     expect(invoiceActions(part, can("finance")).recordPayment).toBe(true);
   });
 
-  it("offers nothing but the PDF on paid and void invoices", () => {
+  it("offers only the PDF on a void invoice, and unmarking on a paid one", () => {
     for (const status of ["paid", "void"] as const) {
       expect(invoiceActions(invoice(status, { balance: 0 }), can("super_admin"))).toEqual({
         edit: false,
         issue: false,
         void: false,
         recordPayment: false,
+        markPaid: false,
+        unmarkPaid: status === "paid",
         pdf: true,
       });
     }
+  });
+
+  it("lets staff mark an expired checkout invoice paid", () => {
+    const actions = invoiceActions(invoice("expired"), can("finance"));
+    expect(actions.markPaid).toBe(true);
+    expect(actions.recordPayment).toBe(false);
+    expect(actions.void).toBe(false);
   });
 
   it("gives support nothing (they never reach billing)", () => {
@@ -63,6 +76,8 @@ describe("invoiceActions: status x role matrix", () => {
       issue: false,
       void: false,
       recordPayment: false,
+      markPaid: false,
+      unmarkPaid: false,
       pdf: false,
     });
   });

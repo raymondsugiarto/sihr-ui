@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="siHR Favicon">
+  <title>siHR Favicon</title>
+  <defs>
+    <linearGradient id="sihrFavGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="55%" stop-color="#1A357A"/>
+      <stop offset="100%" stop-color="#0F1E3D"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="14" ry="14" fill="url(#sihrFavGrad)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" ry="13.25" fill="none" stroke="#60A5FA" stroke-opacity="0.25" stroke-width="1.5"/>
+  <g fill="#FFFFFF" transform="translate(-16.72, 19.01) scale(0.213)">
+    <path d="M 125.5 3.0 L 148.5 3.0 L 148.5 51.0 L 198.5 51.0 L 198.5 3.0 L 221.5 3.0 L 221.5 35.5 L 243.5 13.5 C 251.5 5.5, 259.5 3.0, 272.0 3.0 L 285.5 3.0 C 312.5 3.0, 329.2 18.0, 329.2 41.0 C 329.2 58.2, 319.8 69.8, 304.2 74.6 L 332.0 119.0 L 306.0 119.0 L 281.2 78.2 L 263.5 78.2 L 263.5 119.0 L 241.0 119.0 L 241.0 59.0 L 263.5 36.5 L 263.5 58.8 L 285.5 58.8 C 299.0 58.8, 306.5 52.0, 306.5 41.2 C 306.5 30.2, 299.0 23.5, 285.5 23.5 L 271.5 23.5 C 265.0 23.5, 260.5 25.5, 255.0 31.0 L 234.5 51.5 C 221.5 64.5, 209.2 71.0, 190.5 71.0 L 148.5 71.0 L 148.5 119.0 L 125.5 119.0 Z"/>
+    <path d="M 198.5 80.6 C 206.8 80.4, 214.5 78.4, 221.5 74.8 L 221.5 119.0 L 198.5 119.0 Z"/>
+  </g>
+</svg>

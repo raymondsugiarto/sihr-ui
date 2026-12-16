@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="siHR HR Merchant Portal UI Showcase">
-  <title>siHR HR Merchant Portal (Portal Perusahaan HR)</title>
+  <title>siHR HR Portal</title>
   <defs>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
@@ -30,7 +30,7 @@
       <path d="M 125.5 3.0 L 148.5 3.0 L 148.5 51.0 L 198.5 51.0 L 198.5 3.0 L 221.5 3.0 L 221.5 35.5 L 243.5 13.5 C 251.5 5.5, 259.5 3.0, 272.0 3.0 L 285.5 3.0 C 312.5 3.0, 329.2 18.0, 329.2 41.0 C 329.2 58.2, 319.8 69.8, 304.2 74.6 L 332.0 119.0 L 306.0 119.0 L 281.2 78.2 L 263.5 78.2 L 263.5 119.0 L 241.0 119.0 L 241.0 59.0 L 263.5 36.5 L 263.5 58.8 L 285.5 58.8 C 299.0 58.8, 306.5 52.0, 306.5 41.2 C 306.5 30.2, 299.0 23.5, 285.5 23.5 L 271.5 23.5 C 265.0 23.5, 260.5 25.5, 255.0 31.0 L 234.5 51.5 C 221.5 64.5, 209.2 71.0, 190.5 71.0 L 148.5 71.0 L 148.5 119.0 L 125.5 119.0 Z"/>
       <path d="M 198.5 80.6 C 206.8 80.4, 214.5 78.4, 221.5 74.8 L 221.5 119.0 L 198.5 119.0 Z"/>
     </g>
-    <text x="24" y="68" class="sans" font-size="12" font-weight="600" fill="#64748B">HR Merchant Portal</text>
+    <text x="24" y="68" class="sans" font-size="12" font-weight="600" fill="#64748B">HR Portal</text>
 
     <!-- Company Code Card -->
     <rect x="16" y="84" width="204" height="58" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1"/>
@@ -92,7 +92,7 @@
     <!-- Bottom Sidebar Footer Card -->
     <rect x="16" y="676" width="204" height="64" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
     <text x="28" y="700" class="sans" font-size="11.5" font-weight="600" fill="#0F172A">Portal Perusahaan HR</text>
-    <text x="28" y="720" class="sans" font-size="11" font-weight="500" fill="#64748B">Isolated tenant_id · WIB (UTC+7)</text>
+    <text x="28" y="720" class="sans" font-size="11" font-weight="500" fill="#64748B">Your company only · WIB (UTC+7)</text>
 
     <!-- Top Utility Bar -->
     <rect x="236" y="0" width="964" height="58" fill="#FFFFFF"/>
@@ -124,7 +124,7 @@
 
     <!-- TOP-LEFT CARD: Leaflet Geofence Map -->
     <rect x="256" y="76" width="452" height="324" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-    <text x="274" y="106" class="sans" font-size="14" font-weight="700" fill="#0F172A">Work Location Geofence</text>
+    <text x="274" y="106" class="sans" font-size="14" font-weight="700" fill="#0F172A">Work Location &amp; Radius</text>
     <rect x="524" y="88" width="168" height="26" rx="13" fill="#DBEAFE"/>
     <text x="608" y="105" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" fill="#1D4ED8">Jakarta HQ · 150m radius</text>
 
@@ -339,7 +339,7 @@
     <rect x="276" y="468" width="884" height="32" rx="6" fill="#F8FAFC"/>
     <text x="290" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">EMPLOYEE</text>
     <text x="444" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">EVENT / SHIFT</text>
-    <text x="668" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">SERVER TIME &amp; CONTEXT</text>
+    <text x="668" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">TIME &amp; LOCATION</text>
     <text x="902" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">STATUS</text>
     <text x="1044" y="488" class="sans" font-size="11" font-weight="700" letter-spacing="0.4" fill="#64748B">ACTION</text>
 
@@ -349,7 +349,7 @@
     <text x="444" y="524" class="sans" font-size="12.5" font-weight="500" fill="#0F172A">Clock in · Morning</text>
     <text x="444" y="541" class="num" font-size="11" fill="#64748B">08:00–17:00 WIB</text>
     <text x="668" y="524" class="num" font-size="12.5" font-weight="500" fill="#0F172A">07:52 WIB · Jakarta HQ (24m)</text>
-    <text x="668" y="541" class="sans" font-size="11" fill="#64748B">In geofence radius (150m)</text>
+    <text x="668" y="541" class="sans" font-size="11" fill="#64748B">Inside radius (150 m)</text>
     <rect x="902" y="516" width="84" height="24" rx="12" fill="#DCFCE7"/>
     <text x="944" y="532" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#15803D">Approved</text>
     <text x="1044" y="532" class="sans" font-size="11.5" font-weight="500" fill="#64748B">Auto-approved &lt; 3s</text>
@@ -362,7 +362,7 @@
     <text x="444" y="580" class="sans" font-size="12.5" font-weight="600" fill="#92400E">Out-of-range Clock in</text>
     <text x="444" y="597" class="num" font-size="11" fill="#64748B">Morning · 08:00–17:00</text>
     <text x="668" y="580" class="num" font-size="12.5" font-weight="500" fill="#0F172A">08:04 WIB · 210m from HQ</text>
-    <text x="668" y="597" class="sans" font-size="11" fill="#92400E">Reason: "On-site client delivery"</text>
+    <text x="668" y="597" class="sans" font-size="11" fill="#92400E">Selfie + reason: "Client delivery"</text>
     <rect x="902" y="572" width="122" height="24" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
     <text x="963" y="588" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#92400E">Pending approval</text>
     <rect x="1044" y="571" width="56" height="26" rx="7" fill="#2563EB"/>

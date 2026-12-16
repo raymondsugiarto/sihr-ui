@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@hr/ui/components/card
 import { ErrorState, LoadingState } from "@hr/ui/components/states";
 import { useApiResource } from "@hr/ui/hooks/use-api";
 import { useAuth } from "@/components/auth-provider";
+import { EnterpriseDialog } from "@/components/billing/enterprise-dialog";
 import { SubscriptionDialog } from "@/components/billing/subscription-dialog";
 import { api } from "@/lib/api";
 
@@ -21,6 +22,8 @@ const TONE = {
   active: "success",
   past_due: "warning",
   cancelled: "secondary",
+  free: "outline",
+  enterprise: "success",
 } as const;
 
 /** Billing subscription of a company, on its detail page. Billing roles only (finance, super admin). */
@@ -28,6 +31,7 @@ export function TenantSubscriptionCard({ tenant }: { tenant: PlatformTenantOutpu
   const { t, locale } = useI18n();
   const { can } = useAuth();
   const [open, setOpen] = React.useState(false);
+  const [entOpen, setEntOpen] = React.useState(false);
   const canRead = can("billing.read");
   const load = React.useCallback(
     async (signal: AbortSignal) => {
@@ -84,6 +88,24 @@ export function TenantSubscriptionCard({ tenant }: { tenant: PlatformTenantOutpu
                 </dd>
               </div>
             ) : null}
+            {sub.contractNumber ? (
+              <div className="flex justify-between gap-4">
+                <dt className="text-small text-text-muted">{t("billing.my.contract")}</dt>
+                <dd className="text-right">
+                  <span className="font-mono">{sub.contractNumber}</span>
+                  <span className="text-small text-text-muted block tabular-nums">
+                    {formatCivilDate(sub.contractStart, locale)}
+                    {sub.contractEnd ? ` – ${formatCivilDate(sub.contractEnd, locale)}` : ""}
+                  </span>
+                </dd>
+              </div>
+            ) : null}
+            {sub.periodEnd && sub.status !== "enterprise" ? (
+              <div className="flex justify-between gap-4">
+                <dt className="text-small text-text-muted">{t("billing.my.periodEnds")}</dt>
+                <dd className="tabular-nums">{formatCivilDate(sub.periodEnd, locale)}</dd>
+              </div>
+            ) : null}
             {sub.discountPercent > 0 ? (
               <div className="flex justify-between gap-4">
                 <dt className="text-small text-text-muted">{t("admin.billing.subs.discount")}</dt>
@@ -103,10 +125,19 @@ export function TenantSubscriptionCard({ tenant }: { tenant: PlatformTenantOutpu
                 {sub ? t("admin.tenants.subscriptionEdit") : t("admin.tenants.subscriptionSet")}
               </Button>
             ) : null}
+            {can("billing.write") && tenant.status !== "terminated" ? (
+              <Button variant="outline" onClick={() => setEntOpen(true)}>
+                {t("billing.enterprise.action")}
+              </Button>
+            ) : null}
             <Button
               nativeButton={false}
               variant="ghost"
-              render={<Link href={`/billing/invoices?search=${encodeURIComponent(tenant.name)}`} />}
+              render={
+                <Link
+                  href={`/billing/invoices?tenantId=${encodeURIComponent(tenant.id)}&tenantName=${encodeURIComponent(tenant.name)}`}
+                />
+              }
             >
               {t("admin.tenants.subscriptionInvoices")}
             </Button>
@@ -117,6 +148,13 @@ export function TenantSubscriptionCard({ tenant }: { tenant: PlatformTenantOutpu
         open={open}
         onOpenChange={setOpen}
         tenant={{ value: tenant.id, label: tenant.name, description: tenant.code }}
+        onSaved={reload}
+      />
+      <EnterpriseDialog
+        open={entOpen}
+        onOpenChange={setEntOpen}
+        tenant={{ id: tenant.id, name: tenant.name }}
+        subscription={sub}
         onSaved={reload}
       />
     </Card>

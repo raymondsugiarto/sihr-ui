@@ -15,28 +15,40 @@ import { Input } from "@hr/ui/components/input";
 import { Label } from "@hr/ui/components/label";
 import { NativeSelect, NativeSelectOption } from "@hr/ui/components/native-select";
 import { Textarea } from "@hr/ui/components/textarea";
-import { landingCopy } from "@/lib/landing-copy";
+import { type LandingLocaleCopy, landingCopy } from "@/lib/landing-copy";
+import { PILOT_PLAN_EVENT, type PilotPlanChoice, isPilotPlanChoice } from "@/lib/pilot-plan";
+import { plans } from "@/lib/pricing";
 import { siteConfig } from "@/lib/site-config";
 
-const pilotSchema = z.object({
-  name: z.string().trim().min(2, "Please enter your name"),
-  company: z.string().trim().min(2, "Please enter your company name"),
-  email: z.string().trim().email("Please enter a valid work email"),
-  whatsapp: z.string().trim().optional(),
-  teamSize: z.string().min(1),
-  branches: z.string().min(1),
-  notes: z.string().trim().optional(),
-});
+const PLAN_CHOICES = [
+  "unsure",
+  ...plans.map((p) => p.id),
+] as const satisfies readonly PilotPlanChoice[];
 
-type PilotFormValues = z.infer<typeof pilotSchema>;
+function buildPilotSchema(errors: LandingLocaleCopy["pilot"]["errors"]) {
+  return z.object({
+    name: z.string().trim().min(2, errors.name),
+    company: z.string().trim().min(2, errors.company),
+    email: z.string().trim().email(errors.email),
+    whatsapp: z.string().trim().optional(),
+    teamSize: z.string().min(1),
+    branches: z.string().min(1),
+    plan: z.enum(PLAN_CHOICES),
+    notes: z.string().trim().optional(),
+  });
+}
+
+type PilotFormValues = z.infer<ReturnType<typeof buildPilotSchema>>;
 
 export function PilotRequestForm() {
   const { locale } = useI18n();
   const copy = landingCopy[locale];
   const [submittedValues, setSubmittedValues] = React.useState<PilotFormValues | null>(null);
 
+  const schema = React.useMemo(() => buildPilotSchema(copy.pilot.errors), [copy.pilot.errors]);
+
   const form = useForm<PilotFormValues>({
-    resolver: zodResolver(pilotSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       name: "",
       company: "",
@@ -44,9 +56,24 @@ export function PilotRequestForm() {
       whatsapp: "",
       teamSize: copy.pilot.teamSizeOptions[1] ?? "26–100 employees",
       branches: copy.pilot.branchOptions[1] ?? "3–5 branches",
+      plan: "unsure",
       notes: "",
     },
   });
+  const { setValue } = form;
+
+  // Pricing buttons preselect a plan; a `?plan=growth` deep link does the same on load.
+  React.useEffect(() => {
+    const selectPlan = (plan: unknown) => {
+      if (!isPilotPlanChoice(plan)) return;
+      setSubmittedValues(null);
+      setValue("plan", plan);
+    };
+    selectPlan(new URLSearchParams(window.location.search).get("plan"));
+    const onPlan = (event: Event) => selectPlan((event as CustomEvent<unknown>).detail);
+    window.addEventListener(PILOT_PLAN_EVENT, onPlan);
+    return () => window.removeEventListener(PILOT_PLAN_EVENT, onPlan);
+  }, [setValue]);
 
   function buildSummaryText(values: PilotFormValues): string {
     return [
@@ -57,6 +84,7 @@ export function PilotRequestForm() {
       `WhatsApp: ${values.whatsapp || "-"}`,
       `Team Size: ${values.teamSize}`,
       `Work Locations / Branches: ${values.branches}`,
+      `Plan of interest: ${copy.pilot.planOptions[values.plan]}`,
       `Notes: ${values.notes || "-"}`,
     ].join("\n");
   }
@@ -72,14 +100,14 @@ export function PilotRequestForm() {
       await navigator.clipboard.writeText(buildSummaryText(submittedValues));
       toast.success(copy.pilot.copiedToast);
     } catch {
-      toast.error("Clipboard unavailable — please use the email button.");
+      toast.error(copy.pilot.clipboardError);
     }
   }
 
   if (submittedValues) {
     const summaryText = buildSummaryText(submittedValues);
     const subject = encodeURIComponent(
-      `[siHR Guided Pilot] ${submittedValues.company} (${submittedValues.teamSize})`,
+      `[siHR Guided Pilot] ${submittedValues.company} (${submittedValues.teamSize}, ${submittedValues.plan})`,
     );
     const body = encodeURIComponent(summaryText);
     const mailtoHref = `mailto:${siteConfig.contactEmail}?subject=${subject}&body=${body}`;
@@ -125,7 +153,7 @@ export function PilotRequestForm() {
             className="text-muted-foreground gap-1.5 px-0"
           >
             <RotateCcwIcon aria-hidden className="size-3.5" />
-            <span>Edit brief</span>
+            <span>{copy.pilot.editBrief}</span>
           </Button>
         </CardContent>
       </Card>
@@ -205,6 +233,17 @@ export function PilotRequestForm() {
               ))}
             </NativeSelect>
           </div>
+        </div>
+
+        <div className="space-y-1.5">
+          <Label htmlFor="pilot-plan">{copy.pilot.fields.plan}</Label>
+          <NativeSelect id="pilot-plan" className="w-full" {...form.register("plan")}>
+            {PLAN_CHOICES.map((id) => (
+              <NativeSelectOption key={id} value={id}>
+                {copy.pilot.planOptions[id]}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
         </div>
 
         <div className="space-y-1.5">

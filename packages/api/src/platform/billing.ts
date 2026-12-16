@@ -101,8 +101,50 @@ export interface SubscriptionOutput {
   discountPercent: number;
   discountReason: string;
   trialEndsAt: string | null;
+  periodStart: string | null;
+  periodEnd: string | null;
+  overageBilledThrough: string | null;
+  contractNumber: string;
+  contractStart: string | null;
+  contractEnd: string | null;
+  contractTerms: string;
+  contractMaxEmployees: number;
   createdAt: string;
   updatedAt: string;
+}
+
+/** PUT /platform/billing/tenants/:tenantId/enterprise */
+export interface SetEnterpriseInput {
+  contractNumber: string;
+  contractStart: string;
+  contractEnd?: string;
+  contractTerms: string;
+  /** 0 = unlimited */
+  maxEmployees: number;
+  /** used when invoices are generated from nextInvoiceDate */
+  monthlyPrice?: number | null;
+  billingCycle?: BillingCycle;
+  /** empty = invoices are created by hand only */
+  nextInvoiceDate?: string;
+}
+
+export interface MarkPaidInput {
+  paidDate: string;
+  method?: PaymentMethod;
+  reference: string;
+  note: string;
+}
+
+export interface JobsOutput {
+  trialsRecorded: number;
+  trialsEnded: number;
+  pastDue: number;
+  lapsed: number;
+  virtualAccountsExpired: number;
+  invoicesExpired: number;
+  overageInvoices: number;
+  overdueMarked: number;
+  errors: string[];
 }
 
 export interface ListSubscriptionsInput extends PaginationInput {
@@ -204,6 +246,10 @@ export function createBillingApi(c: ApiClient) {
     async summary(signal?: AbortSignal): Promise<BillingSummaryOutput> {
       return unwrap(await c.get<BillingSummaryOutput>(`${base}/summary`, { signal }));
     },
+    /** The billing sweep: trial end, lapses, expired virtual accounts, overage, overdue. */
+    async runJobs(): Promise<JobsOutput> {
+      return unwrap(await c.post<JobsOutput>(`${base}/jobs/run`));
+    },
     planPrices: {
       async list(
         input: ListPlanPricesInput = {},
@@ -247,6 +293,15 @@ export function createBillingApi(c: ApiClient) {
       },
       async set(tenantId: string, input: SetSubscriptionInput): Promise<SubscriptionOutput> {
         return unwrap(await c.put<SubscriptionOutput>(subscription(tenantId), input));
+      },
+      /** Puts the tenant on an Enterprise contract (plan, terms, employee cap). */
+      async setEnterprise(
+        tenantId: string,
+        input: SetEnterpriseInput,
+      ): Promise<SubscriptionOutput> {
+        return unwrap(
+          await c.put<SubscriptionOutput>(`${base}/tenants/${seg(tenantId)}/enterprise`, input),
+        );
       },
       /** Marks active subscriptions with an overdue invoice past_due. `dryRun` only counts. */
       async markPastDue(dryRun: boolean): Promise<MarkPastDueOutput> {
@@ -299,6 +354,14 @@ export function createBillingApi(c: ApiClient) {
       },
       async void(id: string, reason: string): Promise<InvoiceOutput> {
         return unwrap(await c.post<InvoiceOutput>(`${invoice(id)}/void`, { reason }));
+      },
+      /** Records the whole balance as paid on paidDate (audited). */
+      async markPaid(id: string, input: MarkPaidInput): Promise<InvoiceOutput> {
+        return unwrap(await c.post<InvoiceOutput>(`${invoice(id)}/mark-paid`, input));
+      },
+      /** Reverses every payment of a paid invoice (audited). */
+      async unmarkPaid(id: string, reason: string): Promise<InvoiceOutput> {
+        return unwrap(await c.post<InvoiceOutput>(`${invoice(id)}/unmark-paid`, { reason }));
       },
       async recordPayment(id: string, input: RecordPaymentInput): Promise<InvoiceOutput> {
         return unwrap(await c.post<InvoiceOutput>(`${invoice(id)}/payments`, input));

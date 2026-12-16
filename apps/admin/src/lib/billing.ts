@@ -1,7 +1,12 @@
 /** Billing helpers for the SaaS Admin Portal: invoice action rules, live totals and form schemas. */
 import { z } from "zod";
 import { PAYMENT_METHODS, type InvoiceOutput, type PaymentOutput } from "@hr/api/core";
-import type { InvoiceLineInput, SetSubscriptionInput, SubscriptionOutput } from "@hr/api/platform";
+import type {
+  InvoiceLineInput,
+  SetEnterpriseInput,
+  SetSubscriptionInput,
+  SubscriptionOutput,
+} from "@hr/api/platform";
 import type { Permission } from "./permissions";
 
 type Can = (p: Permission) => boolean;
@@ -11,13 +16,18 @@ export interface InvoiceActions {
   issue: boolean;
   void: boolean;
   recordPayment: boolean;
+  /** Record the whole balance as paid on a date (issued or expired, with a balance). */
+  markPaid: boolean;
+  /** Reverse every payment of a paid invoice. */
+  unmarkPaid: boolean;
   /** Always available to staff who can read billing. */
   pdf: boolean;
 }
 
 /**
  * What the viewer may do with an invoice. Mirrors the backend state machine:
- * draft -> issued -> paid; draft -> void; issued -> void only without payments; void is final.
+ * draft -> issued -> paid; draft -> void; issued -> void only without payments; void is final;
+ * issued -> expired (an unpaid checkout) -> paid; paid -> issued by unmarking (payments reversed).
  */
 export function invoiceActions(invoice: InvoiceOutput, can: Can): InvoiceActions {
   const write = can("billing.write");
@@ -27,6 +37,8 @@ export function invoiceActions(invoice: InvoiceOutput, can: Can): InvoiceActions
     issue: write && status === "draft",
     void: write && (status === "draft" || (status === "issued" && invoice.amountPaid === 0)),
     recordPayment: write && status === "issued" && invoice.balance > 0,
+    markPaid: write && (status === "issued" || status === "expired") && invoice.balance > 0,
+    unmarkPaid: write && status === "paid",
     pdf: can("billing.read"),
   };
 }
@@ -119,6 +131,62 @@ export function paymentSchema(balance: number, m: PaymentMessages) {
   });
 }
 
+/** Mark paid: the date the money arrived (not in the future), with an optional reference and note. */
+export function markPaidSchema(today: string, futureMessage: string) {
+  return z.object({
+    paidDate: dateField.refine((d) => d <= today, futureMessage),
+    reference: z.string().trim().max(100),
+    note: z.string().trim().max(500),
+  });
+}
+export type MarkPaidValues = z.input<ReturnType<typeof markPaidSchema>>;
+
+/** Enterprise contract. maxEmployees 0 = unlimited; the monthly price is optional (manual invoices). */
+export const enterpriseSchema = z
+  .object({
+    contractNumber: z.string().trim().min(1, "Enter the contract number").max(50),
+    contractStart: dateField,
+    contractEnd: optionalDate,
+    contractTerms: z.string().trim().max(5000),
+    maxEmployees: wholeNumber.min(0).max(1000000),
+    monthlyPrice: z.union([z.nan(), wholeNumber.min(0)]),
+    nextInvoiceDate: optionalDate,
+  })
+  .refine((v) => !v.contractEnd || v.contractEnd >= v.contractStart, {
+    path: ["contractEnd"],
+    message: "Must not be before the contract start",
+  });
+export type EnterpriseValues = z.input<typeof enterpriseSchema>;
+
+export function enterpriseInput(v: z.output<typeof enterpriseSchema>): SetEnterpriseInput {
+  return {
+    contractNumber: v.contractNumber,
+    contractStart: v.contractStart,
+    contractEnd: v.contractEnd || undefined,
+    contractTerms: v.contractTerms,
+    maxEmployees: v.maxEmployees,
+    monthlyPrice: Number.isNaN(v.monthlyPrice) ? null : v.monthlyPrice,
+    billingCycle: "monthly",
+    nextInvoiceDate: v.nextInvoiceDate || undefined,
+  };
+}
+
+export function enterpriseDefaults(
+  sub: SubscriptionOutput | null,
+  today: string,
+): EnterpriseValues {
+  const isEnt = sub?.status === "enterprise";
+  return {
+    contractNumber: isEnt ? sub.contractNumber : "",
+    contractStart: (isEnt ? sub.contractStart : null) ?? today,
+    contractEnd: (isEnt ? sub.contractEnd : null) ?? "",
+    contractTerms: isEnt ? sub.contractTerms : "",
+    maxEmployees: isEnt ? sub.contractMaxEmployees : 0,
+    monthlyPrice: sub?.customMonthlyPrice ?? Number.NaN,
+    nextInvoiceDate: (isEnt ? sub.nextInvoiceDate : null) ?? "",
+  };
+}
+
 export const reasonSchema = z.object({
   reason: z.string().trim().min(3).max(500),
 });
@@ -152,6 +220,14 @@ export const settingsSchema = z.object({
 });
 export type SettingsValues = z.input<typeof settingsSchema>;
 
+/** Statuses staff set by hand; free (after a trial or lapse) and enterprise (contract) are set by their own flows. */
+export const MANUAL_SUBSCRIPTION_STATUSES = ["trial", "active", "past_due", "cancelled"] as const;
+export type ManualSubscriptionStatus = (typeof MANUAL_SUBSCRIPTION_STATUSES)[number];
+
+export function isManualStatus(s: string | undefined): s is ManualSubscriptionStatus {
+  return (MANUAL_SUBSCRIPTION_STATUSES as readonly string[]).includes(s ?? "");
+}
+
 export const subscriptionSchema = z
   .object({
     tenantId: z.string().min(1),
@@ -159,7 +235,7 @@ export const subscriptionSchema = z
     billingCycle: z.enum(["monthly", "annual"]),
     startDate: dateField,
     nextInvoiceDate: optionalDate,
-    status: z.enum(["trial", "active", "past_due", "cancelled"]),
+    status: z.enum(MANUAL_SUBSCRIPTION_STATUSES),
     customMonthlyPrice: z.union([z.nan(), wholeNumber.min(0).max(1_000_000_000_000)]),
     discountPercent: z.number({ error: "Enter a number" }).min(0).max(100),
     discountReason: z.string().trim().max(255),
@@ -196,7 +272,7 @@ export function subscriptionDefaults(
     billingCycle: sub?.billingCycle ?? "monthly",
     startDate: sub?.startDate ?? today,
     nextInvoiceDate: sub?.nextInvoiceDate ?? "",
-    status: sub?.status ?? "active",
+    status: isManualStatus(sub?.status) ? sub.status : "active",
     customMonthlyPrice: sub?.customMonthlyPrice ?? Number.NaN,
     discountPercent: sub?.discountPercent ?? 0,
     discountReason: sub?.discountReason ?? "",

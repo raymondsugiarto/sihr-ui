@@ -21,6 +21,7 @@ const TONE = {
   paid: "success",
   void: "outline",
   overdue: "destructive",
+  expired: "outline",
 } as const;
 
 /** Status of an invoice; an issued invoice past its due date shows "Overdue" instead. */

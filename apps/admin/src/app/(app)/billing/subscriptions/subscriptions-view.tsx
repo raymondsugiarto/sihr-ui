@@ -35,6 +35,8 @@ const TONE = {
   active: "success",
   past_due: "warning",
   cancelled: "secondary",
+  free: "outline",
+  enterprise: "success",
 } as const;
 
 export function SubscriptionsView() {

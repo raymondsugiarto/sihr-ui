@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2Icon } from "lucide-react";
 import { toast } from "sonner";
-import { ApiError, BILLING_CYCLES, SUBSCRIPTION_STATUSES, errorMessage } from "@hr/api/core";
+import { ApiError, BILLING_CYCLES, errorMessage } from "@hr/api/core";
 import type { PlanOutput, SubscriptionOutput } from "@hr/api/platform";
 import { useI18n } from "@hr/core/i18n";
 import { Button } from "@hr/ui/components/button";
@@ -26,6 +26,7 @@ import { loadAllPages } from "@hr/ui/hooks/use-api";
 import { applyApiErrors } from "@hr/ui/lib/form-errors";
 import { api } from "@/lib/api";
 import {
+  MANUAL_SUBSCRIPTION_STATUSES,
   subscriptionDefaults,
   subscriptionInput,
   subscriptionSchema,
@@ -198,7 +199,7 @@ export function SubscriptionDialog({
           </FormField>
           <FormField id="sub-status" label={t("admin.billing.sub.status")} required>
             <NativeSelect className="w-full" {...register("status")}>
-              {SUBSCRIPTION_STATUSES.map((s) => (
+              {MANUAL_SUBSCRIPTION_STATUSES.map((s) => (
                 <NativeSelectOption key={s} value={s}>
                   {t(`billing.subStatus.${s}`)}
                 </NativeSelectOption>

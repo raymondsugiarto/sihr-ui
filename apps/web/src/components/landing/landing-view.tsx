@@ -21,12 +21,18 @@ import { Badge } from "@hr/ui/components/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@hr/ui/components/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@hr/ui/components/tabs";
 import { cn } from "@hr/ui/lib/utils";
+import {
+  EmployeeAppShowcase,
+  ManagerViewMockup,
+  PhoneFrame,
+  TodayScreen,
+} from "@/components/landing/app-mockups";
 import { PilotRequestForm } from "@/components/landing/pilot-request-form";
+import { PricingSection } from "@/components/landing/pricing-section";
+import { UseCasesSection } from "@/components/landing/use-cases-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { type FeatureTone, landingCopy } from "@/lib/landing-copy";
-
-type Currency = "IDR" | "USD";
 
 const TONE_BADGE_VARIANT: Record<FeatureTone, "success" | "warning" | "info" | "secondary"> = {
   success: "success",
@@ -38,7 +44,6 @@ const TONE_BADGE_VARIANT: Record<FeatureTone, "success" | "warning" | "info" | "
 export function LandingView() {
   const { locale } = useI18n();
   const copy = landingCopy[locale];
-  const [currency, setCurrency] = React.useState<Currency>("IDR");
 
   return (
     <div className="flex min-h-dvh flex-col overflow-x-clip">
@@ -91,10 +96,13 @@ export function LandingView() {
                 </a>
                 <a
                   href="/tools/sihr-roi-calculator.html"
+                  target="_blank"
+                  rel="noopener"
                   className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white/15"
                 >
                   <CalculatorIcon aria-hidden className="size-4 text-cyan-300" />
                   <span>{copy.hero.ctaSecondary}</span>
+                  <span className="sr-only"> {copy.roi.newTabHint}</span>
                 </a>
               </div>
 
@@ -103,7 +111,7 @@ export function LandingView() {
                 <span>{copy.hero.trustMicro}</span>
               </p>
 
-              <div className="grid grid-cols-1 gap-3 pt-2 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
                 {copy.hero.kpis.map((kpi) => (
                   <div
                     key={kpi.label}
@@ -117,17 +125,10 @@ export function LandingView() {
             </div>
 
             <div className="flex flex-col items-center lg:col-span-5">
-              <div className="w-full max-w-[300px] rounded-3xl border border-white/20 bg-slate-900/75 p-2.5 shadow-2xl backdrop-blur-md">
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-white">
-                  <Image
-                    src="/images/screen-today.png"
-                    alt={copy.hero.phoneAlt}
-                    width={1080}
-                    height={1920}
-                    className="h-auto w-full"
-                    priority
-                  />
-                </div>
+              <div role="img" aria-label={copy.hero.phoneAlt} className="w-full max-w-[300px]">
+                <PhoneFrame className="bg-slate-900/75 backdrop-blur-md">
+                  <TodayScreen />
+                </PhoneFrame>
               </div>
               <p className="mt-3 max-w-xs text-center text-xs text-slate-300">
                 {copy.hero.phoneCaption}
@@ -187,6 +188,9 @@ export function LandingView() {
           </div>
         </section>
 
+        {/* 2b. Industry use cases (illustrative, no testimonials) */}
+        <UseCasesSection />
+
         {/* 3. Three Purpose-Built Portals */}
         <section
           id="portals"
@@ -204,7 +208,7 @@ export function LandingView() {
             </div>
 
             <Tabs defaultValue="employee" className="mt-8 gap-6">
-              <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 rounded-xl p-1.5 sm:w-fit">
+              <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 rounded-xl p-1.5 group-data-horizontal/tabs:h-auto sm:w-fit">
                 {copy.portals.items.map((portal) => (
                   <TabsTrigger
                     key={portal.id}
@@ -249,13 +253,21 @@ export function LandingView() {
 
                       <div className="lg:col-span-7">
                         <div className="border-border bg-muted/40 overflow-hidden rounded-xl border p-2 sm:p-3">
-                          <Image
-                            src={portal.imageSrc}
-                            alt={portal.imageAlt}
-                            width={portal.imageWidth}
-                            height={portal.imageHeight}
-                            className="h-auto w-full rounded-lg"
-                          />
+                          <div className="overflow-hidden rounded-lg">
+                            {portal.id === "employee" ? (
+                              <EmployeeAppShowcase label={portal.imageAlt} />
+                            ) : portal.id === "manager" ? (
+                              <ManagerViewMockup label={portal.imageAlt} />
+                            ) : portal.image ? (
+                              <Image
+                                src={portal.image.src}
+                                alt={portal.imageAlt}
+                                width={portal.image.width}
+                                height={portal.image.height}
+                                className="h-auto w-full"
+                              />
+                            ) : null}
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -307,7 +319,7 @@ export function LandingView() {
             <div className="border-border bg-card mt-10 rounded-2xl border p-4 sm:p-6">
               <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
                 <Image
-                  src="/images/geofence-flow.svg"
+                  src={copy.features.diagramSrc}
                   alt={copy.features.diagramAlt}
                   width={1200}
                   height={420}
@@ -337,133 +349,31 @@ export function LandingView() {
               <div className="mt-5 flex shrink-0 flex-col gap-2.5 sm:flex-row lg:mt-0">
                 <a
                   href="/tools/sihr-roi-calculator.html"
+                  target="_blank"
+                  rel="noopener"
                   className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors"
                 >
                   <CalculatorIcon aria-hidden className="size-4" />
                   <span>{copy.roi.cta}</span>
+                  <span className="sr-only"> {copy.roi.newTabHint}</span>
                 </a>
                 <a
                   href="/tools/sihr-one-pager.html"
+                  target="_blank"
+                  rel="noopener"
                   className="border-border bg-background hover:bg-muted inline-flex h-10 items-center justify-center gap-2 rounded-lg border px-4 text-sm font-medium transition-colors"
                 >
                   <FileTextIcon aria-hidden className="size-4" />
                   <span>{copy.roi.secondaryCta}</span>
+                  <span className="sr-only"> {copy.roi.newTabHint}</span>
                 </a>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 6. Transparent Pricing */}
-        <section
-          id="pricing"
-          aria-labelledby="pricing-heading"
-          className="border-border bg-muted/30 scroll-mt-20 border-y py-16 lg:py-20"
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl space-y-2">
-                <p className="text-primary text-xs font-semibold tracking-wider uppercase">
-                  {copy.pricing.kicker}
-                </p>
-                <h2
-                  id="pricing-heading"
-                  className="text-h2 font-semibold tracking-tight sm:text-3xl"
-                >
-                  {copy.pricing.title}
-                </h2>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {copy.pricing.subhead}
-                </p>
-              </div>
-
-              <div
-                role="group"
-                aria-label={copy.pricing.currencyLabel}
-                className="border-border bg-background inline-flex w-fit items-center rounded-lg border p-1"
-              >
-                {(["IDR", "USD"] as const).map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => setCurrency(code)}
-                    aria-pressed={currency === code}
-                    className={cn(
-                      "rounded-md px-3 py-1.5 text-xs font-semibold transition-colors",
-                      currency === code
-                        ? "bg-primary text-primary-foreground"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {code}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-8 grid gap-6 lg:grid-cols-3">
-              {copy.pricing.tiers.map((tier) => {
-                const priceMain = currency === "IDR" ? tier.priceIdr : tier.priceUsd;
-                const priceSub = currency === "IDR" ? tier.priceIdrAlt : tier.priceUsdAlt;
-
-                return (
-                  <Card
-                    key={tier.name}
-                    className={cn(
-                      "bg-card flex flex-col justify-between rounded-2xl border p-6 shadow-none ring-0",
-                      tier.recommended ? "border-primary ring-primary/20 ring-2" : "border-border",
-                    )}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-lg font-semibold">{tier.name}</h3>
-                        {tier.badge ? <Badge variant="default">{tier.badge}</Badge> : null}
-                      </div>
-                      <p className="text-muted-foreground mt-1 text-xs">{tier.target}</p>
-
-                      <div className="border-border my-5 border-y py-4">
-                        <p className="text-2xl font-bold tracking-tight tabular-nums">
-                          {priceMain}
-                        </p>
-                        <p className="text-muted-foreground mt-0.5 text-xs tabular-nums">
-                          {priceSub}
-                        </p>
-                      </div>
-
-                      <ul className="space-y-2.5">
-                        {tier.features.map((feat) => (
-                          <li key={feat} className="flex items-start gap-2.5 text-sm">
-                            <CheckCircle2Icon
-                              aria-hidden
-                              className="text-primary mt-0.5 size-4 shrink-0"
-                            />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <a
-                      href="#pilot-form"
-                      className={cn(
-                        "mt-6 inline-flex h-10 w-full items-center justify-center rounded-lg px-4 text-sm font-medium transition-colors",
-                        tier.recommended
-                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                          : "border-border bg-background hover:bg-muted border",
-                      )}
-                    >
-                      {copy.pricing.tierCta}
-                    </a>
-                  </Card>
-                );
-              })}
-            </div>
-
-            <p className="text-muted-foreground mt-6 text-xs leading-relaxed">
-              {copy.pricing.footnote}
-            </p>
-          </div>
-        </section>
+        {/* 6. Pricing — data in lib/pricing.ts */}
+        <PricingSection />
 
         {/* 7. Privacy-First Banner + FAQ */}
         <section
@@ -477,7 +387,7 @@ export function LandingView() {
                 <div className="space-y-3 lg:col-span-8">
                   <div className="bg-info/15 text-info inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium">
                     <MapPinIcon aria-hidden className="size-3.5" />
-                    <span>Privacy-Explicit Architecture</span>
+                    <span>{copy.privacyBanner.eyebrow}</span>
                   </div>
                   <h2 className="text-h2 font-semibold tracking-tight">
                     {copy.privacyBanner.title}

@@ -1,7 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { BanIcon, DownloadIcon, Loader2Icon, PencilIcon, SendIcon, WalletIcon } from "lucide-react";
+import {
+  BanIcon,
+  CheckCircle2Icon,
+  DownloadIcon,
+  Loader2Icon,
+  PencilIcon,
+  SendIcon,
+  Undo2Icon,
+  WalletIcon,
+} from "lucide-react";
 import { toast } from "sonner";
 import { errorMessage, saveDownload, type InvoiceOutput } from "@hr/api/core";
 import { useI18n } from "@hr/core/i18n";
@@ -11,6 +20,7 @@ import { useAuth } from "@/components/auth-provider";
 import { api } from "@/lib/api";
 import { invoiceActions } from "@/lib/billing";
 import { ManualInvoiceDialog } from "./manual-invoice-dialog";
+import { MarkPaidDialog } from "./mark-paid-dialog";
 import { ReasonDialog } from "./reason-dialog";
 import { RecordPaymentDialog } from "./record-payment-dialog";
 
@@ -29,6 +39,8 @@ export function InvoiceActions({ invoice, onChanged }: InvoiceActionsProps) {
   const [issueOpen, setIssueOpen] = React.useState(false);
   const [voidOpen, setVoidOpen] = React.useState(false);
   const [payOpen, setPayOpen] = React.useState(false);
+  const [markOpen, setMarkOpen] = React.useState(false);
+  const [unmarkOpen, setUnmarkOpen] = React.useState(false);
   const [pdfBusy, setPdfBusy] = React.useState(false);
 
   async function issue() {
@@ -44,6 +56,12 @@ export function InvoiceActions({ invoice, onChanged }: InvoiceActionsProps) {
   async function voidInvoice(reason: string) {
     const out = await api.billing.invoices.void(invoice.id, reason);
     toast.success(t("admin.billing.detail.voided"));
+    onChanged(out);
+  }
+
+  async function unmarkPaid(reason: string) {
+    const out = await api.billing.invoices.unmarkPaid(invoice.id, reason);
+    toast.success(t("billing.unmarkPaid.success"));
     onChanged(out);
   }
 
@@ -73,6 +91,16 @@ export function InvoiceActions({ invoice, onChanged }: InvoiceActionsProps) {
       {actions.recordPayment ? (
         <Button onClick={() => setPayOpen(true)}>
           <WalletIcon aria-hidden /> {t("admin.billing.detail.recordPayment")}
+        </Button>
+      ) : null}
+      {actions.markPaid ? (
+        <Button variant="outline" onClick={() => setMarkOpen(true)}>
+          <CheckCircle2Icon aria-hidden /> {t("billing.markPaid.action")}
+        </Button>
+      ) : null}
+      {actions.unmarkPaid ? (
+        <Button variant="outline" onClick={() => setUnmarkOpen(true)}>
+          <Undo2Icon aria-hidden /> {t("billing.unmarkPaid.action")}
         </Button>
       ) : null}
       {actions.void ? (
@@ -112,6 +140,20 @@ export function InvoiceActions({ invoice, onChanged }: InvoiceActionsProps) {
         description={t("admin.billing.detail.voidBody")}
         confirmLabel={t("admin.billing.detail.voidConfirm")}
         onSubmit={voidInvoice}
+      />
+      <MarkPaidDialog
+        invoice={invoice}
+        open={markOpen}
+        onOpenChange={setMarkOpen}
+        onSaved={onChanged}
+      />
+      <ReasonDialog
+        open={unmarkOpen}
+        onOpenChange={setUnmarkOpen}
+        title={t("billing.unmarkPaid.title", { number: invoice.number })}
+        description={t("billing.unmarkPaid.description")}
+        confirmLabel={t("billing.unmarkPaid.action")}
+        onSubmit={unmarkPaid}
       />
       <RecordPaymentDialog
         invoice={invoice}

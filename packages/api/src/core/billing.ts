@@ -3,20 +3,36 @@
  * dates are civil "YYYY-MM-DD" (or null), instants are RFC 3339.
  */
 
-export const INVOICE_STATUSES = ["draft", "issued", "paid", "void"] as const;
+export const INVOICE_STATUSES = ["draft", "issued", "paid", "void", "expired"] as const;
 export type InvoiceStatus = (typeof INVOICE_STATUSES)[number];
 
 /** List filter: the stored statuses plus the computed "overdue". */
-export const INVOICE_FILTER_STATUSES = ["draft", "issued", "paid", "void", "overdue"] as const;
+export const INVOICE_FILTER_STATUSES = [
+  "draft",
+  "issued",
+  "paid",
+  "void",
+  "overdue",
+  "expired",
+] as const;
 export type InvoiceFilterStatus = (typeof INVOICE_FILTER_STATUSES)[number];
 
+/** Methods staff can record by hand. */
 export const PAYMENT_METHODS = ["bank_transfer", "cash", "other"] as const;
-export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+/** virtual_account is recorded by the payment gateway (DOKU), never by hand. */
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number] | "virtual_account";
 
 export const BILLING_CYCLES = ["monthly", "annual"] as const;
 export type BillingCycle = (typeof BILLING_CYCLES)[number];
 
-export const SUBSCRIPTION_STATUSES = ["trial", "active", "past_due", "cancelled"] as const;
+export const SUBSCRIPTION_STATUSES = [
+  "trial",
+  "active",
+  "past_due",
+  "cancelled",
+  "free",
+  "enterprise",
+] as const;
 export type SubscriptionStatus = (typeof SUBSCRIPTION_STATUSES)[number];
 
 export interface InvoiceLineOutput {
@@ -57,6 +73,17 @@ export interface InvoiceOutput {
   companyAddress: string;
   source: string;
   status: InvoiceStatus;
+  /** unpaid (= issued) | paid | expired | void | draft */
+  paymentStatus: "unpaid" | "paid" | "expired" | "void" | "draft";
+  isPaid: boolean;
+  /** checkout | overage | contract; "" for manual and older invoices */
+  purpose: InvoicePurpose;
+  planId: string;
+  billingCycle: BillingCycle | "";
+  /** checkout invoices: when the payment window closes */
+  expiresAt: string | null;
+  /** Merchant detail only: the open virtual account to pay into */
+  virtualAccount?: VirtualAccountOutput | null;
   /** computed: issued, unpaid balance, past the due date */
   overdue: boolean;
   periodStart: string | null;
@@ -81,4 +108,22 @@ export interface InvoiceOutput {
   dryRun?: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+export type InvoicePurpose = "checkout" | "overage" | "contract" | "";
+
+/** A DOKU virtual account to pay an invoice into. */
+export interface VirtualAccountOutput {
+  id: string;
+  bank: string;
+  bankName: string;
+  virtualAccountNo: string;
+  accountName: string;
+  amount: number;
+  currency: string;
+  status: "pending" | "paid" | "expired" | "failed";
+  /** instant */
+  expiresAt: string;
+  howToPayUrl: string;
+  paidAt: string | null;
 }

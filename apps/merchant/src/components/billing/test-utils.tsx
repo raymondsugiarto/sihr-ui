@@ -1,5 +1,5 @@
 import type { InvoiceOutput, InvoiceStatus, PaymentOutput } from "@hr/api/core";
-import type { BillingPlanOutput, BillingUsageOutput } from "@hr/api/merchant";
+import type { BillingCatalogOutput, BillingPlanOutput, BillingUsageOutput } from "@hr/api/merchant";
 
 export function envelope(data: unknown, status = 200) {
   return new Response(
@@ -36,6 +36,13 @@ export const plan: BillingPlanOutput = {
   startDate: "2026-01-01",
   nextInvoiceDate: "2027-01-01",
   trialEndsAt: null,
+  kind: "custom",
+  periodStart: null,
+  periodEnd: null,
+  selfieRetentionDays: 0,
+  contractNumber: "",
+  contractEnd: null,
+  onlinePayment: false,
 };
 
 export const noPlan: BillingPlanOutput = {
@@ -65,6 +72,8 @@ export const usage: BillingUsageOutput = {
   perEmployeePrice: 20000,
   estimatedOverage: 200000,
   currency: "IDR",
+  atLimit: false,
+  suggestion: null,
 };
 
 export function payment(over: Partial<PaymentOutput> = {}): PaymentOutput {
@@ -94,6 +103,12 @@ export function invoice(
     companyAddress: "Jakarta",
     source: "generated",
     status,
+    paymentStatus: status === "issued" ? "unpaid" : status,
+    isPaid: status === "paid",
+    purpose: "",
+    planId: "",
+    billingCycle: "",
+    expiresAt: null,
     overdue: false,
     periodStart: "2026-12-01",
     periodEnd: "2026-12-31",
@@ -128,3 +143,38 @@ export function invoice(
     ...over,
   };
 }
+
+/** The launch catalog for a company with 12 employees on Starter. */
+export const catalog: BillingCatalogOutput = {
+  currency: "IDR",
+  employeeCount: 12,
+  onlinePayment: true,
+  banks: [
+    { key: "bca", name: "BCA" },
+    { key: "mandiri", name: "Mandiri" },
+  ],
+  suggestion: null,
+  plans: [
+    ["GRATIS", "Gratis", "free", 0, 0, 0, 5, 5, 30],
+    ["STARTER", "Starter", "self_serve", 350000, 3600000, 35000, 10, 150, 180],
+    ["BASIC", "Basic", "self_serve", 600000, 6000000, 30000, 20, 150, 180],
+    ["ENTERPRISE", "Enterprise", "enterprise", 0, 0, 0, 0, 0, 365],
+  ].map(([code, name, kind, monthly, annual, per, included, max, retention]) => ({
+    id: `plan-${String(code).toLowerCase()}`,
+    code: String(code),
+    name: String(name),
+    kind: String(kind),
+    current: code === "STARTER",
+    purchasable: kind === "self_serve",
+    fits: code !== "GRATIS",
+    includedEmployees: Number(included),
+    maxEmployees: Number(max),
+    monthlyPrice: Number(monthly),
+    annualPrice: Number(annual),
+    annualMonthlyPrice: Number(annual) / 12,
+    perEmployeePrice: Number(per),
+    monthlyCostNow: Number(monthly) + Math.max(0, 12 - Number(included)) * Number(per),
+    features: ["attendance", "employees"],
+    selfieRetentionDays: Number(retention),
+  })),
+};

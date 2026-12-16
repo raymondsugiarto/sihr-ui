@@ -6,6 +6,7 @@ import { formatMoney, formatNumber } from "@hr/core/format";
 import { useI18n } from "@hr/core/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@hr/ui/components/card";
 import { cn } from "@hr/ui/lib/utils";
+import { SuggestionBanner } from "./suggestion-banner";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -16,8 +17,14 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   );
 }
 
+interface UsageCardProps {
+  usage: BillingUsageOutput;
+  /** Opens the plan picker from the upgrade suggestion. */
+  onViewPlans?: () => void;
+}
+
 /** Employees against the plan limit (progress bar), what is included, and the estimated overage. */
-export function UsageCard({ usage }: { usage: BillingUsageOutput }) {
+export function UsageCard({ usage, onViewPlans }: UsageCardProps) {
   const { t, locale } = useI18n();
   const limited = usage.maxEmployees > 0;
   const full = limited && usage.employeeCount >= usage.maxEmployees;
@@ -49,7 +56,19 @@ export function UsageCard({ usage }: { usage: BillingUsageOutput }) {
               )}
             />
           ) : null}
+          {usage.atLimit ? (
+            <p role="status" className="text-small text-danger">
+              {t("billing.my.atLimit")}
+            </p>
+          ) : null}
         </div>
+        {usage.suggestion ? (
+          <SuggestionBanner
+            suggestion={usage.suggestion}
+            employeeCount={usage.employeeCount}
+            onViewPlans={onViewPlans}
+          />
+        ) : null}
         <dl className="space-y-3">
           <Row label={t("billing.my.included")}>
             {formatNumber(usage.includedEmployees, locale)}

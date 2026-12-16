@@ -3,8 +3,10 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { PlusIcon, SettingsIcon } from "lucide-react";
-import { INVOICE_FILTER_STATUSES, type InvoiceOutput } from "@hr/api/core";
+import { Loader2Icon, PlayIcon, PlusIcon, SettingsIcon } from "lucide-react";
+import { toast } from "sonner";
+import { errorMessage } from "@hr/api/core";
+import type { InvoiceOutput } from "@hr/api/core";
 import { formatCivilDate, formatNumber } from "@hr/core/format";
 import { useI18n } from "@hr/core/i18n";
 import {
@@ -141,6 +143,9 @@ function InvoiceSection({
   );
 }
 
+/** The statuses the summary counts (expired checkout invoices are not counted there). */
+const COUNTED_STATUSES = ["draft", "issued", "paid", "void", "overdue"] as const;
+
 export function BillingOverviewView() {
   const { t, locale } = useI18n();
   const { can } = useAuth();
@@ -148,6 +153,29 @@ export function BillingOverviewView() {
   const [genOpen, setGenOpen] = React.useState(false);
   const load = React.useCallback((signal: AbortSignal) => api.billing.summary(signal), []);
   const { state, reload } = useApiResource(load, t("admin.billing.overview.loadFailed"));
+  const [jobsBusy, setJobsBusy] = React.useState(false);
+
+  async function runJobs() {
+    setJobsBusy(true);
+    try {
+      const out = await api.billing.runJobs();
+      toast.success(
+        t("billing.jobs.success", {
+          trials: out.trialsEnded,
+          lapsed: out.lapsed,
+          overage: out.overageInvoices,
+          expired: out.virtualAccountsExpired,
+        }),
+      );
+      if (out.errors.length > 0)
+        toast.error(t("billing.jobs.errors", { count: out.errors.length }));
+      reload();
+    } catch (err) {
+      toast.error(errorMessage(err, t("common.actionFailed")));
+    } finally {
+      setJobsBusy(false);
+    }
+  }
 
   if (state.kind === "forbidden") return <ForbiddenState message={state.message} />;
 
@@ -161,6 +189,16 @@ export function BillingOverviewView() {
             {can("billing.write") ? (
               <Button onClick={() => setGenOpen(true)}>
                 <PlusIcon aria-hidden /> {t("admin.billing.overview.generate")}
+              </Button>
+            ) : null}
+            {can("billing.write") ? (
+              <Button variant="outline" onClick={() => void runJobs()} disabled={jobsBusy}>
+                {jobsBusy ? (
+                  <Loader2Icon aria-hidden className="animate-spin" />
+                ) : (
+                  <PlayIcon aria-hidden />
+                )}
+                {t("billing.jobs.action")}
               </Button>
             ) : null}
             <Button
@@ -210,7 +248,7 @@ export function BillingOverviewView() {
             </CardHeader>
             <CardContent>
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                {INVOICE_FILTER_STATUSES.map((s) => (
+                {COUNTED_STATUSES.map((s) => (
                   <li key={s}>
                     <Link
                       href={`/billing/invoices?status=${s}`}
